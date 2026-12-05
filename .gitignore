@@ -2,6 +2,7 @@
 data/raw/*
 data/interim/*
 data/processed/*
+reports/
 
 # Mac Data
 .DS_Store
