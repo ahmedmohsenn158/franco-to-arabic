@@ -1,0 +1,1063 @@
+column,character,codepoint,unicode_name,unicode_category,character_category,script_group,occurrences_in_sample,sample_documents_containing_character,percent_of_sampled_characters
+Egyptian, ,U+0020,SPACE,Zs,whitespace,ASCII_or_whitespace,3273700,10000,16.471685224923007
+Egyptian,ا,U+0627,ARABIC LETTER ALEF,Lo,arabic_letter,Arabic,2223694,9999,11.188559612838667
+Egyptian,ل,U+0644,ARABIC LETTER LAM,Lo,arabic_letter,Arabic,1713188,10000,8.619938744269602
+Egyptian,ي,U+064A,ARABIC LETTER YEH,Lo,arabic_letter,Arabic,1321039,9998,6.6468334232969015
+Egyptian,م,U+0645,ARABIC LETTER MEEM,Lo,arabic_letter,Arabic,1012642,9998,5.095127919337901
+Egyptian,و,U+0648,ARABIC LETTER WAW,Lo,arabic_letter,Arabic,847554,9996,4.264484436302775
+Egyptian,ن,U+0646,ARABIC LETTER NOON,Lo,arabic_letter,Arabic,847392,9995,4.263669330151803
+Egyptian,ت,U+062A,ARABIC LETTER TEH,Lo,arabic_letter,Arabic,775293,9997,3.900901809294142
+Egyptian,ر,U+0631,ARABIC LETTER REH,Lo,arabic_letter,Arabic,676258,9997,3.402605280519285
+Egyptian,ب,U+0628,ARABIC LETTER BEH,Lo,arabic_letter,Arabic,627971,9996,3.1596483008156295
+Egyptian,ع,U+0639,ARABIC LETTER AIN,Lo,arabic_letter,Arabic,521033,9992,2.6215876738239023
+Egyptian,ة,U+0629,ARABIC LETTER TEH MARBUTA,Lo,arabic_letter,Arabic,505277,9984,2.542311053362685
+Egyptian,د,U+062F,ARABIC LETTER DAL,Lo,arabic_letter,Arabic,489232,9993,2.4615803237802893
+Egyptian,ك,U+0643,ARABIC LETTER KAF,Lo,arabic_letter,Arabic,400182,9991,2.013523516718129
+Egyptian,ف,U+0641,ARABIC LETTER FEH,Lo,arabic_letter,Arabic,394234,9994,1.98359603902688
+Egyptian,س,U+0633,ARABIC LETTER SEEN,Lo,arabic_letter,Arabic,383266,9991,1.9284103336943952
+Egyptian,ه,U+0647,ARABIC LETTER HEH,Lo,arabic_letter,Arabic,366394,9983,1.8435185375264809
+Egyptian,ق,U+0642,ARABIC LETTER QAF,Lo,arabic_letter,Arabic,290433,9985,1.4613192885512
+Egyptian,ح,U+062D,ARABIC LETTER HAH,Lo,arabic_letter,Arabic,284178,9979,1.4298471343886643
+Egyptian,أ,U+0623,ARABIC LETTER ALEF WITH HAMZA ABOVE,Lo,arabic_letter,Arabic,267831,9865,1.3475968859322338
+Egyptian,ج,U+062C,ARABIC LETTER JEEM,Lo,arabic_letter,Arabic,229215,9960,1.1532997308338355
+Egyptian,.,U+002E,FULL STOP,Po,ascii_punctuation,ASCII_or_whitespace,202608,9970,1.0194260928158356
+Egyptian,،,U+060C,ARABIC COMMA,Po,arabic_punctuation,Arabic,202289,9903,1.0178210381111434
+Egyptian,ش,U+0634,ARABIC LETTER SHEEN,Lo,arabic_letter,Arabic,200437,9950,1.0085026640889185
+Egyptian,ص,U+0635,ARABIC LETTER SAD,Lo,arabic_letter,Arabic,152307,9912,0.766335632938983
+Egyptian,ط,U+0637,ARABIC LETTER TAH,Lo,arabic_letter,Arabic,150933,9913,0.759422325214071
+Egyptian,خ,U+062E,ARABIC LETTER KHAH,Lo,arabic_letter,Arabic,138722,9920,0.6979824412046827
+Egyptian,"
+",U+000A,UNKNOWN,Cc,whitespace,ASCII_or_whitespace,121828,9729,0.6129799516088585
+Egyptian,إ,U+0625,ARABIC LETTER ALEF WITH HAMZA BELOW,Lo,arabic_letter,Arabic,114842,9314,0.5778297567280472
+Egyptian,ز,U+0632,ARABIC LETTER ZAIN,Lo,arabic_letter,Arabic,112592,9836,0.5665088379645451
+Egyptian,ى,U+0649,ARABIC LETTER ALEF MAKSURA,Lo,arabic_letter,Arabic,98068,9772,0.49343104946627653
+Egyptian,ض,U+0636,ARABIC LETTER DAD,Lo,arabic_letter,Arabic,96143,9694,0.4837453745241692
+Egyptian,غ,U+063A,ARABIC LETTER GHAIN,Lo,arabic_letter,Arabic,63365,9180,0.3188222299774709
+Egyptian,ث,U+062B,ARABIC LETTER THEH,Lo,arabic_letter,Arabic,58363,8662,0.2936545696863431
+Egyptian,ئ,U+0626,ARABIC LETTER YEH WITH HAMZA ABOVE,Lo,arabic_letter,Arabic,46606,8364,0.23449899550745693
+Egyptian,ء,U+0621,ARABIC LETTER HAMZA,Lo,arabic_letter,Arabic,38553,8195,0.19398016937302034
+Egyptian,"""",U+0022,QUOTATION MARK,Po,ascii_punctuation,ASCII_or_whitespace,36252,5153,0.18240264311754556
+Egyptian,ذ,U+0630,ARABIC LETTER THAL,Lo,arabic_letter,Arabic,36215,6872,0.18221647689787906
+Egyptian,ً,U+064B,ARABIC FATHATAN,Mn,arabic_mark_or_diacritic,Arabic,35838,7852,0.18031959406506118
+Egyptian,ظ,U+0638,ARABIC LETTER ZAH,Lo,arabic_letter,Arabic,34401,8227,0.17308930061477118
+Egyptian,-,U+002D,HYPHEN-MINUS,Pd,ascii_punctuation,ASCII_or_whitespace,33540,5127,0.1687571623679377
+Egyptian,0,U+0030,DIGIT ZERO,Nd,ascii_digit,ASCII_or_whitespace,29580,5185,0.14883234534417406
+Egyptian,1,U+0031,DIGIT ONE,Nd,ascii_digit,ASCII_or_whitespace,28875,5417,0.14528512413161007
+Egyptian,2,U+0032,DIGIT TWO,Nd,ascii_digit,ASCII_or_whitespace,21123,5088,0.10628078535175756
+Egyptian,:,U+003A,COLON,Po,ascii_punctuation,ASCII_or_whitespace,19639,5180,0.09881401048729663
+Egyptian,),U+0029,RIGHT PARENTHESIS,Pe,ascii_punctuation,ASCII_or_whitespace,17170,4526,0.086391188964147
+Egyptian,(,U+0028,LEFT PARENTHESIS,Ps,ascii_punctuation,ASCII_or_whitespace,16811,4510,0.08458487348143712
+Egyptian,؟,U+061F,ARABIC QUESTION MARK,Po,arabic_punctuation,Arabic,12135,3823,0.061057488531154565
+Egyptian,ؤ,U+0624,ARABIC LETTER WAW WITH HAMZA ABOVE,Lo,arabic_letter,Arabic,11826,4974,0.059502749020966944
+Egyptian,e,U+0065,LATIN SMALL LETTER E,Ll,ascii_latin_letter,Latin_ASCII,11129,1635,0.05599577996400652
+Egyptian,آ,U+0622,ARABIC LETTER ALEF WITH MADDA ABOVE,Lo,arabic_letter,Arabic,11124,4785,0.0559706223667543
+Egyptian,5,U+0035,DIGIT FIVE,Nd,ascii_digit,ASCII_or_whitespace,11001,3914,0.05535174547434951
+Egyptian,9,U+0039,DIGIT NINE,Nd,ascii_digit,ASCII_or_whitespace,10895,3125,0.05481840441260231
+Egyptian,3,U+0033,DIGIT THREE,Nd,ascii_digit,ASCII_or_whitespace,10731,3940,0.053993235222729266
+Egyptian,4,U+0034,DIGIT FOUR,Nd,ascii_digit,ASCII_or_whitespace,8968,3430,0.04512266643159408
+Egyptian,8,U+0038,DIGIT EIGHT,Nd,ascii_digit,ASCII_or_whitespace,8627,3086,0.04340691829899221
+Egyptian,a,U+0061,LATIN SMALL LETTER A,Ll,ascii_latin_letter,Latin_ASCII,8465,1523,0.042591812148020054
+Egyptian,!,U+0021,EXCLAMATION MARK,Po,ascii_punctuation,ASCII_or_whitespace,8462,3545,0.042576717589668724
+Egyptian,t,U+0074,LATIN SMALL LETTER T,Ll,ascii_latin_letter,Latin_ASCII,8066,1415,0.040584235887292354
+Egyptian,6,U+0036,DIGIT SIX,Nd,ascii_digit,ASCII_or_whitespace,7677,3109,0.0386269748210691
+Egyptian,o,U+006F,LATIN SMALL LETTER O,Ll,ascii_latin_letter,Latin_ASCII,7633,1514,0.03840558796524951
+Egyptian,i,U+0069,LATIN SMALL LETTER I,Ll,ascii_latin_letter,Latin_ASCII,7540,1471,0.03793765665635809
+Egyptian,7,U+0037,DIGIT SEVEN,Nd,ascii_digit,ASCII_or_whitespace,7171,2898,0.03608102597914375
+Egyptian,r,U+0072,LATIN SMALL LETTER R,Ll,ascii_latin_letter,Latin_ASCII,6805,1421,0.03423948986028074
+Egyptian,s,U+0073,LATIN SMALL LETTER S,Ll,ascii_latin_letter,Latin_ASCII,6497,1375,0.03268978186954357
+Egyptian,n,U+006E,LATIN SMALL LETTER N,Ll,ascii_latin_letter,Latin_ASCII,6441,1311,0.03240801678031863
+Egyptian,/,U+002F,SOLIDUS,Po,ascii_punctuation,ASCII_or_whitespace,5496,1545,0.027653230899647753
+Egyptian,|,U+007C,VERTICAL LINE,Sm,ascii_punctuation,ASCII_or_whitespace,5076,402,0.025539992730460696
+Egyptian,l,U+006C,LATIN SMALL LETTER L,Ll,ascii_latin_letter,Latin_ASCII,4905,1193,0.02467960290443454
+Egyptian,c,U+0063,LATIN SMALL LETTER C,Ll,ascii_latin_letter,Latin_ASCII,4429,1191,0.022284599646022543
+Egyptian,S,U+0053,LATIN CAPITAL LETTER S,Lu,ascii_latin_letter,Latin_ASCII,4376,1276,0.022017929115148938
+Egyptian,؛,U+061B,ARABIC SEMICOLON,Po,arabic_punctuation,Arabic,4179,1563,0.0210267197834112
+Egyptian,A,U+0041,LATIN CAPITAL LETTER A,Lu,ascii_latin_letter,Latin_ASCII,4045,1222,0.02035249617705152
+Egyptian,C,U+0043,LATIN CAPITAL LETTER C,Lu,ascii_latin_letter,Latin_ASCII,3664,1192,0.018435487266431835
+Egyptian,ّ,U+0651,ARABIC SHADDA,Mn,arabic_mark_or_diacritic,Arabic,3568,1799,0.01795246139918908
+Egyptian,m,U+006D,LATIN SMALL LETTER M,Ll,ascii_latin_letter,Latin_ASCII,3513,1048,0.017675727829414584
+Egyptian,p,U+0070,LATIN SMALL LETTER P,Ll,ascii_latin_letter,Latin_ASCII,3367,982,0.01694112598964956
+Egyptian,ـ,U+0640,ARABIC TATWEEL,Lm,arabic_tatweel,Arabic,3338,1374,0.016795211925586646
+Egyptian,P,U+0050,LATIN CAPITAL LETTER P,Lu,ascii_latin_letter,Latin_ASCII,3316,1048,0.016684518497676847
+Egyptian,ُ,U+064F,ARABIC DAMMA,Mn,arabic_mark_or_diacritic,Arabic,3267,1392,0.016437974044605022
+Egyptian,١,U+0661,ARABIC-INDIC DIGIT ONE,Nd,arabic_indic_digit,Arabic,3249,920,0.016347406694497007
+Egyptian,h,U+0068,LATIN SMALL LETTER H,Ll,ascii_latin_letter,Latin_ASCII,3192,954,0.01606061008582162
+Egyptian,٠,U+0660,ARABIC-INDIC DIGIT ZERO,Nd,arabic_indic_digit,Arabic,3183,857,0.016015326410767614
+Egyptian,d,U+0064,LATIN SMALL LETTER D,Ll,ascii_latin_letter,Latin_ASCII,3176,943,0.015980105774614495
+Egyptian,u,U+0075,LATIN SMALL LETTER U,Ll,ascii_latin_letter,Latin_ASCII,3111,954,0.015653057010335546
+Egyptian,%,U+0025,PERCENT SIGN,Po,ascii_punctuation,ASCII_or_whitespace,2836,1097,0.014269389161463069
+Egyptian,D,U+0044,LATIN CAPITAL LETTER D,Lu,ascii_latin_letter,Latin_ASCII,2707,887,0.013620323152355616
+Egyptian,E,U+0045,LATIN CAPITAL LETTER E,Lu,ascii_latin_letter,Latin_ASCII,2682,871,0.013494535166094482
+Egyptian,I,U+0049,LATIN CAPITAL LETTER I,Lu,ascii_latin_letter,Latin_ASCII,2662,910,0.013393904777085575
+Egyptian,g,U+0067,LATIN SMALL LETTER G,Ll,ascii_latin_letter,Latin_ASCII,2609,916,0.01312723424621197
+Egyptian,٢,U+0662,ARABIC-INDIC DIGIT TWO,Nd,arabic_indic_digit,Arabic,2503,822,0.012593893184464761
+Egyptian,T,U+0054,LATIN CAPITAL LETTER T,Lu,ascii_latin_letter,Latin_ASCII,2387,814,0.012010236928213099
+Egyptian,w,U+0077,LATIN SMALL LETTER W,Ll,ascii_latin_letter,Latin_ASCII,2364,631,0.011894511980852854
+Egyptian,R,U+0052,LATIN CAPITAL LETTER R,Lu,ascii_latin_letter,Latin_ASCII,2329,802,0.011718408800087267
+Egyptian,",",U+002C,COMMA,Po,ascii_punctuation,ASCII_or_whitespace,2298,762,0.01156243169712346
+Egyptian,َ,U+064E,ARABIC FATHA,Mn,arabic_mark_or_diacritic,Arabic,2220,293,0.011169973179988722
+Egyptian,M,U+004D,LATIN CAPITAL LETTER M,Lu,ascii_latin_letter,Latin_ASCII,2162,832,0.01087814505186289
+Egyptian,N,U+004E,LATIN CAPITAL LETTER N,Lu,ascii_latin_letter,Latin_ASCII,1915,720,0.009635359747602884
+Egyptian,L,U+004C,LATIN CAPITAL LETTER L,Lu,ascii_latin_letter,Latin_ASCII,1824,635,0.009177491477612355
+Egyptian,y,U+0079,LATIN SMALL LETTER Y,Ll,ascii_latin_letter,Latin_ASCII,1683,683,0.008468047235099557
+Egyptian,B,U+0042,LATIN CAPITAL LETTER B,Lu,ascii_latin_letter,Latin_ASCII,1668,665,0.008392574443342878
+Egyptian,b,U+0062,LATIN SMALL LETTER B,Ll,ascii_latin_letter,Latin_ASCII,1608,592,0.008090683276316155
+Egyptian,f,U+0066,LATIN SMALL LETTER F,Ll,ascii_latin_letter,Latin_ASCII,1433,565,0.007210167372488216
+Egyptian,O,U+004F,LATIN CAPITAL LETTER O,Lu,ascii_latin_letter,Latin_ASCII,1402,564,0.007054190269524409
+Egyptian,F,U+0046,LATIN CAPITAL LETTER F,Lu,ascii_latin_letter,Latin_ASCII,1391,588,0.00699884355556951
+Egyptian,H,U+0048,LATIN CAPITAL LETTER H,Lu,ascii_latin_letter,Latin_ASCII,1390,530,0.006993812036119065
+Egyptian,G,U+0047,LATIN CAPITAL LETTER G,Lu,ascii_latin_letter,Latin_ASCII,1382,541,0.0069535598805155014
+Egyptian,ِ,U+0650,ARABIC KASRA,Mn,arabic_mark_or_diacritic,Arabic,1333,387,0.006707015427443678
+Egyptian,٥,U+0665,ARABIC-INDIC DIGIT FIVE,Nd,arabic_indic_digit,Arabic,1307,623,0.006576195921732099
+Egyptian,٣,U+0663,ARABIC-INDIC DIGIT THREE,Nd,arabic_indic_digit,Arabic,1146,566,0.005766121290210394
+Egyptian,٩,U+0669,ARABIC-INDIC DIGIT NINE,Nd,arabic_indic_digit,Arabic,1138,445,0.005725869134606831
+Egyptian,v,U+0076,LATIN SMALL LETTER V,Ll,ascii_latin_letter,Latin_ASCII,1122,511,0.005645364823399705
+Egyptian,k,U+006B,LATIN SMALL LETTER K,Ll,ascii_latin_letter,Latin_ASCII,1067,474,0.00536863125362521
+Egyptian,٤,U+0664,ARABIC-INDIC DIGIT FOUR,Nd,arabic_indic_digit,Arabic,1005,550,0.005056677047697597
+Egyptian,_,U+005F,LOW LINE,Pc,ascii_punctuation,ASCII_or_whitespace,965,121,0.004855416269679782
+Egyptian,x,U+0078,LATIN SMALL LETTER X,Ll,ascii_latin_letter,Latin_ASCII,924,438,0.004649123972211522
+Egyptian,٦,U+0666,ARABIC-INDIC DIGIT SIX,Nd,arabic_indic_digit,Arabic,894,470,0.004498178388698161
+Egyptian,٨,U+0668,ARABIC-INDIC DIGIT EIGHT,Nd,arabic_indic_digit,Arabic,890,432,0.0044780523108963795
+Egyptian,U,U+0055,LATIN CAPITAL LETTER U,Lu,ascii_latin_letter,Latin_ASCII,874,382,0.004397547999689253
+Egyptian,V,U+0056,LATIN CAPITAL LETTER V,Lu,ascii_latin_letter,Latin_ASCII,832,360,0.0041862241827705475
+Egyptian,W,U+0057,LATIN CAPITAL LETTER W,Lu,ascii_latin_letter,Latin_ASCII,810,357,0.004075530754860749
+Egyptian,٧,U+0667,ARABIC-INDIC DIGIT SEVEN,Nd,arabic_indic_digit,Arabic,808,418,0.004065467715959859
+Egyptian,[,U+005B,LEFT SQUARE BRACKET,Ps,ascii_punctuation,ASCII_or_whitespace,742,378,0.0037333874322304644
+Egyptian,],U+005D,RIGHT SQUARE BRACKET,Pe,ascii_punctuation,ASCII_or_whitespace,728,375,0.0036629461599242295
+Egyptian,',U+0027,APOSTROPHE,Po,ascii_punctuation,ASCII_or_whitespace,722,211,0.0036327570432215573
+Egyptian,=,U+003D,EQUALS SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,718,212,0.0036126309654197757
+Egyptian,ْ,U+0652,ARABIC SUKUN,Mn,arabic_mark_or_diacritic,Arabic,623,82,0.0031346366176274653
+Egyptian,•,U+2022,BULLET,Po,other_unicode_punctuation,Other_or_unclassified,615,73,0.0030943844620239026
+Egyptian,*,U+002A,ASTERISK,Po,ascii_punctuation,ASCII_or_whitespace,556,166,0.0027975248144476257
+Egyptian,+,U+002B,PLUS SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,555,192,0.0027924932949971804
+Egyptian,>,U+003E,GREATER-THAN SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,523,111,0.0026314846725829285
+Egyptian,X,U+0058,LATIN CAPITAL LETTER X,Lu,ascii_latin_letter,Latin_ASCII,452,161,0.0022742467916013072
+Egyptian,J,U+004A,LATIN CAPITAL LETTER J,Lu,ascii_latin_letter,Latin_ASCII,380,203,0.0019119773911692407
+Egyptian,K,U+004B,LATIN CAPITAL LETTER K,Lu,ascii_latin_letter,Latin_ASCII,380,203,0.0019119773911692407
+Egyptian,٪,U+066A,ARABIC PERCENT SIGN,Po,arabic_punctuation,Arabic,325,149,0.0016352438213947452
+Egyptian,Q,U+0051,LATIN CAPITAL LETTER Q,Lu,ascii_latin_letter,Latin_ASCII,297,108,0.0014943612767822749
+Egyptian,z,U+007A,LATIN SMALL LETTER Z,Ll,ascii_latin_letter,Latin_ASCII,270,133,0.0013585102516202499
+Egyptian,Y,U+0059,LATIN CAPITAL LETTER Y,Lu,ascii_latin_letter,Latin_ASCII,244,147,0.0012276907459086704
+Egyptian,@,U+0040,COMMERCIAL AT,Po,ascii_punctuation,ASCII_or_whitespace,241,185,0.001212596187557334
+Egyptian,j,U+006A,LATIN SMALL LETTER J,Ll,ascii_latin_letter,Latin_ASCII,237,145,0.0011924701097555527
+Egyptian,<,U+003C,LESS-THAN SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,232,63,0.0011673125125033258
+Egyptian,#,U+0023,NUMBER SIGN,Po,ascii_punctuation,ASCII_or_whitespace,232,91,0.0011673125125033258
+Egyptian,—,U+2014,EM DASH,Pd,other_unicode_punctuation,Other_or_unclassified,205,85,0.0010314614873413008
+Egyptian,Z,U+005A,LATIN CAPITAL LETTER Z,Lu,ascii_latin_letter,Latin_ASCII,204,99,0.0010264299678908555
+Egyptian,q,U+0071,LATIN SMALL LETTER Q,Ll,ascii_latin_letter,Latin_ASCII,172,92,0.0008654213454766036
+Egyptian,ٍ,U+064D,ARABIC KASRATAN,Mn,arabic_mark_or_diacritic,Arabic,169,129,0.0008503267871252675
+Egyptian,;,U+003B,SEMICOLON,Po,ascii_punctuation,ASCII_or_whitespace,168,57,0.0008452952676748221
+Egyptian,–,U+2013,EN DASH,Pd,other_unicode_punctuation,Other_or_unclassified,165,73,0.000830200709323486
+Egyptian,©,U+00A9,COPYRIGHT SIGN,So,other_unicode_symbol,Other_or_unclassified,157,141,0.0007899485537199231
+Egyptian,ڤ,U+06A4,ARABIC LETTER VEH,Lo,arabic_letter,Arabic,155,40,0.0007798855148190324
+Egyptian,&,U+0026,AMPERSAND,Po,ascii_punctuation,ASCII_or_whitespace,142,80,0.0007144757619632425
+Egyptian,×,U+00D7,MULTIPLICATION SIGN,Sm,other_unicode_symbol,Other_or_unclassified,98,51,0.0004930889061436463
+Egyptian,?,U+003F,QUESTION MARK,Po,ascii_punctuation,ASCII_or_whitespace,92,55,0.00046289978944097403
+Egyptian,°,U+00B0,DEGREE SIGN,So,other_unicode_symbol,Other_or_unclassified,86,23,0.0004327106727383018
+Egyptian,\,U+005C,REVERSE SOLIDUS,Po,ascii_punctuation,ASCII_or_whitespace,83,11,0.0004176161143869657
+Egyptian,^,U+005E,CIRCUMFLEX ACCENT,Sk,ascii_punctuation,ASCII_or_whitespace,74,23,0.0003723324393329574
+Egyptian,$,U+0024,DOLLAR SIGN,Sc,ascii_punctuation,ASCII_or_whitespace,73,19,0.000367300919882512
+Egyptian,®,U+00AE,REGISTERED SIGN,So,other_unicode_symbol,Other_or_unclassified,68,34,0.00034214332263028517
+Egyptian,…,U+2026,HORIZONTAL ELLIPSIS,Po,other_unicode_punctuation,Other_or_unclassified,64,20,0.0003220172448285037
+Egyptian,”,U+201D,RIGHT DOUBLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,60,20,0.0003018911670267222
+Egyptian,»,U+00BB,RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,60,31,0.0003018911670267222
+Egyptian,“,U+201C,LEFT DOUBLE QUOTATION MARK,Pi,other_unicode_punctuation,Other_or_unclassified,53,17,0.0002666705308736046
+Egyptian,چ,U+0686,ARABIC LETTER TCHEH,Lo,arabic_letter,Arabic,46,17,0.00023144989472048702
+Egyptian,😊,U+1F60A,SMILING FACE WITH SMILING EYES,So,emoji_like_or_emoji_component,Emoji_like,43,43,0.0002163553363691509
+Egyptian,’,U+2019,RIGHT SINGLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,42,24,0.00021132381691870553
+Egyptian,~,U+007E,TILDE,Sm,ascii_punctuation,ASCII_or_whitespace,33,23,0.0001660401418646972
+Egyptian,·,U+00B7,MIDDLE DOT,Po,other_unicode_punctuation,Other_or_unclassified,33,12,0.0001660401418646972
+Egyptian,′,U+2032,PRIME,Po,other_unicode_punctuation,Other_or_unclassified,31,12,0.00015597710296380647
+Egyptian,é,U+00E9,LATIN SMALL LETTER E WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,30,18,0.0001509455835133611
+Egyptian,پ,U+067E,ARABIC LETTER PEH,Lo,arabic_letter,Arabic,29,11,0.00014591406406291572
+Egyptian,ɪ,U+026A,LATIN LETTER SMALL CAPITAL I,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,27,9,0.00013585102516202498
+Egyptian,ˈ,U+02C8,MODIFIER LETTER VERTICAL LINE,Lm,other_script_letter,Other_or_unclassified,26,10,0.0001308195057115796
+Egyptian,ε,U+03B5,GREEK SMALL LETTER EPSILON,Ll,other_script_letter,Greek,25,6,0.00012578798626113424
+Egyptian,ο,U+03BF,GREEK SMALL LETTER OMICRON,Ll,other_script_letter,Greek,25,9,0.00012578798626113424
+Egyptian,а,U+0430,CYRILLIC SMALL LETTER A,Ll,other_script_letter,Cyrillic,24,5,0.00012075646681068888
+Egyptian,ʊ,U+028A,LATIN SMALL LETTER UPSILON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,23,4,0.00011572494736024351
+Egyptian,™,U+2122,TRADE MARK SIGN,So,other_unicode_symbol,Other_or_unclassified,23,16,0.00011572494736024351
+Egyptian,ə,U+0259,LATIN SMALL LETTER SCHWA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,22,8,0.00011069342790979814
+Egyptian,٫,U+066B,ARABIC DECIMAL SEPARATOR,Po,arabic_punctuation,Arabic,22,6,0.00011069342790979814
+Egyptian,→,U+2192,RIGHTWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,21,11,0.00010566190845935276
+Egyptian,■,U+25A0,BLACK SQUARE,So,other_unicode_symbol,Other_or_unclassified,21,3,0.00010566190845935276
+Egyptian,±,U+00B1,PLUS-MINUS SIGN,Sm,other_unicode_symbol,Other_or_unclassified,20,13,0.00010063038900890739
+Egyptian,😅,U+1F605,SMILING FACE WITH OPEN MOUTH AND COLD SWEAT,So,emoji_like_or_emoji_component,Emoji_like,20,18,0.00010063038900890739
+Egyptian,●,U+25CF,BLACK CIRCLE,So,other_unicode_symbol,Other_or_unclassified,19,4,0.00009559886955846203
+Egyptian,с,U+0441,CYRILLIC SMALL LETTER ES,Ll,other_script_letter,Cyrillic,19,6,0.00009559886955846203
+Egyptian,«,U+00AB,LEFT-POINTING DOUBLE ANGLE QUOTATION MARK,Pi,other_unicode_punctuation,Other_or_unclassified,18,7,0.00009056735010801666
+Egyptian,γ,U+03B3,GREEK SMALL LETTER GAMMA,Ll,other_script_letter,Greek,18,4,0.00009056735010801666
+Egyptian,ν,U+03BD,GREEK SMALL LETTER NU,Ll,other_script_letter,Greek,18,5,0.00009056735010801666
+Egyptian,`,U+0060,GRAVE ACCENT,Sk,ascii_punctuation,ASCII_or_whitespace,18,4,0.00009056735010801666
+Egyptian,τ,U+03C4,GREEK SMALL LETTER TAU,Ll,other_script_letter,Greek,16,6,0.00008050431120712592
+Egyptian,á,U+00E1,LATIN SMALL LETTER A WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,16,5,0.00008050431120712592
+Egyptian,¿,U+00BF,INVERTED QUESTION MARK,Po,other_unicode_punctuation,Other_or_unclassified,15,1,0.00007547279175668055
+Egyptian,∠,U+2220,ANGLE,Sm,other_unicode_symbol,Other_or_unclassified,15,2,0.00007547279175668055
+Egyptian,🙂,U+1F642,SLIGHTLY SMILING FACE,So,emoji_like_or_emoji_component,Emoji_like,14,12,0.00007044127230623518
+Egyptian,α,U+03B1,GREEK SMALL LETTER ALPHA,Ll,other_script_letter,Greek,14,8,0.00007044127230623518
+Egyptian,ρ,U+03C1,GREEK SMALL LETTER RHO,Ll,other_script_letter,Greek,14,7,0.00007044127230623518
+Egyptian,↻,U+21BB,CLOCKWISE OPEN CIRCLE ARROW,So,other_unicode_symbol,Other_or_unclassified,14,1,0.00007044127230623518
+Egyptian,μ,U+03BC,GREEK SMALL LETTER MU,Ll,other_script_letter,Greek,14,6,0.00007044127230623518
+Egyptian,и,U+0438,CYRILLIC SMALL LETTER I,Ll,other_script_letter,Cyrillic,14,5,0.00007044127230623518
+Egyptian,σ,U+03C3,GREEK SMALL LETTER SIGMA,Ll,other_script_letter,Greek,13,6,0.0000654097528557898
+Egyptian,е,U+0435,CYRILLIC SMALL LETTER IE,Ll,other_script_letter,Cyrillic,13,6,0.0000654097528557898
+Egyptian,►,U+25BA,BLACK RIGHT-POINTING POINTER,So,other_unicode_symbol,Other_or_unclassified,13,2,0.0000654097528557898
+Egyptian,ω,U+03C9,GREEK SMALL LETTER OMEGA,Ll,other_script_letter,Greek,12,4,0.00006037823340534444
+Egyptian,؜,U+061C,ARABIC LETTER MARK,Cf,unicode_format_control,Arabic,12,7,0.00006037823340534444
+Egyptian,🇪,U+1F1EA,REGIONAL INDICATOR SYMBOL LETTER E,So,emoji_like_or_emoji_component,Emoji_like,12,12,0.00006037823340534444
+Egyptian,ι,U+03B9,GREEK SMALL LETTER IOTA,Ll,other_script_letter,Greek,12,5,0.00006037823340534444
+Egyptian,ˌ,U+02CC,MODIFIER LETTER LOW VERTICAL LINE,Lm,other_script_letter,Other_or_unclassified,12,4,0.00006037823340534444
+Egyptian,🇬,U+1F1EC,REGIONAL INDICATOR SYMBOL LETTER G,So,emoji_like_or_emoji_component,Emoji_like,12,12,0.00006037823340534444
+Egyptian,ٌ,U+064C,ARABIC DAMMATAN,Mn,arabic_mark_or_diacritic,Arabic,11,8,0.00005534671395489907
+Egyptian,λ,U+03BB,GREEK SMALL LETTER LAMDA,Ll,other_script_letter,Greek,11,9,0.00005534671395489907
+Egyptian,️,U+FE0F,VARIATION SELECTOR-16,Mn,other_script_mark,Other_or_unclassified,11,11,0.00005534671395489907
+Egyptian,🙏,U+1F64F,PERSON WITH FOLDED HANDS,So,emoji_like_or_emoji_component,Emoji_like,11,11,0.00005534671395489907
+Egyptian,¹,U+00B9,SUPERSCRIPT ONE,No,other_unicode_number,Other_or_unclassified,11,2,0.00005534671395489907
+Egyptian,π,U+03C0,GREEK SMALL LETTER PI,Ll,other_script_letter,Greek,11,7,0.00005534671395489907
+Egyptian,ó,U+00F3,LATIN SMALL LETTER O WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,11,5,0.00005534671395489907
+Egyptian,‘,U+2018,LEFT SINGLE QUOTATION MARK,Pi,other_unicode_punctuation,Other_or_unclassified,10,6,0.000050315194504453696
+Egyptian,в,U+0432,CYRILLIC SMALL LETTER VE,Ll,other_script_letter,Cyrillic,10,5,0.000050315194504453696
+Egyptian,²,U+00B2,SUPERSCRIPT TWO,No,other_unicode_number,Other_or_unclassified,10,6,0.000050315194504453696
+Egyptian,о,U+043E,CYRILLIC SMALL LETTER O,Ll,other_script_letter,Cyrillic,10,5,0.000050315194504453696
+Egyptian,ü,U+00FC,LATIN SMALL LETTER U WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,10,4,0.000050315194504453696
+Egyptian,ō,U+014D,LATIN SMALL LETTER O WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,9,5,0.00004528367505400833
+Egyptian,⇆,U+21C6,LEFTWARDS ARROW OVER RIGHTWARDS ARROW,So,other_unicode_symbol,Other_or_unclassified,9,1,0.00004528367505400833
+Egyptian,‣,U+2023,TRIANGULAR BULLET,Po,other_unicode_punctuation,Other_or_unclassified,9,1,0.00004528367505400833
+Egyptian,δ,U+03B4,GREEK SMALL LETTER DELTA,Ll,other_script_letter,Greek,9,3,0.00004528367505400833
+Egyptian,≤,U+2264,LESS-THAN OR EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,9,2,0.00004528367505400833
+Egyptian,ö,U+00F6,LATIN SMALL LETTER O WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,9,4,0.00004528367505400833
+Egyptian,ē,U+0113,LATIN SMALL LETTER E WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,9,4,0.00004528367505400833
+Egyptian,β,U+03B2,GREEK SMALL LETTER BETA,Ll,other_script_letter,Greek,9,5,0.00004528367505400833
+Egyptian,ٰ,U+0670,ARABIC LETTER SUPERSCRIPT ALEF,Mn,arabic_mark_or_diacritic,Arabic,9,8,0.00004528367505400833
+Egyptian,н,U+043D,CYRILLIC SMALL LETTER EN,Ll,other_script_letter,Cyrillic,9,4,0.00004528367505400833
+Egyptian,👉,U+1F449,WHITE RIGHT POINTING BACKHAND INDEX,So,emoji_like_or_emoji_component,Emoji_like,8,1,0.00004025215560356296
+Egyptian,ː,U+02D0,MODIFIER LETTER TRIANGULAR COLON,Lm,other_script_letter,Other_or_unclassified,8,5,0.00004025215560356296
+Egyptian,к,U+043A,CYRILLIC SMALL LETTER KA,Ll,other_script_letter,Cyrillic,8,4,0.00004025215560356296
+Egyptian,る,U+308B,HIRAGANA LETTER RU,Lo,other_script_letter,Japanese_Kana,8,2,0.00004025215560356296
+Egyptian,р,U+0440,CYRILLIC SMALL LETTER ER,Ll,other_script_letter,Cyrillic,8,5,0.00004025215560356296
+Egyptian,θ,U+03B8,GREEK SMALL LETTER THETA,Ll,other_script_letter,Greek,8,5,0.00004025215560356296
+Egyptian,т,U+0442,CYRILLIC SMALL LETTER TE,Ll,other_script_letter,Cyrillic,8,5,0.00004025215560356296
+Egyptian,″,U+2033,DOUBLE PRIME,Po,other_unicode_punctuation,Other_or_unclassified,8,5,0.00004025215560356296
+Egyptian,↑,U+2191,UPWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,8,3,0.00004025215560356296
+Egyptian, ,U+00A0,NO-BREAK SPACE,Zs,whitespace,ASCII_or_whitespace,8,2,0.00004025215560356296
+Egyptian,ς,U+03C2,GREEK SMALL LETTER FINAL SIGMA,Ll,other_script_letter,Greek,8,6,0.00004025215560356296
+Egyptian,ῖ,U+1FD6,GREEK SMALL LETTER IOTA WITH PERISPOMENI,Ll,other_script_letter,Greek,8,1,0.00004025215560356296
+Egyptian,Δ,U+0394,GREEK CAPITAL LETTER DELTA,Lu,other_script_letter,Greek,8,3,0.00004025215560356296
+Egyptian,í,U+00ED,LATIN SMALL LETTER I WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,8,4,0.00004025215560356296
+Egyptian,🤲,U+1F932,PALMS UP TOGETHER,So,emoji_like_or_emoji_component,Emoji_like,7,7,0.00003522063615311759
+Egyptian,گ,U+06AF,ARABIC LETTER GAF,Lo,arabic_letter,Arabic,7,2,0.00003522063615311759
+Egyptian,κ,U+03BA,GREEK SMALL LETTER KAPPA,Ll,other_script_letter,Greek,7,3,0.00003522063615311759
+Egyptian,お,U+304A,HIRAGANA LETTER O,Lo,other_script_letter,Japanese_Kana,7,2,0.00003522063615311759
+Egyptian,😎,U+1F60E,SMILING FACE WITH SUNGLASSES,So,emoji_like_or_emoji_component,Emoji_like,7,7,0.00003522063615311759
+Egyptian,🏼,U+1F3FC,EMOJI MODIFIER FITZPATRICK TYPE-3,Sk,emoji_like_or_emoji_component,Emoji_like,7,7,0.00003522063615311759
+Egyptian,♐,U+2650,SAGITTARIUS,So,emoji_like_or_emoji_component,Emoji_like,7,2,0.00003522063615311759
+Egyptian,と,U+3068,HIRAGANA LETTER TO,Lo,other_script_letter,Japanese_Kana,7,2,0.00003522063615311759
+Egyptian,л,U+043B,CYRILLIC SMALL LETTER EL,Ll,other_script_letter,Cyrillic,7,3,0.00003522063615311759
+Egyptian,こ,U+3053,HIRAGANA LETTER KO,Lo,other_script_letter,Japanese_Kana,6,2,0.00003018911670267222
+Egyptian,η,U+03B7,GREEK SMALL LETTER ETA,Ll,other_script_letter,Greek,6,4,0.00003018911670267222
+Egyptian,け,U+3051,HIRAGANA LETTER KE,Lo,other_script_letter,Japanese_Kana,6,1,0.00003018911670267222
+Egyptian,し,U+3057,HIRAGANA LETTER SI,Lo,other_script_letter,Japanese_Kana,6,2,0.00003018911670267222
+Egyptian,έ,U+03AD,GREEK SMALL LETTER EPSILON WITH TONOS,Ll,other_script_letter,Greek,6,4,0.00003018911670267222
+Egyptian,て,U+3066,HIRAGANA LETTER TE,Lo,other_script_letter,Japanese_Kana,6,2,0.00003018911670267222
+Egyptian,ā,U+0101,LATIN SMALL LETTER A WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,6,2,0.00003018911670267222
+Egyptian,♦,U+2666,BLACK DIAMOND SUIT,So,emoji_like_or_emoji_component,Emoji_like,6,1,0.00003018911670267222
+Egyptian,Р,U+0420,CYRILLIC CAPITAL LETTER ER,Lu,other_script_letter,Cyrillic,6,3,0.00003018911670267222
+Egyptian,ﷺ,U+FDFA,ARABIC LIGATURE SALLALLAHOU ALAYHE WASALLAM,Lo,arabic_letter,Arabic,6,1,0.00003018911670267222
+Egyptian,Ç,U+00C7,LATIN CAPITAL LETTER C WITH CEDILLA,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,6,1,0.00003018911670267222
+Egyptian,ۚ,U+06DA,ARABIC SMALL HIGH JEEM,Mn,arabic_mark_or_diacritic,Arabic,6,5,0.00003018911670267222
+Egyptian,¾,U+00BE,VULGAR FRACTION THREE QUARTERS,No,other_unicode_number,Other_or_unclassified,5,4,0.000025157597252226848
+Egyptian,が,U+304C,HIRAGANA LETTER GA,Lo,other_script_letter,Japanese_Kana,5,2,0.000025157597252226848
+Egyptian,い,U+3044,HIRAGANA LETTER I,Lo,other_script_letter,Japanese_Kana,5,2,0.000025157597252226848
+Egyptian,よ,U+3088,HIRAGANA LETTER YO,Lo,other_script_letter,Japanese_Kana,5,2,0.000025157597252226848
+Egyptian,め,U+3081,HIRAGANA LETTER ME,Lo,other_script_letter,Japanese_Kana,5,2,0.000025157597252226848
+Egyptian,✺,U+273A,SIXTEEN POINTED ASTERISK,So,emoji_like_or_emoji_component,Emoji_like,5,1,0.000025157597252226848
+Egyptian,♊,U+264A,GEMINI,So,emoji_like_or_emoji_component,Emoji_like,5,2,0.000025157597252226848
+Egyptian,м,U+043C,CYRILLIC SMALL LETTER EM,Ll,other_script_letter,Cyrillic,5,3,0.000025157597252226848
+Egyptian,ύ,U+03CD,GREEK SMALL LETTER UPSILON WITH TONOS,Ll,other_script_letter,Greek,5,3,0.000025157597252226848
+Egyptian,ú,U+00FA,LATIN SMALL LETTER U WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,5,2,0.000025157597252226848
+Egyptian,😉,U+1F609,WINKING FACE,So,emoji_like_or_emoji_component,Emoji_like,5,4,0.000025157597252226848
+Egyptian,⚽,U+26BD,SOCCER BALL,So,emoji_like_or_emoji_component,Emoji_like,5,5,0.000025157597252226848
+Egyptian,ὑ,U+1F51,GREEK SMALL LETTER UPSILON WITH DASIA,Ll,other_script_letter,Greek,5,1,0.000025157597252226848
+Egyptian,⁴,U+2074,SUPERSCRIPT FOUR,No,other_unicode_number,Other_or_unclassified,5,1,0.000025157597252226848
+Egyptian,す,U+3059,HIRAGANA LETTER SU,Lo,other_script_letter,Japanese_Kana,5,2,0.000025157597252226848
+Egyptian,の,U+306E,HIRAGANA LETTER NO,Lo,other_script_letter,Japanese_Kana,4,1,0.00002012607780178148
+Egyptian,ɑ,U+0251,LATIN SMALL LETTER ALPHA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,2,0.00002012607780178148
+Egyptian,ί,U+03AF,GREEK SMALL LETTER IOTA WITH TONOS,Ll,other_script_letter,Greek,4,2,0.00002012607780178148
+Egyptian,у,U+0443,CYRILLIC SMALL LETTER U,Ll,other_script_letter,Cyrillic,4,3,0.00002012607780178148
+Egyptian,➜,U+279C,HEAVY ROUND-TIPPED RIGHTWARDS ARROW,So,emoji_like_or_emoji_component,Emoji_like,4,1,0.00002012607780178148
+Egyptian,³,U+00B3,SUPERSCRIPT THREE,No,other_unicode_number,Other_or_unclassified,4,2,0.00002012607780178148
+Egyptian,ま,U+307E,HIRAGANA LETTER MA,Lo,other_script_letter,Japanese_Kana,4,2,0.00002012607780178148
+Egyptian,ç,U+00E7,LATIN SMALL LETTER C WITH CEDILLA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,3,0.00002012607780178148
+Egyptian,ŋ,U+014B,LATIN SMALL LETTER ENG,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,2,0.00002012607780178148
+Egyptian,😁,U+1F601,GRINNING FACE WITH SMILING EYES,So,emoji_like_or_emoji_component,Emoji_like,4,3,0.00002012607780178148
+Egyptian,ʌ,U+028C,LATIN SMALL LETTER TURNED V,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,2,0.00002012607780178148
+Egyptian,​,U+200B,ZERO WIDTH SPACE,Cf,unicode_format_control,Other_or_unclassified,4,2,0.00002012607780178148
+Egyptian,−,U+2212,MINUS SIGN,Sm,other_unicode_symbol,Other_or_unclassified,4,3,0.00002012607780178148
+Egyptian,💪,U+1F4AA,FLEXED BICEPS,So,emoji_like_or_emoji_component,Emoji_like,4,4,0.00002012607780178148
+Egyptian,😍,U+1F60D,SMILING FACE WITH HEART-SHAPED EYES,So,emoji_like_or_emoji_component,Emoji_like,4,4,0.00002012607780178148
+Egyptian,🌟,U+1F31F,GLOWING STAR,So,emoji_like_or_emoji_component,Emoji_like,4,3,0.00002012607780178148
+Egyptian,ی,U+06CC,ARABIC LETTER FARSI YEH,Lo,arabic_letter,Arabic,4,3,0.00002012607780178148
+Egyptian,あ,U+3042,HIRAGANA LETTER A,Lo,other_script_letter,Japanese_Kana,4,1,0.00002012607780178148
+Egyptian,‌,U+200C,ZERO WIDTH NON-JOINER,Cf,unicode_format_control,Other_or_unclassified,4,1,0.00002012607780178148
+Egyptian,ۖ,U+06D6,ARABIC SMALL HIGH LIGATURE SAD WITH LAM WITH ALEF MAKSURA,Mn,arabic_mark_or_diacritic,Arabic,4,3,0.00002012607780178148
+Egyptian,М,U+041C,CYRILLIC CAPITAL LETTER EM,Lu,other_script_letter,Cyrillic,4,2,0.00002012607780178148
+Egyptian,ろ,U+308D,HIRAGANA LETTER RO,Lo,other_script_letter,Japanese_Kana,4,1,0.00002012607780178148
+Egyptian,Ö,U+00D6,LATIN CAPITAL LETTER O WITH DIAERESIS,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,1,0.00002012607780178148
+Egyptian,年,U+5E74,CJK UNIFIED IDEOGRAPH-5E74,Lo,other_script_letter,Chinese_CJK,4,1,0.00002012607780178148
+Egyptian,を,U+3092,HIRAGANA LETTER WO,Lo,other_script_letter,Japanese_Kana,4,2,0.00002012607780178148
+Egyptian,民,U+6C11,CJK UNIFIED IDEOGRAPH-6C11,Lo,other_script_letter,Chinese_CJK,3,1,0.00001509455835133611
+Egyptian,ñ,U+00F1,LATIN SMALL LETTER N WITH TILDE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,2,0.00001509455835133611
+Egyptian,↩,U+21A9,LEFTWARDS ARROW WITH HOOK,So,other_unicode_symbol,Other_or_unclassified,3,1,0.00001509455835133611
+Egyptian,み,U+307F,HIRAGANA LETTER MI,Lo,other_script_letter,Japanese_Kana,3,1,0.00001509455835133611
+Egyptian,ɔ,U+0254,LATIN SMALL LETTER OPEN O,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,3,0.00001509455835133611
+Egyptian,υ,U+03C5,GREEK SMALL LETTER UPSILON,Ll,other_script_letter,Greek,3,3,0.00001509455835133611
+Egyptian,❤,U+2764,HEAVY BLACK HEART,So,emoji_like_or_emoji_component,Emoji_like,3,3,0.00001509455835133611
+Egyptian,！,U+FF01,FULLWIDTH EXCLAMATION MARK,Po,other_unicode_punctuation,Other_or_unclassified,3,1,0.00001509455835133611
+Egyptian,§,U+00A7,SECTION SIGN,Po,other_unicode_punctuation,Other_or_unclassified,3,3,0.00001509455835133611
+Egyptian,や,U+3084,HIRAGANA LETTER YA,Lo,other_script_letter,Japanese_Kana,3,1,0.00001509455835133611
+Egyptian,っ,U+3063,HIRAGANA LETTER SMALL TU,Lo,other_script_letter,Japanese_Kana,3,1,0.00001509455835133611
+Egyptian,ו,U+05D5,HEBREW LETTER VAV,Lo,other_script_letter,Hebrew,3,1,0.00001509455835133611
+Egyptian,で,U+3067,HIRAGANA LETTER DE,Lo,other_script_letter,Japanese_Kana,3,2,0.00001509455835133611
+Egyptian,う,U+3046,HIRAGANA LETTER U,Lo,other_script_letter,Japanese_Kana,3,2,0.00001509455835133611
+Egyptian,б,U+0431,CYRILLIC SMALL LETTER BE,Ll,other_script_letter,Cyrillic,3,2,0.00001509455835133611
+Egyptian,≈,U+2248,ALMOST EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,3,2,0.00001509455835133611
+Egyptian,я,U+044F,CYRILLIC SMALL LETTER YA,Ll,other_script_letter,Cyrillic,3,2,0.00001509455835133611
+Egyptian,й,U+0439,CYRILLIC SMALL LETTER SHORT I,Ll,other_script_letter,Cyrillic,3,3,0.00001509455835133611
+Egyptian,訓,U+8A13,CJK UNIFIED IDEOGRAPH-8A13,Lo,other_script_letter,Chinese_CJK,3,1,0.00001509455835133611
+Egyptian,ы,U+044B,CYRILLIC SMALL LETTER YERU,Ll,other_script_letter,Cyrillic,3,2,0.00001509455835133611
+Egyptian,≠,U+2260,NOT EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,3,3,0.00001509455835133611
+Egyptian,正,U+6B63,CJK UNIFIED IDEOGRAPH-6B63,Lo,other_script_letter,Chinese_CJK,3,1,0.00001509455835133611
+Egyptian,音,U+97F3,CJK UNIFIED IDEOGRAPH-97F3,Lo,other_script_letter,Chinese_CJK,3,1,0.00001509455835133611
+Egyptian,‏,U+200F,RIGHT-TO-LEFT MARK,Cf,unicode_format_control,Other_or_unclassified,3,2,0.00001509455835133611
+Egyptian,←,U+2190,LEFTWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,3,2,0.00001509455835133611
+Egyptian,🏾,U+1F3FE,EMOJI MODIFIER FITZPATRICK TYPE-5,Sk,emoji_like_or_emoji_component,Emoji_like,3,1,0.00001509455835133611
+Egyptian,🙌,U+1F64C,PERSON RAISING BOTH HANDS IN CELEBRATION,So,emoji_like_or_emoji_component,Emoji_like,3,1,0.00001509455835133611
+Egyptian,ɒ,U+0252,LATIN SMALL LETTER TURNED ALPHA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,3,0.00001509455835133611
+Egyptian,ή,U+03AE,GREEK SMALL LETTER ETA WITH TONOS,Ll,other_script_letter,Greek,3,3,0.00001509455835133611
+Egyptian,æ,U+00E6,LATIN SMALL LETTER AE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,2,0.00001509455835133611
+Egyptian,く,U+304F,HIRAGANA LETTER KU,Lo,other_script_letter,Japanese_Kana,2,2,0.00001006303890089074
+Egyptian,明,U+660E,CJK UNIFIED IDEOGRAPH-660E,Lo,other_script_letter,Chinese_CJK,2,1,0.00001006303890089074
+Egyptian,ј,U+0458,CYRILLIC SMALL LETTER JE,Ll,other_script_letter,Cyrillic,2,1,0.00001006303890089074
+Egyptian,ī,U+012B,LATIN SMALL LETTER I WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,1,0.00001006303890089074
+Egyptian,ा,U+093E,DEVANAGARI VOWEL SIGN AA,Mc,other_script_mark,Devanagari,2,1,0.00001006303890089074
+Egyptian,ŏ,U+014F,LATIN SMALL LETTER O WITH BREVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,0.00001006303890089074
+Egyptian,▼,U+25BC,BLACK DOWN-POINTING TRIANGLE,So,other_unicode_symbol,Other_or_unclassified,2,2,0.00001006303890089074
+Egyptian,з,U+0437,CYRILLIC SMALL LETTER ZE,Ll,other_script_letter,Cyrillic,2,1,0.00001006303890089074
+Egyptian,☺,U+263A,WHITE SMILING FACE,So,emoji_like_or_emoji_component,Emoji_like,2,2,0.00001006303890089074
+Egyptian,∞,U+221E,INFINITY,Sm,other_unicode_symbol,Other_or_unclassified,2,1,0.00001006303890089074
+Egyptian,д,U+0434,CYRILLIC SMALL LETTER DE,Ll,other_script_letter,Cyrillic,2,1,0.00001006303890089074
+Egyptian,▲,U+25B2,BLACK UP-POINTING TRIANGLE,So,other_unicode_symbol,Other_or_unclassified,2,2,0.00001006303890089074
+Egyptian,χ,U+03C7,GREEK SMALL LETTER CHI,Ll,other_script_letter,Greek,2,2,0.00001006303890089074
+Egyptian,麻,U+9EBB,CJK UNIFIED IDEOGRAPH-9EBB,Lo,other_script_letter,Chinese_CJK,2,1,0.00001006303890089074
+Egyptian,ĭ,U+012D,LATIN SMALL LETTER I WITH BREVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,1,0.00001006303890089074
+Egyptian,醉,U+9189,CJK UNIFIED IDEOGRAPH-9189,Lo,other_script_letter,Chinese_CJK,2,1,0.00001006303890089074
+Egyptian,ɛ,U+025B,LATIN SMALL LETTER OPEN E,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,0.00001006303890089074
+Egyptian,è,U+00E8,LATIN SMALL LETTER E WITH GRAVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,0.00001006303890089074
+Egyptian,⌋,U+230B,RIGHT FLOOR,Pe,other_unicode_punctuation,Other_or_unclassified,2,1,0.00001006303890089074
+Egyptian,♋,U+264B,CANCER,So,emoji_like_or_emoji_component,Emoji_like,2,1,0.00001006303890089074
+Egyptian,ὴ,U+1F74,GREEK SMALL LETTER ETA WITH VARIA,Ll,other_script_letter,Greek,2,1,0.00001006303890089074
+Egyptian,´,U+00B4,ACUTE ACCENT,Sk,other_unicode_symbol,Other_or_unclassified,2,2,0.00001006303890089074
+Egyptian,き,U+304D,HIRAGANA LETTER KI,Lo,other_script_letter,Japanese_Kana,2,1,0.00001006303890089074
+Egyptian,Č,U+010C,LATIN CAPITAL LETTER C WITH CARON,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,1,0.00001006303890089074
+Egyptian,♑,U+2651,CAPRICORN,So,emoji_like_or_emoji_component,Emoji_like,2,2,0.00001006303890089074
+Egyptian,🎬,U+1F3AC,CLAPPER BOARD,So,emoji_like_or_emoji_component,Emoji_like,2,2,0.00001006303890089074
+Egyptian,ン,U+30F3,KATAKANA LETTER N,Lo,other_script_letter,Japanese_Kana,2,1,0.00001006303890089074
+Egyptian,›,U+203A,SINGLE RIGHT-POINTING ANGLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,2,1,0.00001006303890089074
+Egyptian,ῆ,U+1FC6,GREEK SMALL LETTER ETA WITH PERISPOMENI,Ll,other_script_letter,Greek,2,2,0.00001006303890089074
+Egyptian,♏,U+264F,SCORPIUS,So,emoji_like_or_emoji_component,Emoji_like,2,1,0.00001006303890089074
+Egyptian,Θ,U+0398,GREEK CAPITAL LETTER THETA,Lu,other_script_letter,Greek,2,2,0.00001006303890089074
+Egyptian,Τ,U+03A4,GREEK CAPITAL LETTER TAU,Lu,other_script_letter,Greek,2,1,0.00001006303890089074
+Egyptian,ך,U+05DA,HEBREW LETTER FINAL KAF,Lo,other_script_letter,Hebrew,2,2,0.00001006303890089074
+Egyptian,ה,U+05D4,HEBREW LETTER HE,Lo,other_script_letter,Hebrew,2,1,0.00001006303890089074
+Egyptian,ῦ,U+1FE6,GREEK SMALL LETTER UPSILON WITH PERISPOMENI,Ll,other_script_letter,Greek,2,1,0.00001006303890089074
+Egyptian,Ἰ,U+1F38,GREEK CAPITAL LETTER IOTA WITH PSILI,Lu,other_script_letter,Greek,2,1,0.00001006303890089074
+Egyptian,ר,U+05E8,HEBREW LETTER RESH,Lo,other_script_letter,Hebrew,2,1,0.00001006303890089074
+Egyptian,י,U+05D9,HEBREW LETTER YOD,Lo,other_script_letter,Hebrew,2,2,0.00001006303890089074
+Egyptian,出,U+51FA,CJK UNIFIED IDEOGRAPH-51FA,Lo,other_script_letter,Chinese_CJK,2,1,0.00001006303890089074
+Egyptian,ˤ,U+02E4,MODIFIER LETTER SMALL REVERSED GLOTTAL STOP,Lm,other_script_letter,Other_or_unclassified,2,1,0.00001006303890089074
+Egyptian,п,U+043F,CYRILLIC SMALL LETTER PE,Ll,other_script_letter,Cyrillic,2,1,0.00001006303890089074
+Egyptian,õ,U+00F5,LATIN SMALL LETTER O WITH TILDE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,0.00001006303890089074
+Egyptian,П,U+041F,CYRILLIC CAPITAL LETTER PE,Lu,other_script_letter,Cyrillic,2,1,0.00001006303890089074
+Egyptian,ک,U+06A9,ARABIC LETTER KEHEH,Lo,arabic_letter,Arabic,2,2,0.00001006303890089074
+Egyptian,К,U+041A,CYRILLIC CAPITAL LETTER KA,Lu,other_script_letter,Cyrillic,2,2,0.00001006303890089074
+Egyptian,ê,U+00EA,LATIN SMALL LETTER E WITH CIRCUMFLEX,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,0.00001006303890089074
+Egyptian,ۙ,U+06D9,ARABIC SMALL HIGH LAM ALEF,Mn,arabic_mark_or_diacritic,Arabic,2,1,0.00001006303890089074
+Egyptian,ἷ,U+1F37,GREEK SMALL LETTER IOTA WITH DASIA AND PERISPOMENI,Ll,other_script_letter,Greek,2,1,0.00001006303890089074
+Egyptian,🏻,U+1F3FB,EMOJI MODIFIER FITZPATRICK TYPE-1-2,Sk,emoji_like_or_emoji_component,Emoji_like,2,2,0.00001006303890089074
+Egyptian,ھ,U+06BE,ARABIC LETTER HEH DOACHASHMEE,Lo,arabic_letter,Arabic,2,1,0.00001006303890089074
+Egyptian,ἵ,U+1F35,GREEK SMALL LETTER IOTA WITH DASIA AND OXIA,Ll,other_script_letter,Greek,2,1,0.00001006303890089074
+Egyptian,⌊,U+230A,LEFT FLOOR,Ps,other_unicode_punctuation,Other_or_unclassified,2,1,0.00001006303890089074
+Egyptian,🌍,U+1F30D,EARTH GLOBE EUROPE-AFRICA,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,吉,U+5409,CJK UNIFIED IDEOGRAPH-5409,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,ʁ,U+0281,LATIN LETTER SMALL CAPITAL INVERTED R,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,👀,U+1F440,EYES,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,🌈,U+1F308,RAINBOW,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,📸,U+1F4F8,CAMERA WITH FLASH,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,▪,U+25AA,BLACK SMALL SQUARE,So,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,Ü,U+00DC,LATIN CAPITAL LETTER U WITH DIAERESIS,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,≥,U+2265,GREATER-THAN OR EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,😮,U+1F62E,FACE WITH OPEN MOUTH,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,😐,U+1F610,NEUTRAL FACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,½,U+00BD,VULGAR FRACTION ONE HALF,No,other_unicode_number,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,宗,U+5B97,CJK UNIFIED IDEOGRAPH-5B97,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,世,U+4E16,CJK UNIFIED IDEOGRAPH-4E16,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,文,U+6587,CJK UNIFIED IDEOGRAPH-6587,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,漢,U+6F22,CJK UNIFIED IDEOGRAPH-6F22,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,😛,U+1F61B,FACE WITH STUCK-OUT TONGUE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,ʃ,U+0283,LATIN SMALL LETTER ESH,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,‰,U+2030,PER MILLE SIGN,Po,other_unicode_punctuation,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,ɾ,U+027E,LATIN SMALL LETTER R WITH FISHHOOK,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,Μ,U+039C,GREEK CAPITAL LETTER MU,Lu,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,ώ,U+03CE,GREEK SMALL LETTER OMEGA WITH TONOS,Ll,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,Ὄ,U+1F4C,GREEK CAPITAL LETTER OMICRON WITH PSILI AND OXIA,Lu,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,¯,U+00AF,MACRON,Sk,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,🌷,U+1F337,TULIP,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,ע,U+05E2,HEBREW LETTER AYIN,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,ן,U+05DF,HEBREW LETTER FINAL NUN,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,ח,U+05D7,HEBREW LETTER HET,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,ל,U+05DC,HEBREW LETTER LAMED,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,ש,U+05E9,HEBREW LETTER SHIN,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,チ,U+30C1,KATAKANA LETTER TI,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,ô,U+00F4,LATIN SMALL LETTER O WITH CIRCUMFLEX,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,צ,U+05E6,HEBREW LETTER TSADI,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,ק,U+05E7,HEBREW LETTER QOF,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,ḗ,U+1E17,LATIN SMALL LETTER E WITH MACRON AND ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,Ι,U+0399,GREEK CAPITAL LETTER IOTA,Lu,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,※,U+203B,REFERENCE MARK,Po,other_unicode_punctuation,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,É,U+00C9,LATIN CAPITAL LETTER E WITH ACUTE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ă,U+0103,LATIN SMALL LETTER A WITH BREVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ә,U+04D9,CYRILLIC SMALL LETTER SCHWA,Ll,other_script_letter,Cyrillic,1,1,5.03151945044537e-6
+Egyptian,Σ,U+03A3,GREEK CAPITAL LETTER SIGMA,Lu,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,豉,U+8C49,CJK UNIFIED IDEOGRAPH-8C49,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,豆,U+8C46,CJK UNIFIED IDEOGRAPH-8C46,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,۵,U+06F5,EXTENDED ARABIC-INDIC DIGIT FIVE,Nd,extended_arabic_indic_digit,Arabic,1,1,5.03151945044537e-6
+Egyptian,🙁,U+1F641,SLIGHTLY FROWNING FACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,¼,U+00BC,VULGAR FRACTION ONE QUARTER,No,other_unicode_number,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,⚠,U+26A0,WARNING SIGN,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,♉,U+2649,TAURUS,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,↓,U+2193,DOWNWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,🇸,U+1F1F8,REGIONAL INDICATOR SYMBOL LETTER S,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,🇺,U+1F1FA,REGIONAL INDICATOR SYMBOL LETTER U,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,۠,U+06E0,ARABIC SMALL HIGH UPRIGHT RECTANGULAR ZERO,Mn,arabic_mark_or_diacritic,Arabic,1,1,5.03151945044537e-6
+Egyptian,۴,U+06F4,EXTENDED ARABIC-INDIC DIGIT FOUR,Nd,extended_arabic_indic_digit,Arabic,1,1,5.03151945044537e-6
+Egyptian,č,U+010D,LATIN SMALL LETTER C WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,Š,U+0160,LATIN CAPITAL LETTER S WITH CARON,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,😂,U+1F602,FACE WITH TEARS OF JOY,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,∈,U+2208,ELEMENT OF,Sm,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,ά,U+03AC,GREEK SMALL LETTER ALPHA WITH TONOS,Ll,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,ℹ,U+2139,INFORMATION SOURCE,Ll,other_script_letter,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,📖,U+1F4D6,OPEN BOOK,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,📦,U+1F4E6,PACKAGE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,🤞,U+1F91E,HAND WITH INDEX AND MIDDLE FINGERS CROSSED,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,º,U+00BA,MASCULINE ORDINAL INDICATOR,Lo,other_script_letter,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,ɹ,U+0279,LATIN SMALL LETTER TURNED R,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,🕊,U+1F54A,DOVE OF PEACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,🌤,U+1F324,WHITE SUN WITH SMALL CLOUD,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,۳,U+06F3,EXTENDED ARABIC-INDIC DIGIT THREE,Nd,extended_arabic_indic_digit,Arabic,1,1,5.03151945044537e-6
+Egyptian,〒,U+3012,POSTAL MARK,So,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,۲,U+06F2,EXTENDED ARABIC-INDIC DIGIT TWO,Nd,extended_arabic_indic_digit,Arabic,1,1,5.03151945044537e-6
+Egyptian,ë,U+00EB,LATIN SMALL LETTER E WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ɡ,U+0261,LATIN SMALL LETTER SCRIPT G,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,Ν,U+039D,GREEK CAPITAL LETTER NU,Lu,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,ū,U+016B,LATIN SMALL LETTER U WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,Ê,U+00CA,LATIN CAPITAL LETTER E WITH CIRCUMFLEX,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,🌿,U+1F33F,HERB,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,ἕ,U+1F15,GREEK SMALL LETTER EPSILON WITH DASIA AND OXIA,Ll,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,È,U+00C8,LATIN CAPITAL LETTER E WITH GRAVE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,۱,U+06F1,EXTENDED ARABIC-INDIC DIGIT ONE,Nd,extended_arabic_indic_digit,Arabic,1,1,5.03151945044537e-6
+Egyptian,□,U+25A1,WHITE SQUARE,So,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,💙,U+1F499,BLUE HEART,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,च,U+091A,DEVANAGARI LETTER CA,Lo,other_script_letter,Devanagari,1,1,5.03151945044537e-6
+Egyptian,月,U+6708,CJK UNIFIED IDEOGRAPH-6708,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,त,U+0924,DEVANAGARI LETTER TA,Lo,other_script_letter,Devanagari,1,1,5.03151945044537e-6
+Egyptian,ु,U+0941,DEVANAGARI VOWEL SIGN U,Mn,other_script_mark,Devanagari,1,1,5.03151945044537e-6
+Egyptian,ʋ,U+028B,LATIN SMALL LETTER V WITH HOOK,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,̌,U+030C,COMBINING CARON,Mn,other_script_mark,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,र,U+0930,DEVANAGARI LETTER RA,Lo,other_script_letter,Devanagari,1,1,5.03151945044537e-6
+Egyptian,ǎ,U+01CE,LATIN SMALL LETTER A WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,्,U+094D,DEVANAGARI SIGN VIRAMA,Mn,other_script_mark,Devanagari,1,1,5.03151945044537e-6
+Egyptian,म,U+092E,DEVANAGARI LETTER MA,Lo,other_script_letter,Devanagari,1,1,5.03151945044537e-6
+Egyptian,👽,U+1F47D,EXTRATERRESTRIAL ALIEN,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,स,U+0938,DEVANAGARI LETTER SA,Lo,other_script_letter,Devanagari,1,1,5.03151945044537e-6
+Egyptian,ä,U+00E4,LATIN SMALL LETTER A WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ۗ,U+06D7,ARABIC SMALL HIGH LIGATURE QAF WITH LAM WITH ALEF MAKSURA,Mn,arabic_mark_or_diacritic,Arabic,1,1,5.03151945044537e-6
+Egyptian,ø,U+00F8,LATIN SMALL LETTER O WITH STROKE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ı,U+0131,LATIN SMALL LETTER DOTLESS I,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ؕ,U+0615,ARABIC SMALL HIGH TAH,Mn,arabic_mark_or_diacritic,Arabic,1,1,5.03151945044537e-6
+Egyptian,⁦,U+2066,LEFT-TO-RIGHT ISOLATE,Cf,unicode_format_control,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,‚,U+201A,SINGLE LOW-9 QUOTATION MARK,Ps,other_unicode_punctuation,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,🤓,U+1F913,NERD FACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,ф,U+0444,CYRILLIC SMALL LETTER EF,Ll,other_script_letter,Cyrillic,1,1,5.03151945044537e-6
+Egyptian,ь,U+044C,CYRILLIC SMALL LETTER SOFT SIGN,Ll,other_script_letter,Cyrillic,1,1,5.03151945044537e-6
+Egyptian,⁩,U+2069,POP DIRECTIONAL ISOLATE,Cf,unicode_format_control,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,ч,U+0447,CYRILLIC SMALL LETTER CHE,Ll,other_script_letter,Cyrillic,1,1,5.03151945044537e-6
+Egyptian,И,U+0418,CYRILLIC CAPITAL LETTER I,Lu,other_script_letter,Cyrillic,1,1,5.03151945044537e-6
+Egyptian,ם,U+05DD,HEBREW LETTER FINAL MEM,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,ִ,U+05B4,HEBREW POINT HIRIQ,Mn,other_script_mark,Hebrew,1,1,5.03151945044537e-6
+Egyptian,א,U+05D0,HEBREW LETTER ALEF,Lo,other_script_letter,Hebrew,1,1,5.03151945044537e-6
+Egyptian,↳,U+21B3,DOWNWARDS ARROW WITH TIP RIGHTWARDS,So,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,状,U+72B6,CJK UNIFIED IDEOGRAPH-72B6,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,賀,U+8CC0,CJK UNIFIED IDEOGRAPH-8CC0,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,⇅,U+21C5,UPWARDS ARROW LEFTWARDS OF DOWNWARDS ARROW,So,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,始,U+59CB,CJK UNIFIED IDEOGRAPH-59CB,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,🌙,U+1F319,CRESCENT MOON,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,願,U+9858,CJK UNIFIED IDEOGRAPH-9858,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,ἀ,U+1F00,GREEK SMALL LETTER ALPHA WITH PSILI,Ll,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,も,U+3082,HIRAGANA LETTER MO,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,今,U+4ECA,CJK UNIFIED IDEOGRAPH-4ECA,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,辞,U+8F9E,CJK UNIFIED IDEOGRAPH-8F9E,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,ざ,U+3056,HIRAGANA LETTER ZA,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,ご,U+3054,HIRAGANA LETTER GO,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,書,U+66F8,CJK UNIFIED IDEOGRAPH-66F8,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,形,U+5F62,CJK UNIFIED IDEOGRAPH-5F62,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,踊,U+8E0A,CJK UNIFIED IDEOGRAPH-8E0A,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,大,U+5927,CJK UNIFIED IDEOGRAPH-5927,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,好,U+597D,CJK UNIFIED IDEOGRAPH-597D,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,戦,U+6226,CJK UNIFIED IDEOGRAPH-6226,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,嫌,U+5ACC,CJK UNIFIED IDEOGRAPH-5ACC,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,映,U+6620,CJK UNIFIED IDEOGRAPH-6620,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,良,U+826F,CJK UNIFIED IDEOGRAPH-826F,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,画,U+753B,CJK UNIFIED IDEOGRAPH-753B,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,見,U+898B,CJK UNIFIED IDEOGRAPH-898B,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,仕,U+4ED5,CJK UNIFIED IDEOGRAPH-4ED5,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,り,U+308A,HIRAGANA LETTER RI,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,趣,U+8DA3,CJK UNIFIED IDEOGRAPH-8DA3,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,降,U+964D,CJK UNIFIED IDEOGRAPH-964D,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,味,U+5473,CJK UNIFIED IDEOGRAPH-5473,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,【,U+3010,LEFT BLACK LENTICULAR BRACKET,Ps,other_unicode_punctuation,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,ゅ,U+3085,HIRAGANA LETTER SMALL YU,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,信,U+4FE1,CJK UNIFIED IDEOGRAPH-4FE1,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,入,U+5165,CJK UNIFIED IDEOGRAPH-5165,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,雨,U+96E8,CJK UNIFIED IDEOGRAPH-96E8,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,え,U+3048,HIRAGANA LETTER E,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,重,U+91CD,CJK UNIFIED IDEOGRAPH-91CD,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,山,U+5C71,CJK UNIFIED IDEOGRAPH-5C71,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,中,U+4E2D,CJK UNIFIED IDEOGRAPH-4E2D,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,松,U+677E,CJK UNIFIED IDEOGRAPH-677E,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,鶴,U+9DB4,CJK UNIFIED IDEOGRAPH-9DB4,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,冬,U+51AC,CJK UNIFIED IDEOGRAPH-51AC,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,抽,U+62BD,CJK UNIFIED IDEOGRAPH-62BD,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,🚰,U+1F6B0,POTABLE WATER SYMBOL,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,替,U+66FF,CJK UNIFIED IDEOGRAPH-66FF,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,】,U+3011,RIGHT BLACK LENTICULAR BRACKET,Pe,other_unicode_punctuation,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,🤩,U+1F929,GRINNING FACE WITH STAR EYES,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,ć,U+0107,LATIN SMALL LETTER C WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,着,U+7740,CJK UNIFIED IDEOGRAPH-7740,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,に,U+306B,HIRAGANA LETTER NI,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,引,U+5F15,CJK UNIFIED IDEOGRAPH-5F15,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,С,U+0421,CYRILLIC CAPITAL LETTER ES,Lu,other_script_letter,Cyrillic,1,1,5.03151945044537e-6
+Egyptian,🎄,U+1F384,CHRISTMAS TREE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,🎉,U+1F389,PARTY POPPER,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,♪,U+266A,EIGHTH NOTE,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,☆,U+2606,WHITE STAR,So,emoji_like_or_emoji_component,Emoji_like,1,1,5.03151945044537e-6
+Egyptian,Å,U+00C5,LATIN CAPITAL LETTER A WITH RING ABOVE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,€,U+20AC,EURO SIGN,Sc,other_unicode_symbol,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,𝑈,U+1D448,MATHEMATICAL ITALIC CAPITAL U,Lu,other_script_letter,Other_or_unclassified,1,1,5.03151945044537e-6
+Egyptian,ř,U+0159,LATIN SMALL LETTER R WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,机,U+673A,CJK UNIFIED IDEOGRAPH-673A,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,ů,U+016F,LATIN SMALL LETTER U WITH RING ABOVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ý,U+00FD,LATIN SMALL LETTER Y WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,ě,U+011B,LATIN SMALL LETTER E WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,キ,U+30AD,KATAKANA LETTER KI,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,ペ,U+30DA,KATAKANA LETTER PE,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,本,U+672C,CJK UNIFIED IDEOGRAPH-672C,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,鄧,U+9127,CJK UNIFIED IDEOGRAPH-9127,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,Ὅ,U+1F4D,GREEK CAPITAL LETTER OMICRON WITH DASIA AND OXIA,Lu,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,焼,U+713C,CJK UNIFIED IDEOGRAPH-713C,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,小,U+5C0F,CJK UNIFIED IDEOGRAPH-5C0F,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,食,U+98DF,CJK UNIFIED IDEOGRAPH-98DF,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,べ,U+3079,HIRAGANA LETTER BE,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,そ,U+305D,HIRAGANA LETTER SO,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,平,U+5E73,CJK UNIFIED IDEOGRAPH-5E73,Lo,other_script_letter,Chinese_CJK,1,1,5.03151945044537e-6
+Egyptian,ᾶ,U+1FB6,GREEK SMALL LETTER ALPHA WITH PERISPOMENI,Ll,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,ḥ,U+1E25,LATIN SMALL LETTER H WITH DOT BELOW,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,5.03151945044537e-6
+Egyptian,Ἀ,U+1F08,GREEK CAPITAL LETTER ALPHA WITH PSILI,Lu,other_script_letter,Greek,1,1,5.03151945044537e-6
+Egyptian,れ,U+308C,HIRAGANA LETTER RE,Lo,other_script_letter,Japanese_Kana,1,1,5.03151945044537e-6
+Egyptian,、,U+3001,IDEOGRAPHIC COMMA,Po,other_unicode_punctuation,Chinese_CJK,1,1,5.03151945044537e-6
+Franco, ,U+0020,SPACE,Zs,whitespace,ASCII_or_whitespace,3564897,10000,15.525371541803215
+Franco,a,U+0061,LATIN SMALL LETTER A,Ll,ascii_latin_letter,Latin_ASCII,3209376,9741,13.97705314272649
+Franco,e,U+0065,LATIN SMALL LETTER E,Ll,ascii_latin_letter,Latin_ASCII,2419767,9747,10.538251657648045
+Franco,l,U+006C,LATIN SMALL LETTER L,Ll,ascii_latin_letter,Latin_ASCII,1569758,9731,6.8364040197284615
+Franco,t,U+0074,LATIN SMALL LETTER T,Ll,ascii_latin_letter,Latin_ASCII,914438,9732,3.9824403627772273
+Franco,m,U+006D,LATIN SMALL LETTER M,Ll,ascii_latin_letter,Latin_ASCII,914148,9723,3.9811773928380894
+Franco,n,U+006E,LATIN SMALL LETTER N,Ll,ascii_latin_letter,Latin_ASCII,820213,9729,3.5720840092762964
+Franco,o,U+006F,LATIN SMALL LETTER O,Ll,ascii_latin_letter,Latin_ASCII,701226,9733,3.0538874432480103
+Franco,s,U+0073,LATIN SMALL LETTER S,Ll,ascii_latin_letter,Latin_ASCII,683575,9739,2.9770161246420677
+Franco,y,U+0079,LATIN SMALL LETTER Y,Ll,ascii_latin_letter,Latin_ASCII,663853,9697,2.8911254586431783
+Franco,h,U+0068,LATIN SMALL LETTER H,Ll,ascii_latin_letter,Latin_ASCII,652148,9710,2.8401493788583188
+Franco,r,U+0072,LATIN SMALL LETTER R,Ll,ascii_latin_letter,Latin_ASCII,624263,9736,2.718708286607075
+Franco,b,U+0062,LATIN SMALL LETTER B,Ll,ascii_latin_letter,Latin_ASCII,557595,9701,2.4283645628055353
+Franco,d,U+0064,LATIN SMALL LETTER D,Ll,ascii_latin_letter,Latin_ASCII,538473,9708,2.3450869380600348
+Franco,3,U+0033,DIGIT THREE,Nd,ascii_digit,ASCII_or_whitespace,491096,9841,2.1387568456237003
+Franco,w,U+0077,LATIN SMALL LETTER W,Ll,ascii_latin_letter,Latin_ASCII,471694,9704,2.054259801626618
+Franco,k,U+006B,LATIN SMALL LETTER K,Ll,ascii_latin_letter,Latin_ASCII,431293,9696,1.8783106688296842
+Franco,f,U+0066,LATIN SMALL LETTER F,Ll,ascii_latin_letter,Latin_ASCII,345710,9689,1.5055908195150631
+Franco,2,U+0032,DIGIT TWO,Nd,ascii_digit,ASCII_or_whitespace,323305,9862,1.4080155040447702
+Franco,7,U+0037,DIGIT SEVEN,Nd,ascii_digit,ASCII_or_whitespace,266575,9798,1.1609524535368603
+Franco,-,U+002D,HYPHEN-MINUS,Pd,ascii_punctuation,ASCII_or_whitespace,217888,6432,0.948917221030627
+Franco,g,U+0067,LATIN SMALL LETTER G,Ll,ascii_latin_letter,Latin_ASCII,211685,9682,0.9219027295393426
+Franco,.,U+002E,FULL STOP,Po,ascii_punctuation,ASCII_or_whitespace,195596,9963,0.8518340283297222
+Franco,",",U+002C,COMMA,Po,ascii_punctuation,ASCII_or_whitespace,191028,9600,0.8319400742539222
+Franco,i,U+0069,LATIN SMALL LETTER I,Ll,ascii_latin_letter,Latin_ASCII,174400,9378,0.7595239909850077
+Franco,z,U+007A,LATIN SMALL LETTER Z,Ll,ascii_latin_letter,Latin_ASCII,147132,9609,0.6407699761559985
+Franco,"
+",U+000A,UNKNOWN,Cc,whitespace,ASCII_or_whitespace,135508,9728,0.5901466569403464
+Franco,',U+0027,APOSTROPHE,Po,ascii_punctuation,ASCII_or_whitespace,132642,7789,0.5776650298866594
+Franco,ا,U+0627,ARABIC LETTER ALEF,Lo,arabic_letter,Arabic,91211,1140,0.3972301762714079
+Franco,5,U+0035,DIGIT FIVE,Nd,ascii_digit,ASCII_or_whitespace,67364,9132,0.2933748516554705
+Franco,ل,U+0644,ARABIC LETTER LAM,Lo,arabic_letter,Arabic,66500,926,0.28961207225059066
+Franco,q,U+0071,LATIN SMALL LETTER Q,Ll,ascii_latin_letter,Latin_ASCII,59425,8348,0.2587999608043812
+Franco,ي,U+064A,ARABIC LETTER YEH,Lo,arabic_letter,Arabic,51828,669,0.2257145034677235
+Franco,j,U+006A,LATIN SMALL LETTER J,Ll,ascii_latin_letter,Latin_ASCII,45050,7899,0.1961958474419415
+Franco,u,U+0075,LATIN SMALL LETTER U,Ll,ascii_latin_letter,Latin_ASCII,44525,7670,0.1939094363452263
+Franco,E,U+0045,LATIN CAPITAL LETTER E,Lu,ascii_latin_letter,Latin_ASCII,38899,5636,0.16940781952595077
+Franco,م,U+0645,ARABIC LETTER MEEM,Lo,arabic_letter,Arabic,38039,609,0.1656624603960935
+Franco,"""",U+0022,QUOTATION MARK,Po,ascii_punctuation,ASCII_or_whitespace,34448,5090,0.1500234084945616
+Franco,و,U+0648,ARABIC LETTER WAW,Lo,arabic_letter,Arabic,34177,657,0.148843184861781
+Franco,ن,U+0646,ARABIC LETTER NOON,Lo,arabic_letter,Arabic,32200,554,0.14023321393186494
+Franco,0,U+0030,DIGIT ZERO,Nd,ascii_digit,ASCII_or_whitespace,31475,5928,0.13707578908402016
+Franco,ت,U+062A,ARABIC LETTER TEH,Lo,arabic_letter,Arabic,30779,809,0.13404466123008918
+Franco,1,U+0031,DIGIT ONE,Nd,ascii_digit,ASCII_or_whitespace,30606,6176,0.13329123433536208
+Franco,6,U+0036,DIGIT SIX,Nd,ascii_digit,ASCII_or_whitespace,29965,6567,0.13049963526299171
+Franco,ر,U+0631,ARABIC LETTER REH,Lo,arabic_letter,Arabic,28531,747,0.12425446666739251
+Franco,c,U+0063,LATIN SMALL LETTER C,Ll,ascii_latin_letter,Latin_ASCII,27322,5790,0.1189891885418141
+Franco,A,U+0041,LATIN CAPITAL LETTER A,Lu,ascii_latin_letter,Latin_ASCII,25284,5517,0.11011355841780351
+Franco,ب,U+0628,ARABIC LETTER BEH,Lo,arabic_letter,Arabic,24301,511,0.10583252583100156
+Franco,M,U+004D,LATIN CAPITAL LETTER M,Lu,ascii_latin_letter,Latin_ASCII,20651,5092,0.08993652487288643
+Franco,:,U+003A,COLON,Po,ascii_punctuation,ASCII_or_whitespace,19203,5172,0.08363038531470815
+Franco,ع,U+0639,ARABIC LETTER AIN,Lo,arabic_letter,Arabic,18681,419,0.08135703942425991
+Franco,د,U+062F,ARABIC LETTER DAL,Lo,arabic_letter,Arabic,18592,432,0.08096943830500725
+Franco,p,U+0070,LATIN SMALL LETTER P,Ll,ascii_latin_letter,Latin_ASCII,17960,4509,0.07821703485143772
+Franco,9,U+0039,DIGIT NINE,Nd,ascii_digit,ASCII_or_whitespace,17629,4457,0.07677550709331823
+Franco,ة,U+0629,ARABIC LETTER TEH MARBUTA,Lo,arabic_letter,Arabic,16506,459,0.07188476488072555
+Franco,),U+0029,RIGHT PARENTHESIS,Pe,ascii_punctuation,ASCII_or_whitespace,16229,4449,0.07067841083541107
+Franco,S,U+0053,LATIN CAPITAL LETTER S,Lu,ascii_latin_letter,Latin_ASCII,16166,4445,0.07040404150380525
+Franco,B,U+0042,LATIN CAPITAL LETTER B,Lu,ascii_latin_letter,Latin_ASCII,16118,4846,0.07019499820353414
+Franco,س,U+0633,ARABIC LETTER SEEN,Lo,arabic_letter,Arabic,15968,490,0.06954173789018694
+Franco,(,U+0028,LEFT PARENTHESIS,Ps,ascii_punctuation,ASCII_or_whitespace,15871,4431,0.06911929622088908
+Franco,ه,U+0647,ARABIC LETTER HEH,Lo,arabic_letter,Arabic,15513,435,0.0675601816063671
+Franco,ك,U+0643,ARABIC LETTER KAF,Lo,arabic_letter,Arabic,15408,484,0.06710289938702407
+Franco,ف,U+0641,ARABIC LETTER FEH,Lo,arabic_letter,Arabic,15053,488,0.06555684997876904
+Franco,W,U+0057,LATIN CAPITAL LETTER W,Lu,ascii_latin_letter,Latin_ASCII,14596,4259,0.06356658355743791
+Franco,?,U+003F,QUESTION MARK,Po,ascii_punctuation,ASCII_or_whitespace,11638,3732,0.05068429017823119
+Franco,D,U+0044,LATIN CAPITAL LETTER D,Lu,ascii_latin_letter,Latin_ASCII,10566,3805,0.04601565647217656
+Franco,ق,U+0642,ARABIC LETTER QAF,Lo,arabic_letter,Arabic,10504,362,0.04574564220932638
+Franco,T,U+0054,LATIN CAPITAL LETTER T,Lu,ascii_latin_letter,Latin_ASCII,10297,3673,0.044844142976907246
+Franco,L,U+004C,LATIN CAPITAL LETTER L,Lu,ascii_latin_letter,Latin_ASCII,10246,3431,0.0446220344703692
+Franco,ح,U+062D,ARABIC LETTER HAH,Lo,arabic_letter,Arabic,9948,372,0.0433242239811861
+Franco,4,U+0034,DIGIT FOUR,Nd,ascii_digit,ASCII_or_whitespace,9862,4012,0.042949688068200376
+Franco,8,U+0038,DIGIT EIGHT,Nd,ascii_digit,ASCII_or_whitespace,9835,3616,0.04283210121179788
+Franco,F,U+0046,LATIN CAPITAL LETTER F,Lu,ascii_latin_letter,Latin_ASCII,9822,3661,0.042775485317974454
+Franco,ج,U+062C,ARABIC LETTER JEEM,Lo,arabic_letter,Arabic,9591,520,0.041769464435419776
+Franco,C,U+0043,LATIN CAPITAL LETTER C,Lu,ascii_latin_letter,Latin_ASCII,8417,2574,0.036656613716289047
+Franco,!,U+0021,EXCLAMATION MARK,Po,ascii_punctuation,ASCII_or_whitespace,8398,3530,0.03657386740993174
+Franco,K,U+004B,LATIN CAPITAL LETTER K,Lu,ascii_latin_letter,Latin_ASCII,8152,3188,0.03550252049604233
+Franco,،,U+060C,ARABIC COMMA,Po,arabic_punctuation,Arabic,7983,386,0.03476651387633782
+Franco,H,U+0048,LATIN CAPITAL LETTER H,Lu,ascii_latin_letter,Latin_ASCII,7924,3048,0.03450956481975459
+Franco,ش,U+0634,ARABIC LETTER SHEEN,Lo,arabic_letter,Arabic,7812,390,0.03402179711912202
+Franco,R,U+0052,LATIN CAPITAL LETTER R,Lu,ascii_latin_letter,Latin_ASCII,7514,2950,0.03272398662993892
+Franco,v,U+0076,LATIN SMALL LETTER V,Ll,ascii_latin_letter,Latin_ASCII,7312,2807,0.03184426274129803
+Franco,N,U+004E,LATIN CAPITAL LETTER N,Lu,ascii_latin_letter,Latin_ASCII,6548,2577,0.028516990211982972
+Franco,Y,U+0059,LATIN CAPITAL LETTER Y,Lu,ascii_latin_letter,Latin_ASCII,6498,2631,0.028299236774200574
+Franco,G,U+0047,LATIN CAPITAL LETTER G,Lu,ascii_latin_letter,Latin_ASCII,6170,2427,0.026870774222348036
+Franco,P,U+0050,LATIN CAPITAL LETTER P,Lu,ascii_latin_letter,Latin_ASCII,6076,2012,0.026461397759317124
+Franco,أ,U+0623,ARABIC LETTER ALEF WITH HAMZA ABOVE,Lo,arabic_letter,Arabic,5940,312,0.025869108408549
+Franco,ط,U+0637,ARABIC LETTER TAH,Lo,arabic_letter,Arabic,5847,412,0.02546408701427374
+Franco,ص,U+0635,ARABIC LETTER SAD,Lo,arabic_letter,Arabic,5539,359,0.02412272583753416
+Franco,خ,U+062E,ARABIC LETTER KHAH,Lo,arabic_letter,Arabic,4905,349,0.021361612246453342
+Franco,/,U+002F,SOLIDUS,Po,ascii_punctuation,ASCII_or_whitespace,4855,1466,0.02114385880867094
+Franco,|,U+007C,VERTICAL LINE,Sm,ascii_punctuation,ASCII_or_whitespace,4708,378,0.02050366370159069
+Franco,ز,U+0632,ARABIC LETTER ZAIN,Lo,arabic_letter,Arabic,4417,400,0.019236338693697126
+Franco,I,U+0049,LATIN CAPITAL LETTER I,Lu,ascii_latin_letter,Latin_ASCII,3991,1438,0.017381079403791088
+Franco,;,U+003B,SEMICOLON,Po,ascii_punctuation,ASCII_or_whitespace,3811,1471,0.016597167027774452
+Franco,’,U+2019,RIGHT SINGLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,3804,84,0.016566681546484916
+Franco,ض,U+0636,ARABIC LETTER DAD,Lo,arabic_letter,Arabic,3713,351,0.01617037028972095
+Franco,O,U+004F,LATIN CAPITAL LETTER O,Lu,ascii_latin_letter,Latin_ASCII,3510,1522,0.01528629133232441
+Franco,%,U+0025,PERCENT SIGN,Po,ascii_punctuation,ASCII_or_whitespace,3055,1217,0.013304735048504579
+Franco,x,U+0078,LATIN SMALL LETTER X,Ll,ascii_latin_letter,Latin_ASCII,2951,1338,0.012851807897917188
+Franco,ى,U+0649,ARABIC LETTER ALEF MAKSURA,Lo,arabic_letter,Arabic,2945,339,0.0128256774853833
+Franco,J,U+004A,LATIN CAPITAL LETTER J,Lu,ascii_latin_letter,Latin_ASCII,2822,1312,0.012290004028438599
+Franco,غ,U+063A,ARABIC LETTER GHAIN,Lo,arabic_letter,Arabic,2544,320,0.011079294914368461
+Franco,ث,U+062B,ARABIC LETTER THEH,Lo,arabic_letter,Arabic,2190,415,0.009537600574869076
+Franco,إ,U+0625,ARABIC LETTER ALEF WITH HAMZA BELOW,Lo,arabic_letter,Arabic,2048,218,0.008919180811567062
+Franco,V,U+0056,LATIN CAPITAL LETTER V,Lu,ascii_latin_letter,Latin_ASCII,1943,815,0.008461898592224024
+Franco,ئ,U+0626,ARABIC LETTER YEH WITH HAMZA ABOVE,Lo,arabic_letter,Arabic,1791,291,0.0077999281413655315
+Franco,Z,U+005A,LATIN CAPITAL LETTER Z,Lu,ascii_latin_letter,Latin_ASCII,1683,977,0.00732958071575555
+Franco,ء,U+0621,ARABIC LETTER HAMZA,Lo,arabic_letter,Arabic,1329,280,0.005787886376256165
+Franco,ظ,U+0638,ARABIC LETTER ZAH,Lo,arabic_letter,Arabic,1225,301,0.0053349592256687756
+Franco,U,U+0055,LATIN CAPITAL LETTER U,Lu,ascii_latin_letter,Latin_ASCII,1143,536,0.004977843587705641
+Franco,Q,U+0051,LATIN CAPITAL LETTER Q,Lu,ascii_latin_letter,Latin_ASCII,1080,533,0.0047034742560998185
+Franco,ذ,U+0630,ARABIC LETTER THAL,Lo,arabic_letter,Arabic,1077,248,0.004690409049832874
+Franco,ً,U+064B,ARABIC FATHATAN,Mn,arabic_mark_or_diacritic,Arabic,995,253,0.00433329341186974
+Franco,_,U+005F,LOW LINE,Pc,ascii_punctuation,ASCII_or_whitespace,804,113,0.003501475279540976
+Franco,[,U+005B,LEFT SQUARE BRACKET,Ps,ascii_punctuation,ASCII_or_whitespace,667,341,0.0029048308600172026
+Franco,],U+005D,RIGHT SQUARE BRACKET,Pe,ascii_punctuation,ASCII_or_whitespace,656,338,0.0028569251037050747
+Franco,=,U+003D,EQUALS SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,652,194,0.002839504828682483
+Franco,X,U+0058,LATIN CAPITAL LETTER X,Lu,ascii_latin_letter,Latin_ASCII,614,224,0.0026740122159678594
+Franco,•,U+2022,BULLET,Po,other_unicode_punctuation,Other_or_unclassified,593,71,0.002582555772099252
+Franco,+,U+002B,PLUS SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,580,201,0.0025259398782758284
+Franco,*,U+002A,ASTERISK,Po,ascii_punctuation,ASCII_or_whitespace,543,161,0.002364802334316853
+Franco,>,U+003E,GREATER-THAN SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,478,105,0.002081722865199734
+Franco,آ,U+0622,ARABIC LETTER ALEF WITH MADDA ABOVE,Lo,arabic_letter,Arabic,385,157,0.0016767014709244722
+Franco,ؤ,U+0624,ARABIC LETTER WAW WITH HAMZA ABOVE,Lo,arabic_letter,Arabic,366,162,0.0015939551645671607
+Franco,١,U+0661,ARABIC-INDIC DIGIT ONE,Nd,arabic_indic_digit,Arabic,346,74,0.001506853789454201
+Franco,َ,U+064E,ARABIC FATHA,Mn,arabic_mark_or_diacritic,Arabic,332,17,0.0014458828268751292
+Franco,؟,U+061F,ARABIC QUESTION MARK,Po,arabic_punctuation,Arabic,306,112,0.0013326510392282819
+Franco,٠,U+0660,ARABIC-INDIC DIGIT ZERO,Nd,arabic_indic_digit,Arabic,285,63,0.0012411945953596743
+Franco,؛,U+061B,ARABIC SEMICOLON,Po,arabic_punctuation,Arabic,281,90,0.0012237743203370823
+Franco,ِ,U+0650,ARABIC KASRA,Mn,arabic_mark_or_diacritic,Arabic,253,25,0.001101832395178939
+Franco,#,U+0023,NUMBER SIGN,Po,ascii_punctuation,ASCII_or_whitespace,226,91,0.0009842455387764435
+Franco,٢,U+0662,ARABIC-INDIC DIGIT TWO,Nd,arabic_indic_digit,Arabic,219,69,0.0009537600574869076
+Franco,<,U+003C,LESS-THAN SIGN,Sm,ascii_punctuation,ASCII_or_whitespace,218,59,0.0009494049887312596
+Franco,&,U+0026,AMPERSAND,Po,ascii_punctuation,ASCII_or_whitespace,215,137,0.0009363397824643157
+Franco,ā,U+0101,LATIN SMALL LETTER A WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,212,19,0.0009232745761973717
+Franco,@,U+0040,COMMERCIAL AT,Po,ascii_punctuation,ASCII_or_whitespace,206,157,0.0008971441636634838
+Franco,ـ,U+0640,ARABIC TATWEEL,Lm,arabic_tatweel,Arabic,189,75,0.0008231079948174682
+Franco,ّ,U+0651,ARABIC SHADDA,Mn,arabic_mark_or_diacritic,Arabic,165,80,0.0007185863446819167
+Franco,ُ,U+064F,ARABIC DAMMA,Mn,arabic_mark_or_diacritic,Arabic,153,55,0.0006663255196141409
+Franco,—,U+2014,EM DASH,Pd,other_unicode_punctuation,Other_or_unclassified,145,65,0.0006314849695689571
+Franco,©,U+00A9,COPYRIGHT SIGN,So,other_unicode_symbol,Other_or_unclassified,140,124,0.0006097096257907172
+Franco,–,U+2013,EN DASH,Pd,other_unicode_punctuation,Other_or_unclassified,131,56,0.0005705140069898854
+Franco,′,U+2032,PRIME,Po,other_unicode_punctuation,Other_or_unclassified,124,11,0.0005400285257003495
+Franco,٣,U+0663,ARABIC-INDIC DIGIT THREE,Nd,arabic_indic_digit,Arabic,114,52,0.0004964778381438697
+Franco,٥,U+0665,ARABIC-INDIC DIGIT FIVE,Nd,arabic_indic_digit,Arabic,111,49,0.00048341263187692574
+Franco,٨,U+0668,ARABIC-INDIC DIGIT EIGHT,Nd,arabic_indic_digit,Arabic,102,35,0.0004442170130760939
+Franco,٩,U+0669,ARABIC-INDIC DIGIT NINE,Nd,arabic_indic_digit,Arabic,98,35,0.000426796738053502
+Franco,”,U+201D,RIGHT DOUBLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,92,33,0.00040066632551961413
+Franco,“,U+201C,LEFT DOUBLE QUOTATION MARK,Pi,other_unicode_punctuation,Other_or_unclassified,91,33,0.00039631125676396615
+Franco,٤,U+0664,ARABIC-INDIC DIGIT FOUR,Nd,arabic_indic_digit,Arabic,84,44,0.0003658257754744303
+Franco,٦,U+0666,ARABIC-INDIC DIGIT SIX,Nd,arabic_indic_digit,Arabic,82,43,0.00035711563796313433
+Franco,é,U+00E9,LATIN SMALL LETTER E WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,79,42,0.0003440504316961904
+Franco,^,U+005E,CIRCUMFLEX ACCENT,Sk,ascii_punctuation,ASCII_or_whitespace,78,26,0.0003396953629405424
+Franco,$,U+0024,DOLLAR SIGN,Sc,ascii_punctuation,ASCII_or_whitespace,72,20,0.00031356495040665453
+Franco,°,U+00B0,DEGREE SIGN,So,other_unicode_symbol,Other_or_unclassified,71,21,0.00030920988165100656
+Franco,®,U+00AE,REGISTERED SIGN,So,other_unicode_symbol,Other_or_unclassified,66,32,0.00028743453787276666
+Franco,…,U+2026,HORIZONTAL ELLIPSIS,Po,other_unicode_punctuation,Other_or_unclassified,59,16,0.0002569490565832308
+Franco,٧,U+0667,ARABIC-INDIC DIGIT SEVEN,Nd,arabic_indic_digit,Arabic,53,31,0.00023081864404934292
+Franco,×,U+00D7,MULTIPLICATION SIGN,Sm,other_unicode_symbol,Other_or_unclassified,53,29,0.00023081864404934292
+Franco,»,U+00BB,RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,49,29,0.000213398369026751
+Franco,\,U+005C,REVERSE SOLIDUS,Po,ascii_punctuation,ASCII_or_whitespace,44,9,0.0001916230252485111
+Franco,😊,U+1F60A,SMILING FACE WITH SMILING EYES,So,emoji_like_or_emoji_component,Emoji_like,43,43,0.00018726795649286313
+Franco,ī,U+012B,LATIN SMALL LETTER I WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,38,4,0.00016549261271462323
+Franco,ö,U+00F6,LATIN SMALL LETTER O WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,34,14,0.0001480723376920313
+Franco,~,U+007E,TILDE,Sm,ascii_punctuation,ASCII_or_whitespace,32,22,0.00013936220018073535
+Franco,ˈ,U+02C8,MODIFIER LETTER VERTICAL LINE,Lm,other_script_letter,Other_or_unclassified,28,9,0.00012194192515814343
+Franco,ɪ,U+026A,LATIN LETTER SMALL CAPITAL I,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,26,8,0.00011323178764684747
+Franco,·,U+00B7,MIDDLE DOT,Po,other_unicode_punctuation,Other_or_unclassified,26,10,0.00011323178764684747
+Franco,á,U+00E1,LATIN SMALL LETTER A WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,24,11,0.00010452165013555151
+Franco,ū,U+016B,LATIN SMALL LETTER U WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,22,4,0.00009581151262425555
+Franco,ʊ,U+028A,LATIN SMALL LETTER UPSILON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,22,3,0.00009581151262425555
+Franco,ō,U+014D,LATIN SMALL LETTER O WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,21,7,0.00009145644386860757
+Franco,™,U+2122,TRADE MARK SIGN,So,other_unicode_symbol,Other_or_unclassified,21,14,0.00009145644386860757
+Franco,😅,U+1F605,SMILING FACE WITH OPEN MOUTH AND COLD SWEAT,So,emoji_like_or_emoji_component,Emoji_like,20,18,0.00008710137511295959
+Franco,ə,U+0259,LATIN SMALL LETTER SCHWA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,19,6,0.00008274630635731161
+Franco,→,U+2192,RIGHTWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,19,9,0.00008274630635731161
+Franco,●,U+25CF,BLACK CIRCLE,So,other_unicode_symbol,Other_or_unclassified,19,4,0.00008274630635731161
+Franco,±,U+00B1,PLUS-MINUS SIGN,Sm,other_unicode_symbol,Other_or_unclassified,19,12,0.00008274630635731161
+Franco,٪,U+066A,ARABIC PERCENT SIGN,Po,arabic_punctuation,Arabic,18,9,0.00007839123760166363
+Franco,■,U+25A0,BLACK SQUARE,So,other_unicode_symbol,Other_or_unclassified,18,3,0.00007839123760166363
+Franco,а,U+0430,CYRILLIC SMALL LETTER A,Ll,other_script_letter,Cyrillic,18,3,0.00007839123760166363
+Franco,ْ,U+0652,ARABIC SUKUN,Mn,arabic_mark_or_diacritic,Arabic,17,6,0.00007403616884601565
+Franco,∠,U+2220,ANGLE,Sm,other_unicode_symbol,Other_or_unclassified,15,2,0.0000653260313347197
+Franco,ṭ,U+1E6D,LATIN SMALL LETTER T WITH DOT BELOW,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,15,3,0.0000653260313347197
+Franco,¿,U+00BF,INVERTED QUESTION MARK,Po,other_unicode_punctuation,Other_or_unclassified,15,1,0.0000653260313347197
+Franco,🙂,U+1F642,SLIGHTLY SMILING FACE,So,emoji_like_or_emoji_component,Emoji_like,14,12,0.000060970962579071715
+Franco,í,U+00ED,LATIN SMALL LETTER I WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,14,9,0.000060970962579071715
+Franco,↻,U+21BB,CLOCKWISE OPEN CIRCLE ARROW,So,other_unicode_symbol,Other_or_unclassified,14,1,0.000060970962579071715
+Franco,ë,U+00EB,LATIN SMALL LETTER E WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,13,4,0.000056615893823423735
+Franco,с,U+0441,CYRILLIC SMALL LETTER ES,Ll,other_script_letter,Cyrillic,13,3,0.000056615893823423735
+Franco,γ,U+03B3,GREEK SMALL LETTER GAMMA,Ll,other_script_letter,Greek,13,2,0.000056615893823423735
+Franco,ṣ,U+1E63,LATIN SMALL LETTER S WITH DOT BELOW,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,13,2,0.000056615893823423735
+Franco,ü,U+00FC,LATIN SMALL LETTER U WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,13,6,0.000056615893823423735
+Franco,ḥ,U+1E25,LATIN SMALL LETTER H WITH DOT BELOW,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,12,1,0.000052260825067775756
+Franco,🇪,U+1F1EA,REGIONAL INDICATOR SYMBOL LETTER E,So,emoji_like_or_emoji_component,Emoji_like,12,12,0.000052260825067775756
+Franco,ó,U+00F3,LATIN SMALL LETTER O WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,12,6,0.000052260825067775756
+Franco,ρ,U+03C1,GREEK SMALL LETTER RHO,Ll,other_script_letter,Greek,12,7,0.000052260825067775756
+Franco,Δ,U+0394,GREEK CAPITAL LETTER DELTA,Lu,other_script_letter,Greek,12,4,0.000052260825067775756
+Franco,ē,U+0113,LATIN SMALL LETTER E WITH MACRON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,12,7,0.000052260825067775756
+Franco,è,U+00E8,LATIN SMALL LETTER E WITH GRAVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,12,9,0.000052260825067775756
+Franco,🇬,U+1F1EC,REGIONAL INDICATOR SYMBOL LETTER G,So,emoji_like_or_emoji_component,Emoji_like,12,12,0.000052260825067775756
+Franco,️,U+FE0F,VARIATION SELECTOR-16,Mn,other_script_mark,Other_or_unclassified,11,11,0.000047905756312127776
+Franco,🙏,U+1F64F,PERSON WITH FOLDED HANDS,So,emoji_like_or_emoji_component,Emoji_like,11,11,0.000047905756312127776
+Franco,ḍ,U+1E0D,LATIN SMALL LETTER D WITH DOT BELOW,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,11,3,0.000047905756312127776
+Franco,¹,U+00B9,SUPERSCRIPT ONE,No,other_unicode_number,Other_or_unclassified,11,2,0.000047905756312127776
+Franco,²,U+00B2,SUPERSCRIPT TWO,No,other_unicode_number,Other_or_unclassified,10,6,0.000043550687556479797
+Franco,α,U+03B1,GREEK SMALL LETTER ALPHA,Ll,other_script_letter,Greek,10,6,0.000043550687556479797
+Franco,😎,U+1F60E,SMILING FACE WITH SUNGLASSES,So,emoji_like_or_emoji_component,Emoji_like,10,9,0.000043550687556479797
+Franco,►,U+25BA,BLACK RIGHT-POINTING POINTER,So,other_unicode_symbol,Other_or_unclassified,10,2,0.000043550687556479797
+Franco,ˌ,U+02CC,MODIFIER LETTER LOW VERTICAL LINE,Lm,other_script_letter,Other_or_unclassified,9,3,0.00003919561880083182
+Franco,τ,U+03C4,GREEK SMALL LETTER TAU,Ll,other_script_letter,Greek,9,3,0.00003919561880083182
+Franco,ο,U+03BF,GREEK SMALL LETTER OMICRON,Ll,other_script_letter,Greek,9,6,0.00003919561880083182
+Franco,⇆,U+21C6,LEFTWARDS ARROW OVER RIGHTWARDS ARROW,So,other_unicode_symbol,Other_or_unclassified,9,1,0.00003919561880083182
+Franco,в,U+0432,CYRILLIC SMALL LETTER VE,Ll,other_script_letter,Cyrillic,8,3,0.00003484055004518384
+Franco,ː,U+02D0,MODIFIER LETTER TRIANGULAR COLON,Lm,other_script_letter,Other_or_unclassified,8,5,0.00003484055004518384
+Franco,👉,U+1F449,WHITE RIGHT POINTING BACKHAND INDEX,So,emoji_like_or_emoji_component,Emoji_like,8,1,0.00003484055004518384
+Franco,σ,U+03C3,GREEK SMALL LETTER SIGMA,Ll,other_script_letter,Greek,8,3,0.00003484055004518384
+Franco,е,U+0435,CYRILLIC SMALL LETTER IE,Ll,other_script_letter,Cyrillic,8,3,0.00003484055004518384
+Franco,π,U+03C0,GREEK SMALL LETTER PI,Ll,other_script_letter,Greek,8,7,0.00003484055004518384
+Franco,λ,U+03BB,GREEK SMALL LETTER LAMDA,Ll,other_script_letter,Greek,8,7,0.00003484055004518384
+Franco,θ,U+03B8,GREEK SMALL LETTER THETA,Ll,other_script_letter,Greek,7,5,0.000030485481289535858
+Franco,♐,U+2650,SAGITTARIUS,So,emoji_like_or_emoji_component,Emoji_like,7,2,0.000030485481289535858
+Franco,🏼,U+1F3FC,EMOJI MODIFIER FITZPATRICK TYPE-3,Sk,emoji_like_or_emoji_component,Emoji_like,7,7,0.000030485481289535858
+Franco,چ,U+0686,ARABIC LETTER TCHEH,Lo,arabic_letter,Arabic,7,4,0.000030485481289535858
+Franco,↑,U+2191,UPWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,7,2,0.000030485481289535858
+Franco,β,U+03B2,GREEK SMALL LETTER BETA,Ll,other_script_letter,Greek,7,4,0.000030485481289535858
+Franco,и,U+0438,CYRILLIC SMALL LETTER I,Ll,other_script_letter,Cyrillic,7,3,0.000030485481289535858
+Franco,🤲,U+1F932,PALMS UP TOGETHER,So,emoji_like_or_emoji_component,Emoji_like,7,7,0.000030485481289535858
+Franco,″,U+2033,DOUBLE PRIME,Po,other_unicode_punctuation,Other_or_unclassified,6,4,0.000026130412533887878
+Franco,お,U+304A,HIRAGANA LETTER O,Lo,other_script_letter,Japanese_Kana,6,1,0.000026130412533887878
+Franco,μ,U+03BC,GREEK SMALL LETTER MU,Ll,other_script_letter,Greek,6,4,0.000026130412533887878
+Franco,ô,U+00F4,LATIN SMALL LETTER O WITH CIRCUMFLEX,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,6,5,0.000026130412533887878
+Franco,と,U+3068,HIRAGANA LETTER TO,Lo,other_script_letter,Japanese_Kana,6,2,0.000026130412533887878
+Franco,け,U+3051,HIRAGANA LETTER KE,Lo,other_script_letter,Japanese_Kana,6,1,0.000026130412533887878
+Franco,ä,U+00E4,LATIN SMALL LETTER A WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,6,5,0.000026130412533887878
+Franco,ε,U+03B5,GREEK SMALL LETTER EPSILON,Ll,other_script_letter,Greek,6,3,0.000026130412533887878
+Franco,♦,U+2666,BLACK DIAMOND SUIT,So,emoji_like_or_emoji_component,Emoji_like,6,1,0.000026130412533887878
+Franco,Ç,U+00C7,LATIN CAPITAL LETTER C WITH CEDILLA,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,6,1,0.000026130412533887878
+Franco,о,U+043E,CYRILLIC SMALL LETTER O,Ll,other_script_letter,Cyrillic,5,2,0.000021775343778239898
+Franco,¾,U+00BE,VULGAR FRACTION THREE QUARTERS,No,other_unicode_number,Other_or_unclassified,5,4,0.000021775343778239898
+Franco,⁴,U+2074,SUPERSCRIPT FOUR,No,other_unicode_number,Other_or_unclassified,5,1,0.000021775343778239898
+Franco,к,U+043A,CYRILLIC SMALL LETTER KA,Ll,other_script_letter,Cyrillic,5,2,0.000021775343778239898
+Franco,Р,U+0420,CYRILLIC CAPITAL LETTER ER,Lu,other_script_letter,Cyrillic,5,2,0.000021775343778239898
+Franco,ú,U+00FA,LATIN SMALL LETTER U WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,5,2,0.000021775343778239898
+Franco,«,U+00AB,LEFT-POINTING DOUBLE ANGLE QUOTATION MARK,Pi,other_unicode_punctuation,Other_or_unclassified,5,4,0.000021775343778239898
+Franco,پ,U+067E,ARABIC LETTER PEH,Lo,arabic_letter,Arabic,5,3,0.000021775343778239898
+Franco,л,U+043B,CYRILLIC SMALL LETTER EL,Ll,other_script_letter,Cyrillic,5,2,0.000021775343778239898
+Franco,⚽,U+26BD,SOCCER BALL,So,emoji_like_or_emoji_component,Emoji_like,5,5,0.000021775343778239898
+Franco,н,U+043D,CYRILLIC SMALL LETTER EN,Ll,other_script_letter,Cyrillic,5,2,0.000021775343778239898
+Franco,✺,U+273A,SIXTEEN POINTED ASTERISK,So,emoji_like_or_emoji_component,Emoji_like,5,1,0.000021775343778239898
+Franco,♊,U+264A,GEMINI,So,emoji_like_or_emoji_component,Emoji_like,5,2,0.000021775343778239898
+Franco,ν,U+03BD,GREEK SMALL LETTER NU,Ll,other_script_letter,Greek,5,4,0.000021775343778239898
+Franco,Ö,U+00D6,LATIN CAPITAL LETTER O WITH DIAERESIS,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,5,2,0.000021775343778239898
+Franco,こ,U+3053,HIRAGANA LETTER KO,Lo,other_script_letter,Japanese_Kana,5,2,0.000021775343778239898
+Franco,à,U+00E0,LATIN SMALL LETTER A WITH GRAVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,2,0.00001742027502259192
+Franco,ø,U+00F8,LATIN SMALL LETTER O WITH STROKE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,4,0.00001742027502259192
+Franco,➜,U+279C,HEAVY ROUND-TIPPED RIGHTWARDS ARROW,So,emoji_like_or_emoji_component,Emoji_like,4,1,0.00001742027502259192
+Franco,ʌ,U+028C,LATIN SMALL LETTER TURNED V,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,2,0.00001742027502259192
+Franco,ς,U+03C2,GREEK SMALL LETTER FINAL SIGMA,Ll,other_script_letter,Greek,4,3,0.00001742027502259192
+Franco,よ,U+3088,HIRAGANA LETTER YO,Lo,other_script_letter,Japanese_Kana,4,1,0.00001742027502259192
+Franco,`,U+0060,GRAVE ACCENT,Sk,ascii_punctuation,ASCII_or_whitespace,4,2,0.00001742027502259192
+Franco,ی,U+06CC,ARABIC LETTER FARSI YEH,Lo,arabic_letter,Arabic,4,3,0.00001742027502259192
+Franco,‘,U+2018,LEFT SINGLE QUOTATION MARK,Pi,other_unicode_punctuation,Other_or_unclassified,4,4,0.00001742027502259192
+Franco,あ,U+3042,HIRAGANA LETTER A,Lo,other_script_letter,Japanese_Kana,4,1,0.00001742027502259192
+Franco,ڤ,U+06A4,ARABIC LETTER VEH,Lo,arabic_letter,Arabic,4,3,0.00001742027502259192
+Franco,ろ,U+308D,HIRAGANA LETTER RO,Lo,other_script_letter,Japanese_Kana,4,1,0.00001742027502259192
+Franco,³,U+00B3,SUPERSCRIPT THREE,No,other_unicode_number,Other_or_unclassified,4,2,0.00001742027502259192
+Franco,−,U+2212,MINUS SIGN,Sm,other_unicode_symbol,Other_or_unclassified,4,3,0.00001742027502259192
+Franco,æ,U+00E6,LATIN SMALL LETTER AE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,3,0.00001742027502259192
+Franco,É,U+00C9,LATIN CAPITAL LETTER E WITH ACUTE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,3,0.00001742027502259192
+Franco,年,U+5E74,CJK UNIFIED IDEOGRAPH-5E74,Lo,other_script_letter,Chinese_CJK,4,1,0.00001742027502259192
+Franco,ɑ,U+0251,LATIN SMALL LETTER ALPHA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,2,0.00001742027502259192
+Franco,😁,U+1F601,GRINNING FACE WITH SMILING EYES,So,emoji_like_or_emoji_component,Emoji_like,4,3,0.00001742027502259192
+Franco,ñ,U+00F1,LATIN SMALL LETTER N WITH TILDE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,3,0.00001742027502259192
+Franco,😍,U+1F60D,SMILING FACE WITH HEART-SHAPED EYES,So,emoji_like_or_emoji_component,Emoji_like,4,4,0.00001742027502259192
+Franco,ẓ,U+1E93,LATIN SMALL LETTER Z WITH DOT BELOW,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,4,2,0.00001742027502259192
+Franco,🌟,U+1F31F,GLOWING STAR,So,emoji_like_or_emoji_component,Emoji_like,4,3,0.00001742027502259192
+Franco,💪,U+1F4AA,FLEXED BICEPS,So,emoji_like_or_emoji_component,Emoji_like,4,4,0.00001742027502259192
+Franco,め,U+3081,HIRAGANA LETTER ME,Lo,other_script_letter,Japanese_Kana,4,1,0.00001742027502259192
+Franco,😉,U+1F609,WINKING FACE,So,emoji_like_or_emoji_component,Emoji_like,4,4,0.00001742027502259192
+Franco,ω,U+03C9,GREEK SMALL LETTER OMEGA,Ll,other_script_letter,Greek,3,3,0.000013065206266943939
+Franco,≈,U+2248,ALMOST EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,3,2,0.000013065206266943939
+Franco,❤,U+2764,HEAVY BLACK HEART,So,emoji_like_or_emoji_component,Emoji_like,3,3,0.000013065206266943939
+Franco,М,U+041C,CYRILLIC CAPITAL LETTER EM,Lu,other_script_letter,Cyrillic,3,1,0.000013065206266943939
+Franco,§,U+00A7,SECTION SIGN,Po,other_unicode_punctuation,Other_or_unclassified,3,3,0.000013065206266943939
+Franco,ま,U+307E,HIRAGANA LETTER MA,Lo,other_script_letter,Japanese_Kana,3,1,0.000013065206266943939
+Franco,ɔ,U+0254,LATIN SMALL LETTER OPEN O,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,3,0.000013065206266943939
+Franco,ʿ,U+02BF,MODIFIER LETTER LEFT HALF RING,Lm,other_script_letter,Other_or_unclassified,3,1,0.000013065206266943939
+Franco,↩,U+21A9,LEFTWARDS ARROW WITH HOOK,So,other_unicode_symbol,Other_or_unclassified,3,1,0.000013065206266943939
+Franco,←,U+2190,LEFTWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,3,2,0.000013065206266943939
+Franco,δ,U+03B4,GREEK SMALL LETTER DELTA,Ll,other_script_letter,Greek,3,2,0.000013065206266943939
+Franco,ι,U+03B9,GREEK SMALL LETTER IOTA,Ll,other_script_letter,Greek,3,2,0.000013065206266943939
+Franco,民,U+6C11,CJK UNIFIED IDEOGRAPH-6C11,Lo,other_script_letter,Chinese_CJK,3,1,0.000013065206266943939
+Franco,訓,U+8A13,CJK UNIFIED IDEOGRAPH-8A13,Lo,other_script_letter,Chinese_CJK,3,1,0.000013065206266943939
+Franco,い,U+3044,HIRAGANA LETTER I,Lo,other_script_letter,Japanese_Kana,3,1,0.000013065206266943939
+Franco,ḫ,U+1E2B,LATIN SMALL LETTER H WITH BREVE BELOW,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,2,0.000013065206266943939
+Franco,т,U+0442,CYRILLIC SMALL LETTER TE,Ll,other_script_letter,Cyrillic,3,3,0.000013065206266943939
+Franco,し,U+3057,HIRAGANA LETTER SI,Lo,other_script_letter,Japanese_Kana,3,1,0.000013065206266943939
+Franco,🏾,U+1F3FE,EMOJI MODIFIER FITZPATRICK TYPE-5,Sk,emoji_like_or_emoji_component,Emoji_like,3,1,0.000013065206266943939
+Franco,🙌,U+1F64C,PERSON RAISING BOTH HANDS IN CELEBRATION,So,emoji_like_or_emoji_component,Emoji_like,3,1,0.000013065206266943939
+Franco,≠,U+2260,NOT EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,3,3,0.000013065206266943939
+Franco,ή,U+03AE,GREEK SMALL LETTER ETA WITH TONOS,Ll,other_script_letter,Greek,3,3,0.000013065206266943939
+Franco,ç,U+00E7,LATIN SMALL LETTER C WITH CEDILLA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,3,0.000013065206266943939
+Franco,ɒ,U+0252,LATIN SMALL LETTER TURNED ALPHA,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,3,0.000013065206266943939
+Franco,ŋ,U+014B,LATIN SMALL LETTER ENG,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,3,1,0.000013065206266943939
+Franco,ﻻ,U+FEFB,ARABIC LIGATURE LAM WITH ALEF ISOLATED FORM,Lo,arabic_letter,Arabic,3,1,0.000013065206266943939
+Franco,у,U+0443,CYRILLIC SMALL LETTER U,Ll,other_script_letter,Cyrillic,3,2,0.000013065206266943939
+Franco,р,U+0440,CYRILLIC SMALL LETTER ER,Ll,other_script_letter,Cyrillic,3,2,0.000013065206266943939
+Franco,η,U+03B7,GREEK SMALL LETTER ETA,Ll,other_script_letter,Greek,3,3,0.000013065206266943939
+Franco,υ,U+03C5,GREEK SMALL LETTER UPSILON,Ll,other_script_letter,Greek,3,3,0.000013065206266943939
+Franco,音,U+97F3,CJK UNIFIED IDEOGRAPH-97F3,Lo,other_script_letter,Chinese_CJK,3,1,0.000013065206266943939
+Franco,正,U+6B63,CJK UNIFIED IDEOGRAPH-6B63,Lo,other_script_letter,Chinese_CJK,3,1,0.000013065206266943939
+Franco,ʾ,U+02BE,MODIFIER LETTER RIGHT HALF RING,Lm,other_script_letter,Other_or_unclassified,2,1,8.71013751129596e-6
+Franco,À,U+00C0,LATIN CAPITAL LETTER A WITH GRAVE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,1,8.71013751129596e-6
+Franco,Å,U+00C5,LATIN CAPITAL LETTER A WITH RING ABOVE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,8.71013751129596e-6
+Franco,å,U+00E5,LATIN SMALL LETTER A WITH RING ABOVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,8.71013751129596e-6
+Franco,♋,U+264B,CANCER,So,emoji_like_or_emoji_component,Emoji_like,2,1,8.71013751129596e-6
+Franco,گ,U+06AF,ARABIC LETTER GAF,Lo,arabic_letter,Arabic,2,2,8.71013751129596e-6
+Franco,≤,U+2264,LESS-THAN OR EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,2,1,8.71013751129596e-6
+Franco,🎬,U+1F3AC,CLAPPER BOARD,So,emoji_like_or_emoji_component,Emoji_like,2,2,8.71013751129596e-6
+Franco,🏻,U+1F3FB,EMOJI MODIFIER FITZPATRICK TYPE-1-2,Sk,emoji_like_or_emoji_component,Emoji_like,2,2,8.71013751129596e-6
+Franco,Č,U+010C,LATIN CAPITAL LETTER C WITH CARON,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,1,8.71013751129596e-6
+Franco,♑,U+2651,CAPRICORN,So,emoji_like_or_emoji_component,Emoji_like,2,2,8.71013751129596e-6
+Franco, ,U+00A0,NO-BREAK SPACE,Zs,whitespace,ASCII_or_whitespace,2,1,8.71013751129596e-6
+Franco,♏,U+264F,SCORPIUS,So,emoji_like_or_emoji_component,Emoji_like,2,1,8.71013751129596e-6
+Franco,й,U+0439,CYRILLIC SMALL LETTER SHORT I,Ll,other_script_letter,Cyrillic,2,2,8.71013751129596e-6
+Franco,я,U+044F,CYRILLIC SMALL LETTER YA,Ll,other_script_letter,Cyrillic,2,1,8.71013751129596e-6
+Franco,п,U+043F,CYRILLIC SMALL LETTER PE,Ll,other_script_letter,Cyrillic,2,1,8.71013751129596e-6
+Franco,б,U+0431,CYRILLIC SMALL LETTER BE,Ll,other_script_letter,Cyrillic,2,1,8.71013751129596e-6
+Franco,ί,U+03AF,GREEK SMALL LETTER IOTA WITH TONOS,Ll,other_script_letter,Greek,2,1,8.71013751129596e-6
+Franco,ϕ,U+03D5,GREEK PHI SYMBOL,Ll,other_script_letter,Greek,2,1,8.71013751129596e-6
+Franco,て,U+3066,HIRAGANA LETTER TE,Lo,other_script_letter,Japanese_Kana,2,2,8.71013751129596e-6
+Franco,す,U+3059,HIRAGANA LETTER SU,Lo,other_script_letter,Japanese_Kana,2,1,8.71013751129596e-6
+Franco,明,U+660E,CJK UNIFIED IDEOGRAPH-660E,Lo,other_script_letter,Chinese_CJK,2,1,8.71013751129596e-6
+Franco,る,U+308B,HIRAGANA LETTER RU,Lo,other_script_letter,Japanese_Kana,2,1,8.71013751129596e-6
+Franco,☺,U+263A,WHITE SMILING FACE,So,emoji_like_or_emoji_component,Emoji_like,2,2,8.71013751129596e-6
+Franco,麻,U+9EBB,CJK UNIFIED IDEOGRAPH-9EBB,Lo,other_script_letter,Chinese_CJK,2,1,8.71013751129596e-6
+Franco,醉,U+9189,CJK UNIFIED IDEOGRAPH-9189,Lo,other_script_letter,Chinese_CJK,2,1,8.71013751129596e-6
+Franco,ј,U+0458,CYRILLIC SMALL LETTER JE,Ll,other_script_letter,Cyrillic,2,1,8.71013751129596e-6
+Franco,⌋,U+230B,RIGHT FLOOR,Pe,other_unicode_punctuation,Other_or_unclassified,2,1,8.71013751129596e-6
+Franco,⌊,U+230A,LEFT FLOOR,Ps,other_unicode_punctuation,Other_or_unclassified,2,1,8.71013751129596e-6
+Franco,ک,U+06A9,ARABIC LETTER KEHEH,Lo,arabic_letter,Arabic,2,2,8.71013751129596e-6
+Franco,П,U+041F,CYRILLIC CAPITAL LETTER PE,Lu,other_script_letter,Cyrillic,2,1,8.71013751129596e-6
+Franco,∞,U+221E,INFINITY,Sm,other_unicode_symbol,Other_or_unclassified,2,1,8.71013751129596e-6
+Franco,ˤ,U+02E4,MODIFIER LETTER SMALL REVERSED GLOTTAL STOP,Lm,other_script_letter,Other_or_unclassified,2,1,8.71013751129596e-6
+Franco,χ,U+03C7,GREEK SMALL LETTER CHI,Ll,other_script_letter,Greek,2,2,8.71013751129596e-6
+Franco,›,U+203A,SINGLE RIGHT-POINTING ANGLE QUOTATION MARK,Pf,other_unicode_punctuation,Other_or_unclassified,2,1,8.71013751129596e-6
+Franco,ï,U+00EF,LATIN SMALL LETTER I WITH DIAERESIS,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,8.71013751129596e-6
+Franco,▼,U+25BC,BLACK DOWN-POINTING TRIANGLE,So,other_unicode_symbol,Other_or_unclassified,2,2,8.71013751129596e-6
+Franco,ύ,U+03CD,GREEK SMALL LETTER UPSILON WITH TONOS,Ll,other_script_letter,Greek,2,1,8.71013751129596e-6
+Franco,Ü,U+00DC,LATIN CAPITAL LETTER U WITH DIAERESIS,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,2,2,8.71013751129596e-6
+Franco,έ,U+03AD,GREEK SMALL LETTER EPSILON WITH TONOS,Ll,other_script_letter,Greek,2,2,8.71013751129596e-6
+Franco,ٍ,U+064D,ARABIC KASRATAN,Mn,arabic_mark_or_diacritic,Arabic,2,2,8.71013751129596e-6
+Franco,▲,U+25B2,BLACK UP-POINTING TRIANGLE,So,other_unicode_symbol,Other_or_unclassified,2,2,8.71013751129596e-6
+Franco,🌍,U+1F30D,EARTH GLOBE EUROPE-AFRICA,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,ǎ,U+01CE,LATIN SMALL LETTER A WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ɾ,U+027E,LATIN SMALL LETTER R WITH FISHHOOK,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,Ὄ,U+1F4C,GREEK CAPITAL LETTER OMICRON WITH PSILI AND OXIA,Lu,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,¯,U+00AF,MACRON,Sk,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ḗ,U+1E17,LATIN SMALL LETTER E WITH MACRON AND ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ۖ,U+06D6,ARABIC SMALL HIGH LIGATURE SAD WITH LAM WITH ALEF MAKSURA,Mn,arabic_mark_or_diacritic,Arabic,1,1,4.35506875564798e-6
+Franco,※,U+203B,REFERENCE MARK,Po,other_unicode_punctuation,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ă,U+0103,LATIN SMALL LETTER A WITH BREVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,â,U+00E2,LATIN SMALL LETTER A WITH CIRCUMFLEX,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ɡ,U+0261,LATIN SMALL LETTER SCRIPT G,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,î,U+00EE,LATIN SMALL LETTER I WITH CIRCUMFLEX,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,È,U+00C8,LATIN CAPITAL LETTER E WITH GRAVE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,Á,U+00C1,LATIN CAPITAL LETTER A WITH ACUTE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,↓,U+2193,DOWNWARDS ARROW,Sm,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,🇸,U+1F1F8,REGIONAL INDICATOR SYMBOL LETTER S,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,🇺,U+1F1FA,REGIONAL INDICATOR SYMBOL LETTER U,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,💙,U+1F499,BLUE HEART,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,đ,U+0111,LATIN SMALL LETTER D WITH STROKE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,🤓,U+1F913,NERD FACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,´,U+00B4,ACUTE ACCENT,Sk,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,↳,U+21B3,DOWNWARDS ARROW WITH TIP RIGHTWARDS,So,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,😂,U+1F602,FACE WITH TEARS OF JOY,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,⇅,U+21C5,UPWARDS ARROW LEFTWARDS OF DOWNWARDS ARROW,So,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ά,U+03AC,GREEK SMALL LETTER ALPHA WITH TONOS,Ll,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,🌙,U+1F319,CRESCENT MOON,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,ń,U+0144,LATIN SMALL LETTER N WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,📖,U+1F4D6,OPEN BOOK,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,📦,U+1F4E6,PACKAGE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,🤞,U+1F91E,HAND WITH INDEX AND MIDDLE FINGERS CROSSED,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,º,U+00BA,MASCULINE ORDINAL INDICATOR,Lo,other_script_letter,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ɹ,U+0279,LATIN SMALL LETTER TURNED R,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ἀ,U+1F00,GREEK SMALL LETTER ALPHA WITH PSILI,Ll,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,辞,U+8F9E,CJK UNIFIED IDEOGRAPH-8F9E,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,û,U+00FB,LATIN SMALL LETTER U WITH CIRCUMFLEX,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,〒,U+3012,POSTAL MARK,So,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,書,U+66F8,CJK UNIFIED IDEOGRAPH-66F8,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,形,U+5F62,CJK UNIFIED IDEOGRAPH-5F62,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,の,U+306E,HIRAGANA LETTER NO,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,Ν,U+039D,GREEK CAPITAL LETTER NU,Lu,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,И,U+0418,CYRILLIC CAPITAL LETTER I,Lu,other_script_letter,Cyrillic,1,1,4.35506875564798e-6
+Franco,ч,U+0447,CYRILLIC SMALL LETTER CHE,Ll,other_script_letter,Cyrillic,1,1,4.35506875564798e-6
+Franco,ы,U+044B,CYRILLIC SMALL LETTER YERU,Ll,other_script_letter,Cyrillic,1,1,4.35506875564798e-6
+Franco,ф,U+0444,CYRILLIC SMALL LETTER EF,Ll,other_script_letter,Cyrillic,1,1,4.35506875564798e-6
+Franco,豆,U+8C46,CJK UNIFIED IDEOGRAPH-8C46,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,🌤,U+1F324,WHITE SUN WITH SMALL CLOUD,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,🌿,U+1F33F,HERB,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,豉,U+8C49,CJK UNIFIED IDEOGRAPH-8C49,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,‰,U+2030,PER MILLE SIGN,Po,other_unicode_punctuation,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,▪,U+25AA,BLACK SMALL SQUARE,So,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,Ø,U+00D8,LATIN CAPITAL LETTER O WITH STROKE,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,🕊,U+1F54A,DOVE OF PEACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,□,U+25A1,WHITE SQUARE,So,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ň,U+0148,LATIN SMALL LETTER N WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,漢,U+6F22,CJK UNIFIED IDEOGRAPH-6F22,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,ŏ,U+014F,LATIN SMALL LETTER O WITH BREVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,月,U+6708,CJK UNIFIED IDEOGRAPH-6708,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,ć,U+0107,LATIN SMALL LETTER C WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,文,U+6587,CJK UNIFIED IDEOGRAPH-6587,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,世,U+4E16,CJK UNIFIED IDEOGRAPH-4E16,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,Ὅ,U+1F4D,GREEK CAPITAL LETTER OMICRON WITH DASIA AND OXIA,Lu,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,ῆ,U+1FC6,GREEK SMALL LETTER ETA WITH PERISPOMENI,Ll,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,ʋ,U+028B,LATIN SMALL LETTER V WITH HOOK,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,̌,U+030C,COMBINING CARON,Mn,other_script_mark,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ɛ,U+025B,LATIN SMALL LETTER OPEN E,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,😛,U+1F61B,FACE WITH STUCK-OUT TONGUE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,宗,U+5B97,CJK UNIFIED IDEOGRAPH-5B97,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,📸,U+1F4F8,CAMERA WITH FLASH,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,Þ,U+00DE,LATIN CAPITAL LETTER THORN,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,👽,U+1F47D,EXTRATERRESTRIAL ALIEN,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,🌈,U+1F308,RAINBOW,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,Θ,U+0398,GREEK CAPITAL LETTER THETA,Lu,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,ם,U+05DD,HEBREW LETTER FINAL MEM,Lo,other_script_letter,Hebrew,1,1,4.35506875564798e-6
+Franco,ִ,U+05B4,HEBREW POINT HIRIQ,Mn,other_script_mark,Hebrew,1,1,4.35506875564798e-6
+Franco,א,U+05D0,HEBREW LETTER ALEF,Lo,other_script_letter,Hebrew,1,1,4.35506875564798e-6
+Franco,状,U+72B6,CJK UNIFIED IDEOGRAPH-72B6,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,賀,U+8CC0,CJK UNIFIED IDEOGRAPH-8CC0,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,が,U+304C,HIRAGANA LETTER GA,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,👀,U+1F440,EYES,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,≥,U+2265,GREATER-THAN OR EQUAL TO,Sm,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,願,U+9858,CJK UNIFIED IDEOGRAPH-9858,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,く,U+304F,HIRAGANA LETTER KU,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,も,U+3082,HIRAGANA LETTER MO,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,今,U+4ECA,CJK UNIFIED IDEOGRAPH-4ECA,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,😮,U+1F62E,FACE WITH OPEN MOUTH,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,ざ,U+3056,HIRAGANA LETTER ZA,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,ご,U+3054,HIRAGANA LETTER GO,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,う,U+3046,HIRAGANA LETTER U,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,で,U+3067,HIRAGANA LETTER DE,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,😐,U+1F610,NEUTRAL FACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,κ,U+03BA,GREEK SMALL LETTER KAPPA,Ll,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,平,U+5E73,CJK UNIFIED IDEOGRAPH-5E73,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,を,U+3092,HIRAGANA LETTER WO,Lo,other_script_letter,Japanese_Kana,1,1,4.35506875564798e-6
+Franco,小,U+5C0F,CJK UNIFIED IDEOGRAPH-5C0F,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,鄧,U+9127,CJK UNIFIED IDEOGRAPH-9127,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,良,U+826F,CJK UNIFIED IDEOGRAPH-826F,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,½,U+00BD,VULGAR FRACTION ONE HALF,No,other_unicode_number,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,С,U+0421,CYRILLIC CAPITAL LETTER ES,Lu,other_script_letter,Cyrillic,1,1,4.35506875564798e-6
+Franco,Μ,U+039C,GREEK CAPITAL LETTER MU,Lu,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,ώ,U+03CE,GREEK SMALL LETTER OMEGA WITH TONOS,Ll,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,🌷,U+1F337,TULIP,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,ù,U+00F9,LATIN SMALL LETTER U WITH GRAVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ʁ,U+0281,LATIN LETTER SMALL CAPITAL INVERTED R,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,õ,U+00F5,LATIN SMALL LETTER O WITH TILDE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ã,U+00E3,LATIN SMALL LETTER A WITH TILDE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,信,U+4FE1,CJK UNIFIED IDEOGRAPH-4FE1,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,入,U+5165,CJK UNIFIED IDEOGRAPH-5165,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,🚰,U+1F6B0,POTABLE WATER SYMBOL,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,¼,U+00BC,VULGAR FRACTION ONE QUARTER,No,other_unicode_number,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ê,U+00EA,LATIN SMALL LETTER E WITH CIRCUMFLEX,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,Ê,U+00CA,LATIN CAPITAL LETTER E WITH CIRCUMFLEX,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,♉,U+2649,TAURUS,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,⚠,U+26A0,WARNING SIGN,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,🙁,U+1F641,SLIGHTLY FROWNING FACE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,罗,U+7F57,CJK UNIFIED IDEOGRAPH-7F57,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,德,U+5FB7,CJK UNIFIED IDEOGRAPH-5FB7,Lo,other_script_letter,Chinese_CJK,1,1,4.35506875564798e-6
+Franco,🤩,U+1F929,GRINNING FACE WITH STAR EYES,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,č,U+010D,LATIN SMALL LETTER C WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,Š,U+0160,LATIN CAPITAL LETTER S WITH CARON,Lu,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,∈,U+2208,ELEMENT OF,Sm,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,🎄,U+1F384,CHRISTMAS TREE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,🎉,U+1F389,PARTY POPPER,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,♪,U+266A,EIGHTH NOTE,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,☆,U+2606,WHITE STAR,So,emoji_like_or_emoji_component,Emoji_like,1,1,4.35506875564798e-6
+Franco,ℹ,U+2139,INFORMATION SOURCE,Ll,other_script_letter,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,€,U+20AC,EURO SIGN,Sc,other_unicode_symbol,Other_or_unclassified,1,1,4.35506875564798e-6
+Franco,ἕ,U+1F15,GREEK SMALL LETTER EPSILON WITH DASIA AND OXIA,Ll,other_script_letter,Greek,1,1,4.35506875564798e-6
+Franco,ř,U+0159,LATIN SMALL LETTER R WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ů,U+016F,LATIN SMALL LETTER U WITH RING ABOVE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ý,U+00FD,LATIN SMALL LETTER Y WITH ACUTE,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6
+Franco,ě,U+011B,LATIN SMALL LETTER E WITH CARON,Ll,non_ascii_latin_letter_accented_or_extended,Latin_non_ASCII,1,1,4.35506875564798e-6

@@ -1,0 +1,17 @@
+column,pattern,occurrences_full_dataset,documents_affected_full_dataset
+Franco,URL,35912,22955
+Franco,email,7183,6087
+Franco,handle,10709,8158
+Franco,hashtag,6938,3059
+Franco,numeric_date_like,21073,11858
+Franco,month_name_date_like,57186,40799
+Franco,decimal,261677,89482
+Franco,percentage,168734,66888
+Egyptian,URL,40718,25349
+Egyptian,email,8490,7110
+Egyptian,handle,12205,9358
+Egyptian,hashtag,3993,2145
+Egyptian,numeric_date_like,21744,11700
+Egyptian,month_name_date_like,654,340
+Egyptian,decimal,251000,83758
+Egyptian,percentage,154042,59039

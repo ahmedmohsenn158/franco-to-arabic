@@ -1,0 +1,5 @@
+column,indicator,documents_affected,percent_of_documents
+Franco,arabic_letters,89897,16.557598975936347
+Franco,ascii_latin_letters,532566,98.0901949588809
+Egyptian,arabic_letters,542927,99.99852652711651
+Egyptian,ascii_latin_letters,179169,33.000082882849696

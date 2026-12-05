@@ -1,0 +1,3 @@
+candidate_category,documents_full_dataset,review_examples_exported,note
+Arabic-script characters in Franco,89897,300,Full document count; bounded random review sample exported.
+ASCII Latin characters in Egyptian,179169,300,Full document count; Latin content may be names/acronyms/code; inspect context.

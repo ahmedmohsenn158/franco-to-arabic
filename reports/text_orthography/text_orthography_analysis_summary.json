@@ -1,0 +1,488 @@
+{
+  "notebook": "03_text_orthography_analysis",
+  "seed": 454,
+  "dataset_path": "/Users/ahmed/Desktop/PythonProjects/NLP/Project/arabizi-to-egyptian/data/interim/dataset_refined.parquet",
+  "dataset_rows": 542935,
+  "unique_IDs": 542935,
+  "character_sample_documents": 10000,
+  "token_sample_documents": 15000,
+  "review_sample_per_group_limit": 300,
+  "review_sample_documents_exported": 600,
+  "important_note": "All character/token inventory counts are sample-based unless explicitly labelled full_dataset. No text transformations were applied.",
+  "full_dataset_pattern_summary": [
+    {
+      "column": "Franco",
+      "pattern": "arabic_letters",
+      "occurrences_full_dataset": 33537150,
+      "documents_affected_full_dataset": 89897,
+      "percent_of_documents": 16.557598975936347
+    },
+    {
+      "column": "Franco",
+      "pattern": "ascii_latin_letters",
+      "occurrences_full_dataset": 900831561,
+      "documents_affected_full_dataset": 532566,
+      "percent_of_documents": 98.0901949588809
+    },
+    {
+      "column": "Franco",
+      "pattern": "ascii_uppercase_letters",
+      "occurrences_full_dataset": 13399849,
+      "documents_affected_full_dataset": 413422,
+      "percent_of_documents": 76.14576330499968
+    },
+    {
+      "column": "Franco",
+      "pattern": "ascii_lowercase_letters",
+      "occurrences_full_dataset": 887431712,
+      "documents_affected_full_dataset": 530021,
+      "percent_of_documents": 97.62144639781926
+    },
+    {
+      "column": "Franco",
+      "pattern": "western_digits",
+      "occurrences_full_dataset": 69673763,
+      "documents_affected_full_dataset": 538096,
+      "percent_of_documents": 99.10873308959636
+    },
+    {
+      "column": "Franco",
+      "pattern": "arabic_indic_digits",
+      "occurrences_full_dataset": 91044,
+      "documents_affected_full_dataset": 4844,
+      "percent_of_documents": 0.8921878309558234
+    },
+    {
+      "column": "Franco",
+      "pattern": "extended_arabic_indic_digits",
+      "occurrences_full_dataset": 0,
+      "documents_affected_full_dataset": 0,
+      "percent_of_documents": 0.0
+    },
+    {
+      "column": "Franco",
+      "pattern": "arabic_marks_diacritics",
+      "occurrences_full_dataset": 142667,
+      "documents_affected_full_dataset": 15545,
+      "percent_of_documents": 2.8631419967399414
+    },
+    {
+      "column": "Franco",
+      "pattern": "arabic_tatweel",
+      "occurrences_full_dataset": 10656,
+      "documents_affected_full_dataset": 4127,
+      "percent_of_documents": 0.7601278237726431
+    },
+    {
+      "column": "Franco",
+      "pattern": "emoji_like_base_characters",
+      "occurrences_full_dataset": 14104,
+      "documents_affected_full_dataset": 5952,
+      "percent_of_documents": 1.0962638253197896
+    },
+    {
+      "column": "Franco",
+      "pattern": "emoji_sequence_components",
+      "occurrences_full_dataset": 967,
+      "documents_affected_full_dataset": 752,
+      "percent_of_documents": 0.13850645104846804
+    },
+    {
+      "column": "Franco",
+      "pattern": "accented_latin_letters",
+      "occurrences_full_dataset": 38372,
+      "documents_affected_full_dataset": 9186,
+      "percent_of_documents": 1.691915238472377
+    },
+    {
+      "column": "Franco",
+      "pattern": "urls",
+      "occurrences_full_dataset": 35912,
+      "documents_affected_full_dataset": 22955,
+      "percent_of_documents": 4.227946255076574
+    },
+    {
+      "column": "Franco",
+      "pattern": "emails",
+      "occurrences_full_dataset": 7183,
+      "documents_affected_full_dataset": 6087,
+      "percent_of_documents": 1.1211286802287566
+    },
+    {
+      "column": "Franco",
+      "pattern": "handles",
+      "occurrences_full_dataset": 10709,
+      "documents_affected_full_dataset": 8158,
+      "percent_of_documents": 1.5025739729433543
+    },
+    {
+      "column": "Franco",
+      "pattern": "hashtags",
+      "occurrences_full_dataset": 6938,
+      "documents_affected_full_dataset": 3059,
+      "percent_of_documents": 0.5634191938261486
+    },
+    {
+      "column": "Franco",
+      "pattern": "numeric_dates",
+      "occurrences_full_dataset": 21073,
+      "documents_affected_full_dataset": 11858,
+      "percent_of_documents": 2.184055181559487
+    },
+    {
+      "column": "Franco",
+      "pattern": "month_name_dates",
+      "occurrences_full_dataset": 57186,
+      "documents_affected_full_dataset": 40799,
+      "percent_of_documents": 7.514527521710702
+    },
+    {
+      "column": "Franco",
+      "pattern": "decimal_numbers",
+      "occurrences_full_dataset": 261677,
+      "documents_affected_full_dataset": 89482,
+      "percent_of_documents": 16.481162570105077
+    },
+    {
+      "column": "Franco",
+      "pattern": "percentages",
+      "occurrences_full_dataset": 168734,
+      "documents_affected_full_dataset": 66888,
+      "percent_of_documents": 12.319706778896185
+    },
+    {
+      "column": "Franco",
+      "pattern": "format_controls",
+      "occurrences_full_dataset": 703,
+      "documents_affected_full_dataset": 98,
+      "percent_of_documents": 0.018050042822805677
+    },
+    {
+      "column": "Franco",
+      "pattern": "ascii_control_characters",
+      "occurrences_full_dataset": 0,
+      "documents_affected_full_dataset": 0,
+      "percent_of_documents": 0.0
+    },
+    {
+      "column": "Franco",
+      "pattern": "tabs",
+      "occurrences_full_dataset": 92,
+      "documents_affected_full_dataset": 16,
+      "percent_of_documents": 0.002946945766988682
+    },
+    {
+      "column": "Franco",
+      "pattern": "line_break_characters",
+      "occurrences_full_dataset": 7411605,
+      "documents_affected_full_dataset": 527897,
+      "percent_of_documents": 97.23023934725151
+    },
+    {
+      "column": "Franco",
+      "pattern": "repeated_spaces",
+      "occurrences_full_dataset": 3206,
+      "documents_affected_full_dataset": 1853,
+      "percent_of_documents": 0.3412931566393767
+    },
+    {
+      "column": "Franco",
+      "pattern": "repeated_punctuation_runs",
+      "occurrences_full_dataset": 111850,
+      "documents_affected_full_dataset": 55719,
+      "percent_of_documents": 10.262554449427649
+    },
+    {
+      "column": "Franco",
+      "pattern": "script_Greek",
+      "occurrences_full_dataset": 13134,
+      "documents_affected_full_dataset": 1492,
+      "percent_of_documents": 0.2748026927716946
+    },
+    {
+      "column": "Franco",
+      "pattern": "script_Cyrillic",
+      "occurrences_full_dataset": 4264,
+      "documents_affected_full_dataset": 219,
+      "percent_of_documents": 0.04033632018565758
+    },
+    {
+      "column": "Franco",
+      "pattern": "script_Hebrew",
+      "occurrences_full_dataset": 2990,
+      "documents_affected_full_dataset": 169,
+      "percent_of_documents": 0.031127114663817953
+    },
+    {
+      "column": "Franco",
+      "pattern": "script_Japanese_Kana",
+      "occurrences_full_dataset": 2424,
+      "documents_affected_full_dataset": 134,
+      "percent_of_documents": 0.024680670798530212
+    },
+    {
+      "column": "Franco",
+      "pattern": "script_CJK_Ideographs",
+      "occurrences_full_dataset": 4974,
+      "documents_affected_full_dataset": 487,
+      "percent_of_documents": 0.089697661782718
+    },
+    {
+      "column": "Franco",
+      "pattern": "script_Korean_Hangul",
+      "occurrences_full_dataset": 842,
+      "documents_affected_full_dataset": 72,
+      "percent_of_documents": 0.013261255951449068
+    },
+    {
+      "column": "Franco",
+      "pattern": "script_Devanagari",
+      "occurrences_full_dataset": 3341,
+      "documents_affected_full_dataset": 112,
+      "percent_of_documents": 0.020628620368920773
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "arabic_letters",
+      "occurrences_full_dataset": 848635209,
+      "documents_affected_full_dataset": 542927,
+      "percent_of_documents": 99.99852652711651
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "ascii_latin_letters",
+      "occurrences_full_dataset": 8293802,
+      "documents_affected_full_dataset": 179169,
+      "percent_of_documents": 33.000082882849696
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "ascii_uppercase_letters",
+      "occurrences_full_dataset": 2513141,
+      "documents_affected_full_dataset": 157307,
+      "percent_of_documents": 28.973449860480535
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "ascii_lowercase_letters",
+      "occurrences_full_dataset": 5780661,
+      "documents_affected_full_dataset": 117017,
+      "percent_of_documents": 21.55267205098216
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "western_digits",
+      "occurrences_full_dataset": 7887279,
+      "documents_affected_full_dataset": 361620,
+      "percent_of_documents": 66.60465801615295
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "arabic_indic_digits",
+      "occurrences_full_dataset": 860732,
+      "documents_affected_full_dataset": 64216,
+      "percent_of_documents": 11.827566835809074
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "extended_arabic_indic_digits",
+      "occurrences_full_dataset": 58,
+      "documents_affected_full_dataset": 13,
+      "percent_of_documents": 0.002394393435678304
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "arabic_marks_diacritics",
+      "occurrences_full_dataset": 2533702,
+      "documents_affected_full_dataset": 452166,
+      "percent_of_documents": 83.28179247976277
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "arabic_tatweel",
+      "occurrences_full_dataset": 184288,
+      "documents_affected_full_dataset": 74612,
+      "percent_of_documents": 13.74234484790997
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "emoji_like_base_characters",
+      "occurrences_full_dataset": 14351,
+      "documents_affected_full_dataset": 6043,
+      "percent_of_documents": 1.1130245793695377
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "emoji_sequence_components",
+      "occurrences_full_dataset": 1017,
+      "documents_affected_full_dataset": 788,
+      "percent_of_documents": 0.1451370790241926
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "accented_latin_letters",
+      "occurrences_full_dataset": 18450,
+      "documents_affected_full_dataset": 6417,
+      "percent_of_documents": 1.1819094366728982
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "urls",
+      "occurrences_full_dataset": 40718,
+      "documents_affected_full_dataset": 25349,
+      "percent_of_documents": 4.6688830154622565
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "emails",
+      "occurrences_full_dataset": 8490,
+      "documents_affected_full_dataset": 7110,
+      "percent_of_documents": 1.3095490252055955
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "handles",
+      "occurrences_full_dataset": 12205,
+      "documents_affected_full_dataset": 9358,
+      "percent_of_documents": 1.7235949054675053
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "hashtags",
+      "occurrences_full_dataset": 3993,
+      "documents_affected_full_dataset": 2145,
+      "percent_of_documents": 0.39507491688692015
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "numeric_dates",
+      "occurrences_full_dataset": 21744,
+      "documents_affected_full_dataset": 11700,
+      "percent_of_documents": 2.1549540921104735
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "month_name_dates",
+      "occurrences_full_dataset": 654,
+      "documents_affected_full_dataset": 340,
+      "percent_of_documents": 0.06262259754850949
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "decimal_numbers",
+      "occurrences_full_dataset": 251000,
+      "documents_affected_full_dataset": 83758,
+      "percent_of_documents": 15.426892721964876
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "percentages",
+      "occurrences_full_dataset": 154042,
+      "documents_affected_full_dataset": 59039,
+      "percent_of_documents": 10.874045696077799
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "format_controls",
+      "occurrences_full_dataset": 720,
+      "documents_affected_full_dataset": 195,
+      "percent_of_documents": 0.03591590153517456
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "ascii_control_characters",
+      "occurrences_full_dataset": 0,
+      "documents_affected_full_dataset": 0,
+      "percent_of_documents": 0.0
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "tabs",
+      "occurrences_full_dataset": 144,
+      "documents_affected_full_dataset": 21,
+      "percent_of_documents": 0.003867866319172645
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "line_break_characters",
+      "occurrences_full_dataset": 6626448,
+      "documents_affected_full_dataset": 527836,
+      "percent_of_documents": 97.21900411651487
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "repeated_spaces",
+      "occurrences_full_dataset": 837,
+      "documents_affected_full_dataset": 226,
+      "percent_of_documents": 0.04162560895871513
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "repeated_punctuation_runs",
+      "occurrences_full_dataset": 115712,
+      "documents_affected_full_dataset": 56011,
+      "percent_of_documents": 10.31633620967519
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "script_Greek",
+      "occurrences_full_dataset": 14886,
+      "documents_affected_full_dataset": 1601,
+      "percent_of_documents": 0.294878760809305
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "script_Cyrillic",
+      "occurrences_full_dataset": 8237,
+      "documents_affected_full_dataset": 269,
+      "percent_of_documents": 0.049545525707497214
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "script_Hebrew",
+      "occurrences_full_dataset": 3592,
+      "documents_affected_full_dataset": 165,
+      "percent_of_documents": 0.03039037822207078
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "script_Japanese_Kana",
+      "occurrences_full_dataset": 3886,
+      "documents_affected_full_dataset": 194,
+      "percent_of_documents": 0.03573171742473777
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "script_CJK_Ideographs",
+      "occurrences_full_dataset": 8092,
+      "documents_affected_full_dataset": 640,
+      "percent_of_documents": 0.11787783067954727
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "script_Korean_Hangul",
+      "occurrences_full_dataset": 1353,
+      "documents_affected_full_dataset": 113,
+      "percent_of_documents": 0.020812804479357565
+    },
+    {
+      "column": "Egyptian",
+      "pattern": "script_Devanagari",
+      "occurrences_full_dataset": 4253,
+      "documents_affected_full_dataset": 137,
+      "percent_of_documents": 0.02523322312984059
+    }
+  ],
+  "confirmed_preprocessing_decisions": {
+    "remove_emojis_and_unrelated_non_arabic_scripts": true,
+    "remove_arabic_words_from_Franco_with_corresponding_target_segment_when_reliable": true,
+    "remove_latin_script_content_from_Egyptian_with_corresponding_source_segment_when_reliable": true,
+    "preserve_Franco_numerals": true,
+    "convert_Western_digits_in_Egyptian_to_Arabic_Indic": true,
+    "preserve_Arabic_diacritics_initially": true,
+    "flag_accented_Latin_for_manual_review": true,
+    "analyze_Franco_capitalization_before_normalizing": true,
+    "analyze_tatweel_before_removing": true,
+    "never_assume_positional_word_alignment": true
+  }
+}

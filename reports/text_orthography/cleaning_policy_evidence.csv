@@ -1,0 +1,12 @@
+category,measured_documents,evidence_file,proposed_handling,status
+Arabic-script words in Franco,89897,cleaning_candidates_review_sample.csv,"Remove a complete, identifiable Arabic source segment and its reliably corresponding target segment; otherwise review.",Needs token/context review
+Latin-script content in Egyptian,179169,target_latin_tokens_sample.csv; cleaning_candidates_review_sample.csv,Classify words/URLs/emails/names/acronyms; remove with a source counterpart only when correspondence is reliable.,Needs token/context review
+Emoji-like characters,6123,unusual_character_inventory_sample.csv; unicode_noise_examples_sample.csv,Remove emoji content during preprocessing; inspect embedded or sequence-sensitive cases.,Review examples and detector coverage
+Unrelated Unicode scripts,2983,unusual_character_inventory_sample.csv; unicode_noise_examples_sample.csv,Remove confirmed unrelated-script noise; inspect embedded tokens before deleting characters.,Review examples
+Accented/non-ASCII Latin,11438,unusual_character_inventory_sample.csv; orthography_examples_sample.csv,Flag for manual review; do not transliterate or delete automatically.,Manual review required
+Arabic diacritics,452166,orthography_numeric_summary_full.csv; character_inventory_sample.csv,Preserve in the first preprocessing version.,Decision confirmed
+Franco capitalization,413422,capitalization_tatweel_summary_full.csv; orthography_examples_sample.csv,Analyze distribution/examples first; decide later whether to lowercase.,Decision pending analysis
+Arabic tatweel,74612,capitalization_tatweel_summary_full.csv; orthography_examples_sample.csv,Analyze frequency/context first; do not remove in this notebook.,Decision pending analysis
+Western digits in Egyptian,361620,orthography_numeric_summary_full.csv; special_sequences_examples_sample.csv,Convert Western digits to Arabic-Indic digits during preprocessing.,Decision confirmed
+Franco numerals,538096,orthography_numeric_summary_full.csv; source_arabic_tokens_sample.csv,Preserve unchanged; digits may encode Arabic phonemes.,Decision confirmed
+URLs and emails,30944,special_sequences_summary_full.csv; special_sequences_examples_sample.csv,Remove from Egyptian target; remove corresponding source content only when identifiable.,Review correspondence
