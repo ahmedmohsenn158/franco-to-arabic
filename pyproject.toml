@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "emoji>=2.16.0",
     "jiwer>=4.0.0",
     "matplotlib>=3.11.2",
     "numpy>=2.4.6",
