@@ -1,0 +1,172 @@
+"""Module 2 tests: token-level paired cleaning."""
+
+import pytest
+
+from franco_to_arabic.clean import (
+    apply_deletions,
+    clean_document,
+    clean_pair,
+    document_exclusion_reason,
+)
+
+
+@pytest.mark.parametrize(
+    "franco, egyptian, franco_out, egyptian_out",
+    [
+        (
+            "estakhdem barnameg photoshop 3ashan te3del el sowar",
+            "استخدم برنامج Photoshop عشان تعدل الصور",
+            "estakhdem barnameg 3ashan te3del el sowar",
+            "استخدم برنامج عشان تعدل الصور",
+        ),
+        (
+            "el zaka2 el estena3y (artificial intelligence) mohem",
+            "الذكاء الاصطناعي (Artificial Intelligence) مهم",
+            "el zaka2 el estena3y mohem",
+            "الذكاء الاصطناعي مهم",
+        ),
+        (
+            "zor el mawke3 www.example.com law 3ayez",
+            "زور الموقع www.example.com لو عايز",
+            "zor el mawke3 law 3ayez",
+            "زور الموقع لو عايز",
+        ),
+        ("ana ba7eb مصر gedan", "أنا بحب مصر جداً", "ana ba7eb gedan", "أنا بحب جداً"),
+        # diacritic-insensitive lookup; the target's own spelling is removed
+        ("ana ba7eb مِصر gedan", "أنا بحب مصر جداً", "ana ba7eb gedan", "أنا بحب جداً"),
+        (
+            "el formula hya CO2 we H2O",
+            "الصيغة هي CO2 و H2O",
+            "el formula hya we",
+            "الصيغة هي و",
+        ),
+        ("el barameg: word, excel", "البرامج: Word، Excel", "el barameg", "البرامج"),
+        # numbers are not Latin: they stay on both sides
+        (
+            "el sana 2020 kanet so3ba",
+            "السنة ٢٠٢٠ كانت صعبة",
+            "el sana 2020 kanet so3ba",
+            "السنة ٢٠٢٠ كانت صعبة",
+        ),
+        # clean pairs pass through untouched
+        (
+            "3and el doctor ahmed",
+            "عند الدكتور أحمد",
+            "3and el doctor ahmed",
+            "عند الدكتور أحمد",
+        ),
+    ],
+)
+def test_paired_removal(franco, egyptian, franco_out, egyptian_out):
+    result = clean_pair(franco, egyptian)
+    assert result.ok, result.reason
+    assert result.franco == franco_out
+    assert result.egyptian == egyptian_out
+
+
+def test_edits_point_at_original_text():
+    franco, egyptian = "estakhdem python w excel", "استخدم Python و Excel"
+    result = clean_pair(franco, egyptian)
+    assert result.ok
+    for edit in result.edits:
+        text = franco if edit.side == "franco" else egyptian
+        assert text[edit.start : edit.end] == edit.text
+    assert {e.pair for e in result.edits if e.side == "franco"} == {
+        e.pair for e in result.edits if e.side == "egyptian"
+    }
+
+
+@pytest.mark.parametrize(
+    "franco, egyptian, reason",
+    [
+        ("felدرس dah", "في الدرس ده", "mixed_token_source"),
+        ("fel درس dah", "في الدرس ده", "arabic_no_counterpart"),
+        ("python w java", "Python و Java و Python", "latin_count_mismatch"),
+        ("barnameg gamed", "برنامج Photoshop", "latin_no_counterpart"),
+        ("python w java w python", "Python و Java و Python", "over_reduced"),
+        ("el kalma Ελληνικά", "الكلمة Ελληνικά", "unrelated_script"),
+        ("el sana #2026", "السنة #2026", "residual_western_digit_target"),
+    ],
+)
+def test_unresolvable_pairs_are_rejected(franco, egyptian, reason):
+    result = clean_pair(franco, egyptian)
+    assert not result.ok
+    assert result.reason == reason
+
+
+def test_apply_deletions_fixups():
+    assert apply_deletions("a (b) c", [(3, 4)]) == "a c"
+    assert apply_deletions("word, next", [(0, 4)]) == "next"
+    assert apply_deletions("hello X!", [(6, 7)]) == "hello!"
+    with pytest.raises(ValueError):
+        apply_deletions("abcdef", [(0, 3), (2, 4)])
+
+
+def test_document_exclusion():
+    assert document_exclusion_reason("مرحبا 123", "مرحبا ١٢٣") == "source_arabic_only"
+    assert document_exclusion_reason("hello", "hello world") == "target_latin_only"
+    assert (
+        document_exclusion_reason("مرحبا بيك يا ahmed", "مرحبا بيك يا أحمد")
+        == "source_mostly_arabic"
+    )
+    assert document_exclusion_reason("ahlan bik", "أهلاً بيك") is None
+
+
+def test_aligned_document_drops_only_bad_lines():
+    franco = "el mawdoo3 dah mohem\n\nestakhdem python\nfelدرس dah\nshokran"
+    egyptian = "الموضوع ده مهم\n\nاستخدم Python\nفي الدرس ده\nشكراً"
+    doc = clean_document(franco, egyptian)
+    assert doc.status == "aligned"
+    assert [line.status for line in doc.lines] == [
+        "kept_clean",
+        "kept_edited",
+        "dropped",
+        "kept_clean",
+    ]
+    assert doc.franco == "el mawdoo3 dah mohem\n\nestakhdem\nshokran"
+    assert doc.egyptian == "الموضوع ده مهم\n\nاستخدم\nشكراً"
+
+
+def test_unaligned_document_is_cleaned_whole():
+    franco = "estakhdem python\nkol yom"
+    egyptian = "استخدم Python كل يوم"
+    doc = clean_document(franco, egyptian)
+    assert doc.status == "unaligned"
+    assert doc.franco == "estakhdem\nkol yom"
+    assert doc.egyptian == "استخدم كل يوم"
+
+
+def test_unaligned_document_excluded_on_failure():
+    doc = clean_document("felدرس\ndah", "في الدرس ده")
+    assert doc.status == "excluded"
+    assert doc.reason == "unaligned_mixed_token_source"
+
+
+@pytest.mark.parametrize(
+    ("franco", "egyptian", "franco_out", "egyptian_out"),
+    [
+        # Tatweel clitic and its Franco counterpart go with the noun.
+        (
+            "bkteer men el-ram. w kda",
+            "بكتير من الـ RAM. وكده",
+            "bkteer men. w kda",
+            "بكتير من. وكده",
+        ),
+        (
+            "hi elrash bel btk, aw",
+            "هي الرش بالـ Btk، أو",
+            "hi elrash, aw",
+            "هي الرش، أو",
+        ),
+        ("3la m7wr el x, f", "على محور الـ X، في", "3la m7wr, f", "على محور، في"),
+        # No Franco clitic: only the target fragment is removed.
+        ("el7amd (ram) kda", "الحمد الـ RAM كده", "el7amd kda", "الحمد كده"),
+        # "fe" is a real word, not a clitic: kept when the target has no tatweel clitic.
+        ("mawgood fe ram", "موجود في RAM", "mawgood fe", "موجود في"),
+    ],
+)
+def test_tatweel_clitic_removed_with_noun(franco, egyptian, franco_out, egyptian_out):
+    result = clean_pair(franco, egyptian)
+    assert result.ok, result.reason
+    assert result.franco == franco_out
+    assert result.egyptian == egyptian_out
