@@ -4,6 +4,7 @@ import torch
 from franco_to_arabic.features import CharTokenizer, CharWordFeaturizer, WordTokenizer
 from franco_to_arabic.features.data import Seq2SeqDataset, collate
 from franco_to_arabic.models import beam_decode, build_model, greedy_decode
+from franco_to_arabic.training.loss import sequence_loss
 
 FRANCO = ["ana 3ayez aroo7", "keda kowayes", "3shan 7aga", "el sa3a 5"]
 EGYPTIAN = ["أنا عايز أروح", "كده كويس", "عشان حاجة", "الساعة ٥"]
@@ -104,6 +105,28 @@ def test_beam_of_one_is_greedy(model_type):
     model, batch, _ = _setup(model_type)
     model.eval()
     assert beam_decode(model, batch, beam=1) == greedy_decode(model, batch)
+
+
+@pytest.mark.parametrize("model_type", ["lstm", "transformer"])
+@pytest.mark.parametrize("max_scores", [10**9, 200, 1])  # direct, chunks, one by one
+def test_sequence_loss_matches_plain_cross_entropy(model_type, max_scores):
+    model, batch, _ = _setup(model_type)
+    model.train()  # dropout is 0 in SMALL
+    logits = model(batch)
+    plain = torch.nn.functional.cross_entropy(
+        logits.reshape(-1, logits.size(-1)),
+        batch["tgt"][:, 1:].reshape(-1),
+        ignore_index=0,
+        label_smoothing=0.1,
+    )
+    plain.backward()
+    expected = {n: p.grad.clone() for n, p in model.named_parameters()}
+    model.zero_grad()
+    loss = sequence_loss(model, batch, label_smoothing=0.1, max_scores=max_scores)
+    loss.backward()
+    assert torch.allclose(loss, plain, atol=1e-6)
+    for name, param in model.named_parameters():
+        assert torch.allclose(param.grad, expected[name], atol=1e-6), name
 
 
 class _MarkovModel(torch.nn.Module):

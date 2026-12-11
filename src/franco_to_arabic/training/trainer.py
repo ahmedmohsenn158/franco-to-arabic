@@ -17,7 +17,6 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 import torch
-import torch.nn.functional as F
 from loguru import logger
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
@@ -33,6 +32,7 @@ from ..features.data import (
 from ..models import build_model, count_parameters
 from ..pipeline import load_gap_map
 from .checkpoint import load_checkpoint, save_checkpoint
+from .loss import sequence_loss
 from .translator import Translator, autocast_context, evaluate_documents
 
 
@@ -44,6 +44,17 @@ def pick_device(name: str = "auto") -> torch.device:
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
+
+
+def limit_gpu_memory(device: torch.device, fraction: float = 0.9) -> None:
+    """Cap PyTorch's GPU memory so that it never spills into system RAM.
+
+    When a GPU is full, PyTorch frees its cached blocks and tries again.  On Windows
+    the driver hands out (very slow) system RAM instead of reporting a full GPU, so
+    the cache grows without limit; the cap brings the normal behaviour back.
+    """
+    if device.type == "cuda":
+        torch.cuda.set_per_process_memory_fraction(fraction, device)
 
 
 def seed_everything(seed: int) -> None:
@@ -103,6 +114,7 @@ class Trainer:
         self.tcfg = tcfg
         seed_everything(tcfg.get("seed", 454))
         self.device = pick_device(tcfg.get("device", "auto"))
+        limit_gpu_memory(self.device, tcfg.get("gpu_memory_fraction", 0.9))
         if self.device.type == "cuda":
             torch.backends.cuda.matmul.allow_tf32 = True
             torch.backends.cudnn.allow_tf32 = True
@@ -302,13 +314,9 @@ class Trainer:
                     }
                     target = batch["tgt"][:, 1:]
                     with autocast_context(self.device, self.amp):
-                        logits = self.model(batch)
-                    loss = F.cross_entropy(
-                        logits.float().reshape(-1, logits.size(-1)),
-                        target.reshape(-1),
-                        ignore_index=PAD_ID,
-                        label_smoothing=label_smoothing,
-                    )
+                        loss = sequence_loss(
+                            self.model, batch, label_smoothing=label_smoothing
+                        )
                     self.optimizer.zero_grad(set_to_none=True)
                     self.scaler.scale(loss).backward()
                     self.scaler.unscale_(self.optimizer)

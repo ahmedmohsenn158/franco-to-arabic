@@ -11,7 +11,7 @@ from loguru import logger
 
 from ..segment import DEFAULT_MAX_UNIT_CHARS
 from .checkpoint import load_for_inference
-from .trainer import pick_device
+from .trainer import limit_gpu_memory, pick_device
 from .translator import Translator, evaluate_documents
 
 
@@ -24,6 +24,7 @@ def _translator(
     max_unit_chars: int | None = None,
 ):
     dev = pick_device(device)
+    limit_gpu_memory(dev)
     model, source, target, gap_map, config = load_for_inference(checkpoint, dev)
     amp = config["train"].get("amp", "bf16") if dev.type == "cuda" else None
     translator = Translator(

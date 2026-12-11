@@ -42,6 +42,7 @@ class LSTMSeq2Seq(nn.Module):
         dropout: float = 0.25,
     ) -> None:
         super().__init__()
+        self.tgt_vocab_size = tgt_vocab_size
         self.src_embed = src_embedding
         self.encoder = nn.LSTM(
             src_embedding.out_dim,
@@ -80,12 +81,21 @@ class LSTMSeq2Seq(nn.Module):
         weights = scores.softmax(dim=-1)
         return torch.bmm(weights.to(memory.dtype), memory)
 
-    def _project(self, b, ctx):
-        combined = torch.tanh(self.combine(torch.cat([b, ctx.to(b.dtype)], dim=-1)))
-        return self.out(self.drop(combined))
+    def _combine(self, b, ctx):
+        return self.drop(
+            torch.tanh(self.combine(torch.cat([b, ctx.to(b.dtype)], dim=-1)))
+        )
+
+    def project(self, hidden: torch.Tensor) -> torch.Tensor:
+        """Output-layer inputs -> one score per target vocabulary entry."""
+        return self.out(hidden)
 
     # ----------------------------------------------------------------- training
     def forward(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+        return self.project(self.hidden(batch))
+
+    def hidden(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+        """Inputs of the output layer, (B, T, dec_hidden); see training/loss.py."""
         enc = self.encode(batch)
         h0 = enc["h0"]
         state = (h0, torch.zeros_like(h0))
@@ -94,7 +104,7 @@ class LSTMSeq2Seq(nn.Module):
         ctx = self._attend(a, enc["memory"], enc["mask"])
         b_in = self.drop(torch.cat([a, ctx.to(a.dtype)], dim=-1))
         b, _ = _run_lstm(self.dec_b, b_in, state)
-        return self._project(b, ctx)
+        return self._combine(b, ctx)
 
     # ---------------------------------------------------------------- inference
     def init_state(self, enc: dict[str, torch.Tensor]) -> dict:
@@ -114,7 +124,7 @@ class LSTMSeq2Seq(nn.Module):
         b, state_b = _run_lstm(
             self.dec_b, torch.cat([a, ctx.to(a.dtype)], -1), state["b"]
         )
-        logits = self._project(b, ctx)[:, 0]
+        logits = self.project(self._combine(b, ctx))[:, 0]
         return logits, {**state, "a": state_a, "b": state_b}
 
     @staticmethod

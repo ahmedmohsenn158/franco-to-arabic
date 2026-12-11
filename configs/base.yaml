@@ -13,6 +13,7 @@ output:
 train:
   device: auto               # cuda > mps > cpu
   amp: bf16
+  gpu_memory_fraction: 0.9   # cap, so Windows never spills into (very slow) system RAM
   seed: 454
   epochs: 1                  # the representation runs all get one epoch
   max_steps: null            # overrides epochs when set

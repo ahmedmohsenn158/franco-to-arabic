@@ -2,6 +2,7 @@
 
 config       YAML configs with inheritance and --set overrides
 trainer      Trainer: the training loop (tqdm ETA, resumable)
+loss         sequence_loss: label smoothing, chunked for large vocabularies
 translator   Translator: batched greedy decoding of units and documents
 evaluation   evaluate_checkpoint (dev splits), predict_file (Kaggle submission)
 checkpoint   saving / loading checkpoints

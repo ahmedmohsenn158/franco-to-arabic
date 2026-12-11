@@ -124,6 +124,7 @@ class TransformerSeq2Seq(nn.Module):
         if src_embedding.out_dim != dim:
             raise ValueError("the source embedding must produce `dim` features")
         self.dim = dim
+        self.tgt_vocab_size = tgt_vocab_size
         self.src_embed = src_embedding
         self.tgt_embed = nn.Embedding(tgt_vocab_size, dim, padding_idx=PAD_ID)
         nn.init.normal_(self.tgt_embed.weight, std=dim**-0.5)
@@ -147,8 +148,9 @@ class TransformerSeq2Seq(nn.Module):
         x = self.tgt_embed(tokens) * math.sqrt(self.dim) + pos
         return self.drop(self.tgt_ln(x))
 
-    def _logits(self, x: torch.Tensor) -> torch.Tensor:
-        return F.linear(self.dec_norm(x), self.tgt_embed.weight, self.out_bias)
+    def project(self, hidden: torch.Tensor) -> torch.Tensor:
+        """Output-layer inputs -> one score per target vocabulary entry."""
+        return F.linear(hidden, self.tgt_embed.weight, self.out_bias)
 
     def encode(self, batch: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
         src = self.src_embed(batch)
@@ -160,12 +162,16 @@ class TransformerSeq2Seq(nn.Module):
         return {"memory": self.enc_norm(x), "mask": mask}
 
     def forward(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+        return self.project(self.hidden(batch))
+
+    def hidden(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+        """Inputs of the output layer, (B, T, dim); see training/loss.py."""
         enc = self.encode(batch)
         x = self._embed_target(batch["tgt"][:, :-1])
         for layer in self.decoder:
             k, v = layer.cross_attn.keys_values(enc["memory"])
             x = layer(x, k, v, enc["mask"])
-        return self._logits(x)
+        return self.dec_norm(x)
 
     # ---------------------------------------------------------------- inference
     def init_state(self, enc: dict[str, torch.Tensor]) -> dict:
@@ -182,7 +188,7 @@ class TransformerSeq2Seq(nn.Module):
         for layer, cache, (k, v) in zip(self.decoder, state["cache"], state["cross"]):
             x = layer(x, k, v, state["mask"], cache=cache)
         state["pos"] += 1
-        return self._logits(x)[:, 0], state
+        return self.project(self.dec_norm(x))[:, 0], state
 
     @staticmethod
     def reorder_state(state: dict, index: torch.Tensor) -> dict:
