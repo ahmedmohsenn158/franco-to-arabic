@@ -9,8 +9,10 @@ from franco_to_arabic.normalize import (
     normalize_extended_arabic_indic_digits,
     normalize_whitespace,
     remove_emojis,
+    remove_stray_characters,
     transform_egyptian,
     transform_franco,
+    wrong_symbol_patterns,
 )
 
 ZWJ = chr(0x200D)
@@ -109,7 +111,8 @@ def test_normalize_whitespace(text, expected):
 def test_transform_franco():
     assert transform_franco("HELLO 😊 WORLD!") == "hello world!"
     assert transform_franco("ANA 3AYEZ NLP 👍") == "ana 3ayez nlp"
-    assert transform_franco("CMPS454-NLP و عَرَبِي") == "cmps454-nlp و عَرَبِي"
+    # Arabic diacritics never stay in the Franco; Module 2 pairs the Arabic word.
+    assert transform_franco("CMPS454-NLP و عَرَبِي") == "cmps454-nlp و عربي"
 
 
 def test_transform_egyptian():
@@ -180,3 +183,48 @@ def test_symbol_rules_can_be_switched_off():
     )
     assert transform_franco("ezayak؟", config) == "ezayak؟"
     assert transform_egyptian("ليه?", config) == "ليه?"
+
+
+def test_franco_drops_arabic_marks_and_semicolon():
+    assert (
+        transform_franco("fatakًa fe m7alyaً w twlّd ۝ a؛ b")
+        == "fataka fe m7alya w twld a; b"
+    )
+
+
+def test_target_semicolon_follows_the_test_set():
+    assert transform_egyptian("السعر; كام?") == "السعر؛ كام؟"
+    assert transform_egyptian("شوف https://x.com/a;b") == "شوف https://x.com/a;b"
+
+
+def test_pictographs_are_removed_like_emoji():
+    assert remove_emojis("ana hena ★ w ♪") == "ana hena w"
+    assert transform_egyptian("★ يا سلام ♪ ✎ ☐!") == "يا سلام!"
+
+
+def test_stray_characters_are_removed():
+    assert remove_stray_characters("20\ufffd22") == "2022"
+    # An accent after a Latin letter is composed; a loose one is dropped.
+    assert remove_stray_characters("cafe\u0301 z\u0334algo") == "café zalgo"
+    assert transform_egyptian("٢٠\ufffd٢٢ ﷺ ﻻ") == "٢٠٢٢ ﷺ ﻻ"
+
+
+def test_wrong_symbol_patterns_follow_the_config():
+    source, target = wrong_symbol_patterns()
+    assert source.search("a؛b") and source.search("٪") and source.search("ًا")
+    assert not source.search("a, b? c; 10%")
+    assert target.search(";") and target.search("%") and not target.search("؛ ٪ .")
+    assert wrong_symbol_patterns(
+        NormalizationConfig(
+            normalize_source_symbols=False,
+            normalize_target_punctuation=False,
+            source_percent_sign=None,
+            target_percent_sign=None,
+        )
+    ) == (None, None)
+
+
+def test_franco_quran_brackets_and_full_stop_become_ascii():
+    assert transform_franco("el room \ufd3fawalam yaseeroo\ufd3e w bas\u06d4") == (
+        "el room (awalam yaseeroo) w bas."
+    )

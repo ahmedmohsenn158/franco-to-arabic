@@ -19,16 +19,15 @@ from ...clusters import CLUSTER_FLAGS, cluster_flags
 from ...log import display_path, log_duration
 from ...metrics import evaluate
 from ...normalize import (
-    PERCENT_SIGNS,
-    SOURCE_PUNCTUATION,
-    TARGET_PUNCTUATION,
-    TATWEEL,
+    REPLACEMENT_CHARACTER,
     NormalizationConfig,
+    wrong_symbol_patterns,
 )
 from ...script_detection import (
-    ARABIC_LETTER_RE,
+    ARABIC_BLOCK_RE,
     LATIN_LETTER_RE,
     OTHER_SCRIPT_RE,
+    PICTOGRAPH_RE,
     WESTERN_DIGIT_RE,
 )
 from ...segment import (
@@ -443,13 +442,49 @@ def write_split_segments(
 # ---------------------------------------------------------------------------
 
 
+_STRAY_CHARACTER_RE = re.compile(f"[{REPLACEMENT_CHARACTER}\u0300-\u036f]")
+_BAD_SPACING_RE = re.compile(r"  |^ | $", re.MULTILINE)
+
+
+@dataclass(frozen=True)
+class TextChecks:
+    """Characters a kept (Franco, Egyptian) pair must never contain."""
+
+    wrong_source_symbol: re.Pattern[str] | None
+    wrong_target_symbol: re.Pattern[str] | None
+
+    @classmethod
+    def for_config(cls, normalization: NormalizationConfig) -> TextChecks:
+        return cls(*wrong_symbol_patterns(normalization))
+
+    def violations(self, source: str, target: str) -> list[str]:
+        both = (source, target)
+        found = {
+            # Any Arabic-block character: letters, diacritics, ، ؛ ؟, ٠-٩, tatweel.
+            "arabic_in_source": ARABIC_BLOCK_RE.search(source) is not None,
+            "latin_or_digit_in_target": bool(
+                LATIN_LETTER_RE.search(target) or WESTERN_DIGIT_RE.search(target)
+            ),
+            "empty_side": not source.strip() or not target.strip(),
+            "wrong_symbols": bool(
+                (self.wrong_source_symbol and self.wrong_source_symbol.search(source))
+                or (
+                    self.wrong_target_symbol and self.wrong_target_symbol.search(target)
+                )
+            ),
+            "other_script": any(OTHER_SCRIPT_RE.search(text) for text in both),
+            "pictograph": any(PICTOGRAPH_RE.search(text) for text in both),
+            "stray_character": any(_STRAY_CHARACTER_RE.search(text) for text in both),
+            "bad_spacing": any(_BAD_SPACING_RE.search(text) for text in both),
+        }
+        return [name for name, hit in found.items() if hit]
+
+
 def check_segment_quality(
     paths: PipelinePaths, normalization: NormalizationConfig
 ) -> dict[str, dict[str, list[str]]]:
-    """Check script and percent-sign constraints; report dev characters unseen in train."""
-    wrong_source_sign = _other_percent_sign(normalization.source_percent_sign)
-    wrong_target_sign = _other_percent_sign(normalization.target_percent_sign)
-    wrong_source_symbol, wrong_target_symbol = _wrong_symbol_patterns(normalization)
+    """Check every segment for unwanted characters; report dev characters unseen in train."""
+    checks = TextChecks.for_config(normalization)
     seen: dict[str, tuple[set[str], set[str]]] = {}
     for split in SPLIT_NAMES:
         violations: collections.Counter = collections.Counter()
@@ -461,24 +496,7 @@ def check_segment_quality(
         ):
             batch = record_batch.to_pydict()
             for source, target in zip(batch["Franco"], batch["Egyptian"], strict=True):
-                violations["arabic_in_source"] += (
-                    ARABIC_LETTER_RE.search(source) is not None
-                )
-                violations["latin_or_digit_in_target"] += bool(
-                    LATIN_LETTER_RE.search(target) or WESTERN_DIGIT_RE.search(target)
-                )
-                violations["empty_side"] += not source.strip() or not target.strip()
-                violations["wrong_symbols"] += bool(
-                    (wrong_source_symbol and wrong_source_symbol.search(source))
-                    or (wrong_target_symbol and wrong_target_symbol.search(target))
-                )
-                violations["other_script"] += bool(
-                    OTHER_SCRIPT_RE.search(source) or OTHER_SCRIPT_RE.search(target)
-                )
-                violations["wrong_percent_sign"] += bool(
-                    (wrong_source_sign and wrong_source_sign in source)
-                    or (wrong_target_sign and wrong_target_sign in target)
-                )
+                violations.update(checks.violations(source, target))
                 source_chars.update(source)
                 target_chars.update(target)
         require(
@@ -496,25 +514,33 @@ def check_segment_quality(
     }
 
 
-def _wrong_symbol_patterns(
-    normalization: NormalizationConfig,
-) -> tuple[re.Pattern[str] | None, re.Pattern[str] | None]:
-    """Characters a kept source / target must not contain after Module 1."""
-    source = None
-    if normalization.normalize_source_symbols:
-        forbidden = "".join(SOURCE_PUNCTUATION) + TATWEEL + "٠-٩۰-۹"
-        source = re.compile(f"[{forbidden}]")
-    target = None
-    if normalization.normalize_target_punctuation:
-        target = re.compile("[" + re.escape("".join(TARGET_PUNCTUATION)) + "]")
-    return source, target
-
-
-def _other_percent_sign(sign: str | None) -> str | None:
-    """The percent sign that must not appear when a side is folded to ``sign``."""
-    if sign is None:
-        return None
-    return next(other for other in PERCENT_SIGNS if other != sign)
+def check_document_quality(
+    paths: PipelinePaths, split_of: dict[int, str], checks: TextChecks
+) -> dict[str, int]:
+    """Check every kept document (all splits, aligned or not) for unwanted characters."""
+    checked: collections.Counter = collections.Counter()
+    violations: collections.Counter = collections.Counter()
+    examples: dict[str, int] = {}
+    parquet = pq.ParquetFile(paths.module2_documents)
+    for record_batch in parquet.iter_batches(
+        batch_size=QA_BATCH_SIZE // 10, columns=["ID", "Franco_clean", "Egyptian_clean"]
+    ):
+        batch = record_batch.to_pydict()
+        for doc_id, source, target in zip(
+            batch["ID"], batch["Franco_clean"], batch["Egyptian_clean"], strict=True
+        ):
+            split = split_of.get(doc_id)
+            if split is None:
+                continue
+            checked[split] += 1
+            for name in checks.violations(source, target):
+                violations[name] += 1
+                examples.setdefault(name, doc_id)
+    require(
+        not violations,
+        f"document QA failed: {dict(violations)}; example IDs {examples}",
+    )
+    return dict(checked)
 
 
 # ---------------------------------------------------------------------------
@@ -695,8 +721,10 @@ The rule used is the per-gap majority map fitted on train, `{self.gap_map}`; dev
 Rule used: **{GAP_RULE}** (saved to `gap_map.json`). Train (source gap -> target gap) counts: {self.gap_counts}.
 
 ## QA
-Script constraints hold for every split (no Arabic letters in sources, no Latin letters or
-Western digits in targets, no empty sides). Characters unseen in train:
+Every segment and every kept document (all splits, aligned or not) passed the character checks:
+no Arabic-block character in sources; no Latin letter or Western digit in targets; no other script,
+pictograph, U+FFFD or stray accent; the right symbols on each side; no double or line-edge spaces;
+no empty side. Characters unseen in train:
 {json.dumps(self.unseen_characters, ensure_ascii=False)}
 """
 
@@ -750,6 +778,10 @@ class SegmentationStage(Stage):
 
         with log_duration("QA checks"):
             unseen = check_segment_quality(paths, settings.normalization)
+            checked = check_document_quality(
+                paths, split_of, TextChecks.for_config(settings.normalization)
+            )
+        logger.info("document QA passed: {}", checked)
         with log_duration("writing dev documents and fitting the gap map"):
             references = write_dev_documents(paths, split_of)
             gap_map = fit_gap_map(collection.gap_counts)

@@ -7,7 +7,9 @@ Rules:
 * Arabic-script runs in the Franco source are removed together with the
   matching run in the Egyptian target.
 * Runs of other scripts (Greek, Cyrillic, Hebrew, Devanagari, CJK, Japanese,
-  Korean) are removed together with the same run on the other side.
+  Korean, Braille, ...) are removed together with the same run on the other side.
+* After the deletions, a side must not contain a symbol of the other side
+  (e.g. a "%" left in the target by a partly removed URL): the line is dropped.
 
 Removal is anchored inside an aligned line pair whenever the document has the
 same number of non-empty lines on both sides (88.5% of documents): a run is
@@ -31,6 +33,7 @@ from enum import StrEnum
 
 import regex
 
+from .normalize import DEFAULT_CONFIG, NormalizationConfig, wrong_symbol_patterns
 from .script_detection import (
     ARABIC_LETTER_RE,
     LATIN_LETTER_RE,
@@ -394,7 +397,11 @@ def _strip_new_dangling_separators(original: str, result: str) -> str:
     old_lines = original.split("\n")
     new_lines = result.split("\n")
     if len(old_lines) != len(new_lines):
-        return result
+        # Lines cannot be compared one to one; still never leave a space at a
+        # line edge or a double space (Module 1 output has neither).
+        return "\n".join(
+            _MULTI_SPACE_RE.sub(" ", line).strip(" ") for line in new_lines
+        )
     return "\n".join(
         _strip_line_edges(old, new)
         for old, new in zip(old_lines, new_lines, strict=True)
@@ -560,8 +567,17 @@ def _pair_arabic_runs(plan: _DeletionPlan) -> None:
             )
 
 
+# Characters a side must not contain after Module 1 (source, target).
+SymbolRules = tuple[re.Pattern[str] | None, re.Pattern[str] | None]
+DEFAULT_SYMBOL_RULES: SymbolRules = wrong_symbol_patterns(DEFAULT_CONFIG)
+
+
 def _postcondition_failure(
-    franco: str, egyptian: str, new_franco: str, new_egyptian: str
+    franco: str,
+    egyptian: str,
+    new_franco: str,
+    new_egyptian: str,
+    symbols: SymbolRules = DEFAULT_SYMBOL_RULES,
 ) -> str | None:
     """Reason the cleaned pair is unusable, or None."""
     if OTHER_SCRIPT_RE.search(new_franco) or OTHER_SCRIPT_RE.search(new_egyptian):
@@ -572,6 +588,11 @@ def _postcondition_failure(
         return "residual_latin_target"
     if WESTERN_DIGIT_RE.search(new_egyptian):
         return "residual_western_digit_target"
+    source_symbols, target_symbols = symbols
+    if source_symbols and source_symbols.search(new_franco):
+        return "residual_wrong_symbol_source"
+    if target_symbols and target_symbols.search(new_egyptian):
+        return "residual_wrong_symbol_target"
     for before, after in ((franco, new_franco), (egyptian, new_egyptian)):
         kept = letter_count(after)
         if kept == 0 or kept < MIN_LETTER_RETENTION * letter_count(before):
@@ -579,7 +600,9 @@ def _postcondition_failure(
     return None
 
 
-def clean_pair(franco: str, egyptian: str) -> PairResult:
+def clean_pair(
+    franco: str, egyptian: str, symbols: SymbolRules = DEFAULT_SYMBOL_RULES
+) -> PairResult:
     """Remove paired Latin-in-target and Arabic-in-source runs.
 
     Returns ok=False with a reason when the pair cannot be cleaned reliably.
@@ -610,7 +633,9 @@ def clean_pair(franco: str, egyptian: str) -> PairResult:
     except OverlappingSpansError:
         return PairResult(franco, egyptian, ok=False, reason="overlapping_edits")
 
-    failure_reason = _postcondition_failure(franco, egyptian, new_franco, new_egyptian)
+    failure_reason = _postcondition_failure(
+        franco, egyptian, new_franco, new_egyptian, symbols
+    )
     if failure_reason:
         return PairResult(franco, egyptian, ok=False, reason=failure_reason)
     return PairResult(new_franco, new_egyptian, ok=True, reason=None, edits=plan.edits)
@@ -648,9 +673,11 @@ def _drop_emptied_lines(original: str, cleaned: str) -> str:
     return "\n".join(kept).strip()
 
 
-def _clean_unaligned(franco: str, egyptian: str) -> DocumentResult:
+def _clean_unaligned(
+    franco: str, egyptian: str, symbols: SymbolRules
+) -> DocumentResult:
     """Whole-document path: any unresolved case excludes the document."""
-    result = clean_pair(franco, egyptian)
+    result = clean_pair(franco, egyptian, symbols)
     if not result.ok:
         return _excluded(f"unaligned_{result.reason}")
     new_franco = _drop_emptied_lines(franco, result.franco)
@@ -667,9 +694,14 @@ def _clean_unaligned(franco: str, egyptian: str) -> DocumentResult:
 
 
 def _clean_line(
-    index: int, source: str, target: str, src_gap: int, tgt_gap: int
+    index: int,
+    source: str,
+    target: str,
+    src_gap: int,
+    tgt_gap: int,
+    symbols: SymbolRules,
 ) -> tuple[LineRecord, list[Edit]]:
-    result = clean_pair(source, target)
+    result = clean_pair(source, target, symbols)
     if not result.ok:
         record = LineRecord(
             index,
@@ -699,14 +731,18 @@ def _clean_line(
 
 
 def _clean_aligned(
-    src_lines: list[str], src_gaps: list[int], tgt_lines: list[str], tgt_gaps: list[int]
+    src_lines: list[str],
+    src_gaps: list[int],
+    tgt_lines: list[str],
+    tgt_gaps: list[int],
+    symbols: SymbolRules,
 ) -> DocumentResult:
     """Line-pair path: unresolvable line pairs are dropped, not the document."""
     records: list[LineRecord] = []
     edits: list[tuple[int, Edit]] = []
     for index, (source, target) in enumerate(zip(src_lines, tgt_lines, strict=True)):
         record, line_edits = _clean_line(
-            index, source, target, src_gaps[index], tgt_gaps[index]
+            index, source, target, src_gaps[index], tgt_gaps[index], symbols
         )
         records.append(record)
         edits.extend((index, edit) for edit in line_edits)
@@ -726,8 +762,19 @@ def _clean_aligned(
     )
 
 
-def clean_document(franco: str, egyptian: str) -> DocumentResult:
-    """Clean one Module 1 document pair."""
+def clean_document(
+    franco: str, egyptian: str, config: NormalizationConfig = DEFAULT_CONFIG
+) -> DocumentResult:
+    """Clean one Module 1 document pair.
+
+    ``config`` is the Module 1 configuration the texts were normalized with; it
+    decides which symbols must not be left on each side after the deletions.
+    """
+    symbols = (
+        DEFAULT_SYMBOL_RULES
+        if config == DEFAULT_CONFIG
+        else wrong_symbol_patterns(config)
+    )
     reason = document_exclusion_reason(franco, egyptian)
     if reason:
         return _excluded(reason)
@@ -736,5 +783,5 @@ def clean_document(franco: str, egyptian: str) -> DocumentResult:
     if not src_lines or not tgt_lines:
         return _excluded("empty_side")
     if len(src_lines) != len(tgt_lines):
-        return _clean_unaligned(franco, egyptian)
-    return _clean_aligned(src_lines, src_gaps, tgt_lines, tgt_gaps)
+        return _clean_unaligned(franco, egyptian, symbols)
+    return _clean_aligned(src_lines, src_gaps, tgt_lines, tgt_gaps, symbols)

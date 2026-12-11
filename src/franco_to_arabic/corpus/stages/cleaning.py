@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 from dataclasses import dataclass, field
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,7 @@ from loguru import logger
 
 from ...clean import DocumentResult, DocumentStatus, LineStatus, Side, clean_document
 from ...log import display_path
+from ...normalize import DEFAULT_CONFIG, NormalizationConfig
 from ...split import group_key
 from ..reporting import ProgressLogger, by_count_descending, markdown_table, write_audit
 from ..streaming import Batch, ParquetStreamWriter, Reservoir, iter_batches
@@ -85,13 +87,15 @@ class CleanedBatch:
     edits: list[Row] = field(default_factory=list)
 
 
-def clean_batch(batch: Batch) -> CleanedBatch:
+def clean_batch(
+    batch: Batch, config: NormalizationConfig = DEFAULT_CONFIG
+) -> CleanedBatch:
     """Worker: clean every document of a batch into document/line/edit rows."""
     cleaned = CleanedBatch()
     for doc_id, franco, egyptian in zip(
         batch["ID"], batch["Franco"], batch["Egyptian"], strict=True
     ):
-        result = clean_document(franco, egyptian)
+        result = clean_document(franco, egyptian, config)
         cleaned.documents.append(_document_row(doc_id, franco, egyptian, result))
         cleaned.lines.extend(_line_rows(doc_id, result))
         cleaned.edits.extend(_edit_rows(doc_id, result))
@@ -452,7 +456,8 @@ class CleaningStage(Stage):
             ParquetStreamWriter(paths.module2_lines, LINE_SCHEMA) as lines,
             ParquetStreamWriter(paths.module2_edits, EDIT_SCHEMA) as edits,
         ):
-            for batch in context.executor.map(clean_batch, batches):
+            worker = partial(clean_batch, config=settings.normalization)
+            for batch in context.executor.map(worker, batches):
                 documents.write(batch.documents)
                 lines.write(batch.lines)
                 edits.write(batch.edits)

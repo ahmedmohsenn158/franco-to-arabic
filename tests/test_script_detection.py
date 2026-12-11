@@ -51,3 +51,48 @@ def test_arabic_lookup_key_folds_variants():
     assert arabic_lookup_key("أحمد") == arabic_lookup_key("احمد")
     assert arabic_lookup_key("مكتبة") == arabic_lookup_key("مكتبه")
     assert arabic_lookup_key("كبيــر") == "كبير"
+
+
+def test_generated_unicode_ranges_are_up_to_date():
+    import importlib.util
+    from pathlib import Path
+
+    from franco_to_arabic import unicode_ranges
+
+    script = (
+        Path(__file__).resolve().parents[1] / "scripts" / "generate_unicode_ranges.py"
+    )
+    spec = importlib.util.spec_from_file_location("generate_unicode_ranges", script)
+    generator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generator)
+    for name, ranges in generator.generate().items():
+        assert getattr(unicode_ranges, name) == ranges, name
+
+
+@pytest.mark.parametrize(
+    "char, script",
+    [
+        ("º", "latin"),
+        ("Ⅱ", "latin"),
+        ("Ｘ", "latin"),
+        ("⠂", "other"),
+        ("𐌰", "other"),
+        ("ꙑ", "other"),
+        ("、", "other"),
+        ("α", "other"),
+        ("é", "latin"),
+        ("ب", None),
+        ("×", None),
+    ],
+)
+def test_script_ranges_cover_unicode(char, script):
+    from franco_to_arabic.script_detection import LATIN_LETTER_RE, OTHER_SCRIPT_RE
+
+    found = (
+        "latin"
+        if LATIN_LETTER_RE.search(char)
+        else "other"
+        if OTHER_SCRIPT_RE.search(char)
+        else None
+    )
+    assert found == script

@@ -87,7 +87,10 @@ def test_edits_point_at_original_text():
         ("odoru no ga daisuki", "踊るのが大好き", "other_script_no_counterpart"),
         ("wel-roosy - инвестор", "وبالروسي - إنفيستور", "residual_other_script"),
         ("こと w こと", "こと و بس", "other_script_count_mismatch"),
-        ("el 7arf x", "الحرف Ｘ", "other_script_no_counterpart"),
+        # Fullwidth Ｘ is Latin script; its casefold is not "x".
+        ("el 7arf x", "الحرف Ｘ", "latin_no_counterpart"),
+        # A "%" left by a partly removed URL is a wrong symbol in the target.
+        ("cc by 2.0 www.x.com", "رخصة ٢.٠%، www.x.com", "residual_wrong_symbol_target"),
         ("el sana #2026", "السنة #2026", "residual_western_digit_target"),
     ],
 )
@@ -185,9 +188,9 @@ def test_tatweel_clitic_removed_with_noun(franco, egyptian, franco_out, egyptian
             "الكلمة صعبة",
         ),
         (
-            "shouf el far2 byn こと w の؟",
+            "shouf el far2 byn こと w の?",
             "شوف الفرق بين こと و の؟",
-            "shouf el far2 byn w؟",
+            "shouf el far2 byn w?",
             "شوف الفرق بين و؟",
         ),
         # Module 1 lowercases the source, so "φ" must still pair with "Φ".
@@ -244,3 +247,35 @@ def test_removed_runs_do_not_cut_brackets(
     result = clean_pair(franco, egyptian)
     assert result.ok, result.reason
     assert (result.franco, result.egyptian) == (clean_franco, clean_egyptian)
+
+
+@pytest.mark.parametrize(
+    "franco, egyptian, franco_out, egyptian_out",
+    [
+        # Braille and Gothic are other scripts, removed in pairs.
+        ("el kalma ⠃⠗ mohema", "الكلمة ⠃⠗ مهمة", "el kalma mohema", "الكلمة مهمة"),
+        ("lo3'et 𐌰𐍃 2adima", "لغة 𐌰𐍃 قديمة", "lo3'et 2adima", "لغة قديمة"),
+        # A Roman numeral is Latin: removed with its Franco copy.
+        (
+            "concept Ⅱ w ba3deen",
+            "كونسبت Ⅱ وبعدين",
+            "concept w ba3deen",
+            "كونسبت وبعدين",
+        ),
+    ],
+)
+def test_newly_covered_scripts_are_removed_in_pairs(
+    franco, egyptian, franco_out, egyptian_out
+):
+    result = clean_pair(franco, egyptian)
+    assert result.ok, result.reason
+    assert (result.franco, result.egyptian) == (franco_out, egyptian_out)
+
+
+def test_unaligned_deletion_leaves_no_line_edge_space():
+    result = clean_document(
+        'el malaf\n"test.fastq" men el folder\nw tamam',
+        'الملف\n"test.fastq" من الفولدر والتمام تمام',
+    )
+    assert result.egyptian == "الملف\nمن الفولدر والتمام تمام"
+    assert result.franco == "el malaf\nmen el folder\nw tamam"

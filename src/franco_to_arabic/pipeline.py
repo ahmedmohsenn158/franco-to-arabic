@@ -36,7 +36,7 @@ def preprocess_training_pair(
 ) -> DocumentResult:
     """Module 1 + Module 2 for one raw training pair."""
     result = clean_document(
-        transform_franco(franco, config), transform_egyptian(egyptian, config)
+        transform_franco(franco, config), transform_egyptian(egyptian, config), config
     )
     logger.debug(
         "training pair cleaned: status={} reason={}", result.status, result.reason
