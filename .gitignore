@@ -4,12 +4,23 @@ data/interim/*
 data/processed/*
 reports/
 
-# Mac Data
+# OS files (Mac, Windows)
 .DS_Store
+Thumbs.db
+desktop.ini
 
-# Model artifacts
+# Model artifacts: trained weights and predictions stay on the training machine
+# (the repository is public). Tokenizers in artifacts/features/ ARE committed.
 artifacts/checkpoints/*
 artifacts/predictions/*
+artifacts/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+wandb/
+lightning_logs/
+logs/
 
 
 # Jupyter

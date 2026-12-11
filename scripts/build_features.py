@@ -36,6 +36,7 @@ from franco_to_arabic.features import (
 )
 from franco_to_arabic.features.ngrams import CharNgramWordFeaturizer
 from franco_to_arabic.features.tokenizers import (
+    SOURCE_SENTENCEPIECE_OPTIONS,
     SPACE_MARK,
     UNK_SPACED,
     WORD_TOKEN_PATTERN,
@@ -214,15 +215,22 @@ def main() -> None:
         for size in args.subword_sizes:
             name = f"subword_{size // 1000}k"
             for side, col in SIDES.items():
-                tok = SubwordTokenizer.fit(sample[col].to_list(), vocab_size=size)
+                options = SOURCE_SENTENCEPIECE_OPTIONS if side == "src" else {}
+                tok = SubwordTokenizer.fit(
+                    sample[col].to_list(), vocab_size=size, **options
+                )
                 add(name, side, tok, dev_texts[side])
                 log(f"{name}/{side}: trained", t0)
 
-    report["build_seconds"] = round(time.time() - t0, 1)
+    # No timings in the report: a rebuild on any machine gives identical files.
     (out / "feature_report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+        newline="\n",
     )
-    (out / "feature_report.md").write_text(render_markdown(report), encoding="utf-8")
+    (out / "feature_report.md").write_text(
+        render_markdown(report), encoding="utf-8", newline="\n"
+    )
     log(f"wrote {out / 'feature_report.json'}", t0)
 
 

@@ -44,7 +44,9 @@ class Tokenizer(Protocol):
 def _write_meta(directory: Path, meta: dict) -> None:
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "tokenizer.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(meta, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+        newline="\n",  # same bytes on Windows, so rebuilt artifacts match git
     )
 
 
@@ -202,7 +204,7 @@ SENTENCEPIECE_OPTIONS = {
     "normalization_rule_name": "identity",  # no NFKC: the target is scored raw
     "add_dummy_prefix": True,
     "remove_extra_whitespaces": False,
-    "split_digits": True,
+    "split_digits": True,  # target only; see SOURCE_SENTENCEPIECE_OPTIONS
     "byte_fallback": True,  # unseen test characters still decode exactly
     "unk_surface": "",
     "pad_id": PAD_ID,
@@ -214,6 +216,12 @@ SENTENCEPIECE_OPTIONS = {
     "num_threads": 8,
     "minloglevel": 2,
 }
+
+
+# In Franco, digits are letters (3 = ع, 7 = ح, 2 = ء, 5 = خ), so they must be able
+# to merge with the letters around them: "3shan" -> "▁3shan", not "▁", "3", "shan".
+# split_by_number=False lets a digit merge with a following letter ("3" + "shan").
+SOURCE_SENTENCEPIECE_OPTIONS = {"split_digits": False, "split_by_number": False}
 
 
 class SubwordTokenizer:

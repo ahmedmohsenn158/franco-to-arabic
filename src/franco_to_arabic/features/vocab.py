@@ -72,7 +72,9 @@ class Vocabulary:
             "extra_specials": list(self.extra_specials),
         }
         Path(path).write_text(
-            json.dumps(payload, ensure_ascii=False, indent=0), encoding="utf-8"
+            json.dumps(payload, ensure_ascii=False, indent=0),
+            encoding="utf-8",
+            newline="\n",
         )
 
     @classmethod

@@ -3,6 +3,7 @@ from collections import Counter
 
 import polars as pl
 import pytest
+import regex
 import torch
 
 from franco_to_arabic.features import (
@@ -197,3 +198,24 @@ def test_dataset_collate_and_sampler():
     assert sorted(i for b in batches for i in b) == list(range(len(lengths)))
     for b in batches:
         assert len(b) == 1 or max(lengths[i] for i in b) * len(b) <= 100
+
+
+def test_source_subwords_merge_franco_digits_with_letters():
+    from franco_to_arabic.features.tokenizers import SOURCE_SENTENCEPIECE_OPTIONS
+
+    corpus = ["3shan 7aga 3ala keda 2010"] * 300 + FRANCO * 50
+    source = SubwordTokenizer.fit(
+        corpus, vocab_size=380, **SOURCE_SENTENCEPIECE_OPTIONS
+    )
+    pieces = source.pieces("3shan")
+    assert "3" not in pieces and SPACE_MARK not in pieces  # digit merged, no bare ▁
+    assert any(regex.search(r"\d", p) and regex.search(r"[a-z]", p) for p in pieces)
+    target = SubwordTokenizer.fit(corpus, vocab_size=380)  # target keeps split_digits
+    assert all(len(p.strip(SPACE_MARK)) <= 1 for p in target.pieces("2010"))
+
+
+def test_saved_files_use_unix_newlines(tmp_path):
+    WordTokenizer.fit(FRANCO).save(tmp_path / "w")
+    CharTokenizer.fit(FRANCO).save(tmp_path / "c")
+    for path in tmp_path.rglob("*.json"):
+        assert b"\r" not in path.read_bytes()

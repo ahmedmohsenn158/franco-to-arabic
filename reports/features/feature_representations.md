@@ -65,8 +65,8 @@ Segment lengths in model units (dev_select, p50 / p95 / p99):
 | Units | Source | Target |
 |---|---|---|
 | Characters | 128 / 340 / 391 | 105 / 280 / 328 |
-| Subwords 2k | 55 / 144 / 175 | 40 / 106 / 129 |
-| Subwords 8k | 47 / 125 / 152 | 29 / 78 / 96 |
+| Subwords 2k | 48 / 128 / 156 | 40 / 106 / 129 |
+| Subwords 8k | 38 / 102 / 127 | 29 / 78 / 96 |
 | Words 50k | 25 / 68 / 85 | 21 / 56 / 67 |
 
 ## 3. Representations
@@ -147,11 +147,11 @@ The tokenizers share one set of special ids: `<pad>`=0, `<s>`=1, `</s>`=2, `<unk
 - Settings:
   - `normalization_rule_name=identity`: no NFKC, so the raw target text the TA scores is untouched;
   - `character_coverage=1.0` and `byte_fallback=True`: no unknown output, and even an unseen test character decodes exactly;
-  - `split_digits=True`;
+  - `split_digits=True` on the **Egyptian side only**, where digits are numbers. On the Franco side digits are letters (3 = ع, 7 = ح, 2 = ء), so the Franco models use `split_digits=False` and `split_by_number=False`, which let digits merge with the letters around them: `3shan` → `▁3shan`, not `▁` `3` `shan`. The first build split them; this was fixed before training.
   - whitespace kept as is (`remove_extra_whitespaces=False`).
 
 **Why.**
-- Subwords sit between characters and words. Sequences are shorter than at character level (2.3 source / 2.6 target characters per token at 2k, and 2.7 / 3.6 at 8k), and nothing is out of vocabulary, unlike words.
+- Subwords sit between characters and words. Sequences are shorter than at character level (2.6 source / 2.6 target characters per token at 2k, and 3.3 / 3.6 at 8k), and nothing is out of vocabulary, unlike words.
 - Together with R2 and R4 they give a **granularity curve**: characters (~450 symbols) → 2k → 8k → 50k words. The char-vs-word answer then shows the trend, not just two points.
 - Frequent Franco chunks such as `3sh`, `elly` and `keda` become single units, which may help the model without the OOV cost of whole words.
 
