@@ -1,0 +1,4 @@
+# E2-word: M1 on top-50k word tokens (R4), the word side of characters vs words.
+inherit: m1_base.yaml
+name: m1_word
+representation: word

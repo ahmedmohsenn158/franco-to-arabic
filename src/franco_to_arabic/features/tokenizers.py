@@ -250,6 +250,12 @@ class SubwordTokenizer:
         )
         return cls(writer.getvalue())
 
+    def __getstate__(self) -> dict:  # the C++ processor itself is not picklable
+        return {"model_proto": self.model_proto}
+
+    def __setstate__(self, state: dict) -> None:
+        self.__init__(state["model_proto"])
+
     def __len__(self) -> int:
         return self.processor.get_piece_size()
 

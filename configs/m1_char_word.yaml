@@ -1,0 +1,4 @@
+# E3: M1 on the character + word hybrid (R6); character decoder.
+inherit: m1_base.yaml
+name: m1_char_word
+representation: char_word

@@ -1,0 +1,4 @@
+# E2-s2: M1 on 2k BPE subwords (R5).
+inherit: m1_base.yaml
+name: m1_subword_2k
+representation: subword_2k

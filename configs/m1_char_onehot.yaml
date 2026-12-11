@@ -1,0 +1,6 @@
+# E1a: M1 with fixed one-hot characters (R1).
+inherit: m1_base.yaml
+name: m1_char_onehot
+representation: char
+model:
+  embedding: onehot

@@ -1,0 +1,14 @@
+# M1: BiLSTM encoder + attention LSTM decoder.
+inherit: base.yaml
+model:
+  type: lstm
+  embedding: trainable       # onehot | trainable (char_word comes from the representation)
+  src_emb_dim: 256
+  tgt_emb_dim: 256
+  enc_hidden: 512            # per direction
+  enc_layers: 3
+  dec_hidden: 1024
+  dropout: 0.25
+train:
+  lr: 1.0e-3
+  warmup_steps: 2000

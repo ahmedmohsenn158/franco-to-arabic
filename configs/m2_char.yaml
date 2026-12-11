@@ -1,0 +1,4 @@
+# E4: M2 (Transformer) with trainable characters (R2).
+inherit: m2_base.yaml
+name: m2_char
+representation: char

@@ -1,0 +1,15 @@
+# M2: pre-LN Transformer encoder-decoder.
+inherit: base.yaml
+model:
+  type: transformer
+  embedding: trainable
+  dim: 512
+  heads: 8
+  ffn: 2048
+  enc_layers: 6
+  dec_layers: 6
+  dropout: 0.1
+  max_len: 2048
+train:
+  lr: 5.0e-4
+  warmup_steps: 4000

@@ -1,0 +1,31 @@
+# Shared settings for every experiment. Paths are relative to the repository root.
+data:
+  train: data/processed/train_segments.parquet
+  dev: data/processed/dev_select_documents.parquet   # model selection; dev_final is scored once
+  gap_map: data/processed/gap_map.json
+  features: artifacts/features
+  train_limit: null          # e.g. 50000 for a quick smoke test
+
+output:
+  checkpoints: artifacts/checkpoints
+  runs: artifacts/runs
+
+train:
+  device: auto               # cuda > mps > cpu
+  amp: bf16
+  seed: 454
+  epochs: 1                  # the representation runs all get one epoch
+  max_steps: null            # overrides epochs when set
+  max_chars_per_batch: 32000 # padded characters per batch (same batches for every representation)
+  max_batch_size: 512
+  label_smoothing: 0.1
+  clip_norm: 1.0
+  weight_decay: 0.01
+  betas: [0.9, 0.98]
+  min_lr_ratio: 0.05
+  num_workers: 4
+  log_every: 50
+  eval_every: 4000           # whole-document CER on a fixed dev_select subset
+  eval_docs: 1000
+  eval_batch_chars: 40000
+  save_every: 1000           # last.pt for resuming

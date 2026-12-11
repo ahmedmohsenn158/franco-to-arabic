@@ -7,6 +7,7 @@ from collections.abc import Iterator, Sequence
 from pathlib import Path
 
 import polars as pl
+import pyarrow as pa
 import torch
 from torch.utils.data import Dataset, Sampler
 
@@ -20,6 +21,41 @@ def load_pairs(
 ) -> tuple[list[str], list[str]]:
     frame = pl.read_parquet(path, columns=[source, target])
     return frame[source].to_list(), frame[target].to_list()
+
+
+class ArrowStrings(Sequence):
+    """Read-only string column backed by one Arrow buffer.
+
+    Pickling it copies a few contiguous buffers instead of millions of Python
+    strings, so DataLoader workers start fast (Windows starts them with spawn).
+    """
+
+    def __init__(self, array: pa.Array | pa.ChunkedArray) -> None:
+        if isinstance(array, pa.ChunkedArray):
+            array = array.combine_chunks()
+        self.array = array
+
+    def __len__(self) -> int:
+        return len(self.array)
+
+    def __getitem__(self, index: int) -> str:  # type: ignore[override]
+        return self.array[index].as_py()
+
+
+def load_arrow_pairs(
+    path: str | Path,
+    source: str = "Franco",
+    target: str = "Egyptian",
+    extra: Sequence[str] = (),
+) -> tuple[ArrowStrings, ArrowStrings, pl.DataFrame]:
+    """Source/target text as ArrowStrings, plus the `extra` columns as a frame."""
+    frame = pl.read_parquet(path, columns=[source, target, *extra])
+    table = frame.select(source, target).to_arrow()
+    return (
+        ArrowStrings(table.column(source)),
+        ArrowStrings(table.column(target)),
+        frame.select(extra),
+    )
 
 
 class Seq2SeqDataset(Dataset):
@@ -105,9 +141,18 @@ class TokenBudgetSampler(Sampler[list[int]]):
         self.pool_size = pool_size
         self.max_batch_size = max_batch_size
         self.epoch = 0
+        self.start_batch = 0  # skip this many batches once (resuming mid-epoch)
+        self._cache: tuple[int, list[list[int]]] | None = None
 
-    def set_epoch(self, epoch: int) -> None:
+    def set_epoch(self, epoch: int, start_batch: int = 0) -> None:
         self.epoch = epoch
+        self.start_batch = start_batch
+
+    def batches(self) -> list[list[int]]:
+        """This epoch's batches (computed once per epoch)."""
+        if self._cache is None or self._cache[0] != self.epoch:
+            self._cache = (self.epoch, self._batches())
+        return self._cache[1]
 
     def _batches(self) -> list[list[int]]:
         order = list(range(len(self.lengths)))
@@ -139,7 +184,8 @@ class TokenBudgetSampler(Sampler[list[int]]):
         return batches
 
     def __iter__(self) -> Iterator[list[int]]:
-        yield from self._batches()
+        start, self.start_batch = self.start_batch, 0
+        yield from self.batches()[start:]
 
     def __len__(self) -> int:
-        return len(self._batches()) if self.lengths else 0
+        return len(self.batches()) if self.lengths else 0

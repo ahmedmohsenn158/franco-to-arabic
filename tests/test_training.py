@@ -1,0 +1,127 @@
+import json
+
+import polars as pl
+import pytest
+
+from franco_to_arabic.features import CharTokenizer, WordTokenizer
+from franco_to_arabic.training.config import load_config
+from franco_to_arabic.training.evaluation import evaluate_checkpoint, predict_file
+from franco_to_arabic.training.trainer import Trainer
+
+FRANCO = ["ana 3ayez aroo7", "keda kowayes", "3shan 7aga", "el sa3a 5"]
+EGYPTIAN = ["أنا عايز أروح", "كده كويس", "عشان حاجة", "الساعة ٥"]
+
+
+@pytest.fixture
+def workspace(tmp_path):
+    seg = pl.DataFrame({"Franco": FRANCO * 8, "Egyptian": EGYPTIAN * 8}).with_columns(
+        pl.col("Franco").str.len_chars().cast(pl.Int32).alias("src_len"),
+        pl.col("Egyptian").str.len_chars().cast(pl.Int32).alias("tgt_len"),
+    )
+    seg.write_parquet(tmp_path / "train.parquet")
+    docs = pl.DataFrame(
+        {
+            "ID": [1, 2],
+            "Franco_clean": ["ana 3ayez aroo7\n\nkeda kowayes", "3shan 7aga"],
+            "Egyptian_clean": ["أنا عايز أروح\n\nكده كويس", "عشان حاجة"],
+        }
+    )
+    docs.write_parquet(tmp_path / "dev.parquet")
+    (tmp_path / "gap.json").write_text(json.dumps({"gap_map": {"0": 0, "1": 1}}))
+    feats = tmp_path / "features"
+    CharTokenizer.fit(FRANCO).save(feats / "char" / "src")
+    CharTokenizer.fit(EGYPTIAN).save(feats / "char" / "tgt")
+    WordTokenizer.fit(FRANCO).save(feats / "word" / "src")
+    config = tmp_path / "config.yaml"
+    config.write_text(
+        f"""
+name: tiny
+representation: char
+data:
+  train: {tmp_path / "train.parquet"}
+  dev: {tmp_path / "dev.parquet"}
+  gap_map: {tmp_path / "gap.json"}
+  features: {feats}
+output:
+  checkpoints: {tmp_path / "ckpt"}
+  runs: {tmp_path / "runs"}
+model:
+  type: transformer
+  dim: 32
+  heads: 4
+  ffn: 64
+  enc_layers: 1
+  dec_layers: 1
+  dropout: 0.0
+  max_len: 256
+train:
+  device: cpu
+  epochs: 40
+  max_chars_per_batch: 200
+  lr: 3.0e-3
+  warmup_steps: 10
+  num_workers: 0
+  eval_every: 100
+  eval_docs: 2
+  save_every: 20
+  log_every: 10
+  label_smoothing: 0.0
+""",
+        encoding="utf-8",
+    )
+    return tmp_path, config
+
+
+def test_config_inherit_and_overrides(tmp_path):
+    (tmp_path / "base.yaml").write_text("train:\n  lr: 1.0\n  epochs: 1\nname: base\n")
+    (tmp_path / "child.yaml").write_text(
+        "inherit: base.yaml\nname: child\ntrain:\n  lr: 2.0\n"
+    )
+    cfg = load_config(tmp_path / "child.yaml", ["train.epochs=3", "model.type=lstm"])
+    assert cfg == {
+        "name": "child",
+        "train": {"lr": 2.0, "epochs": 3},
+        "model": {"type": "lstm"},
+    }
+
+
+def test_train_resume_evaluate_and_predict(workspace):
+    tmp, config_path = workspace
+    config = load_config(config_path, ["train.max_steps=60"])
+    trainer = Trainer(config)
+    first_steps = trainer.steps_per_epoch
+    assert first_steps > 1
+    trainer.train()
+    assert (tmp / "ckpt" / "tiny" / "last.pt").exists()
+    assert (tmp / "ckpt" / "tiny" / "best.pt").exists()
+
+    # a second run with a larger budget resumes from step 60, not from 0
+    config = load_config(config_path, ["train.max_steps=400"])
+    resumed = Trainer(config)
+    assert resumed.step == 60
+    resumed.train()
+    assert resumed.step == 400
+
+    metrics = evaluate_checkpoint(
+        tmp / "ckpt" / "tiny" / "best.pt", tmp / "dev.parquet", tmp / "out"
+    )
+    assert metrics["documents"] == 2
+    assert metrics["cer"] < 0.05  # the tiny set is memorized, blank line restored
+    assert (tmp / "out" / "dev_metrics.json").exists()
+
+    test = pl.DataFrame(
+        {
+            "ID": ["a", "b"],
+            "Franco": ["Keda Kowayes", "3SHAN 7aga"],
+            "Egyptian": ["", ""],
+        }
+    )
+    test.write_csv(tmp / "test.csv")
+    submission = predict_file(
+        tmp / "ckpt" / "tiny" / "best.pt", tmp / "test.csv", tmp / "sub.csv"
+    )
+    assert submission.columns == ["ID", "Egyptian"]
+    assert submission["Egyptian"].to_list() == [
+        "كده كويس",
+        "عشان حاجة",
+    ]  # Module 1 lowercased

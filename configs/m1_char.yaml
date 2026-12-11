@@ -1,0 +1,4 @@
+# E1b: M1 with trainable character embeddings (R2), the main configuration.
+inherit: m1_base.yaml
+name: m1_char
+representation: char
