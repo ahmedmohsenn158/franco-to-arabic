@@ -47,7 +47,13 @@ def main() -> None:
         for item in args.set:
             cmd += ["--set", item]
         result = subprocess.run(cmd, cwd=ROOT, check=False)
-        if result.returncode != 0:
+        finished = (
+            ROOT / "artifacts" / "runs" / name / "dev_select_metrics.json"
+        ).exists()
+        if result.returncode != 0 and finished:
+            # a crash at interpreter exit after everything was saved (seen on Windows)
+            print(f"=== {name}: finished (exit {result.returncode} after saving)")
+        elif result.returncode != 0:
             print(f"=== {name}: FAILED (exit {result.returncode})", flush=True)
             failed.append(name)
             if result.returncode in (130, 3221225786):  # Ctrl+C (POSIX, Windows)

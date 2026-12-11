@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -68,3 +69,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # Everything is saved.  Skip the interpreter's teardown: on Windows, tearing down
+    # DataLoader worker processes and CUDA at exit can crash with 0xC0000409 after
+    # a successful run, which made run_queue report finished runs as failed.
+    logger.complete()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
