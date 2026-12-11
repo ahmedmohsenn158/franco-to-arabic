@@ -14,12 +14,25 @@ from .trainer import pick_device
 from .translator import Translator, evaluate_documents
 
 
-def _translator(checkpoint: str | Path, device: str, batch_chars: int):
+def _translator(
+    checkpoint: str | Path,
+    device: str,
+    batch_chars: int,
+    beam: int = 1,
+    length_penalty: float = 1.0,
+):
     dev = pick_device(device)
     model, source, target, gap_map, config = load_for_inference(checkpoint, dev)
     amp = config["train"].get("amp", "bf16") if dev.type == "cuda" else None
     translator = Translator(
-        model, source, target, dev, amp=amp, batch_chars=batch_chars
+        model,
+        source,
+        target,
+        dev,
+        amp=amp,
+        batch_chars=batch_chars,
+        beam=beam,
+        length_penalty=length_penalty,
     )
     return translator, gap_map, config
 
@@ -39,13 +52,18 @@ def evaluate_checkpoint(
     limit: int | None = None,
     device: str = "auto",
     batch_chars: int = 40_000,
+    beam: int = 1,
+    length_penalty: float = 1.0,
 ) -> dict:
     """Whole-document CER/WER/exact match; writes predictions and metrics to out_dir.
 
     `documents` is a *_documents.parquet split (Franco_clean / Egyptian_clean) or a
-    test-style csv/parquet with ID, Franco, Egyptian.
+    test-style csv/parquet with ID, Franco, Egyptian.  With beam > 1 the files get a
+    `_beam<k>` suffix, so greedy results (which run_queue checks for) stay as they are.
     """
-    translator, gap_map, config = _translator(checkpoint, device, batch_chars)
+    translator, gap_map, config = _translator(
+        checkpoint, device, batch_chars, beam, length_penalty
+    )
     frame = read_table(documents)
     if "Franco_clean" in frame.columns:
         frame = frame.rename({"Franco_clean": "Franco", "Egyptian_clean": "Egyptian"})
@@ -62,9 +80,13 @@ def evaluate_checkpoint(
     )
     metrics["seconds"] = round(time.time() - start, 1)
     metrics["checkpoint"] = str(checkpoint)
+    metrics["beam"] = beam
+    metrics["length_penalty"] = length_penalty
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     stem = Path(documents).stem.replace("_documents", "")
+    if beam > 1:
+        stem += f"_beam{beam}"
     frame.select("ID", "Egyptian").with_columns(
         pl.Series("prediction", predictions)
     ).write_parquet(out / f"{stem}_predictions.parquet")
@@ -92,9 +114,13 @@ def predict_file(
     id_column: str = "ID",
     source_column: str = "Franco",
     target_column: str = "Egyptian",
+    beam: int = 1,
+    length_penalty: float = 1.0,
 ) -> pl.DataFrame:
     """Kaggle submission: ID + predicted Egyptian for every row of the test file."""
-    translator, gap_map, config = _translator(checkpoint, device, batch_chars)
+    translator, gap_map, config = _translator(
+        checkpoint, device, batch_chars, beam, length_penalty
+    )
     frame = read_table(input_path)
     sources = frame[source_column].fill_null("").to_list()
     predictions = translator.translate_documents(

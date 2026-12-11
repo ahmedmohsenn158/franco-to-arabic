@@ -12,7 +12,7 @@ from __future__ import annotations
 from torch import nn
 
 from ..features.char_word import CharWordFeaturizer
-from .decoding import greedy_decode
+from .decoding import beam_decode, greedy_decode
 from .embedding import SourceEmbedding
 from .lstm import LSTMSeq2Seq
 from .transformer import TransformerSeq2Seq
@@ -21,6 +21,7 @@ __all__ = [
     "LSTMSeq2Seq",
     "SourceEmbedding",
     "TransformerSeq2Seq",
+    "beam_decode",
     "build_model",
     "count_parameters",
     "greedy_decode",

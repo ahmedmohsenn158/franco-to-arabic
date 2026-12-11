@@ -109,6 +109,12 @@ def test_train_resume_evaluate_and_predict(workspace):
     assert metrics["cer"] < 0.05  # the tiny set is memorized, blank line restored
     assert (tmp / "out" / "dev_metrics.json").exists()
 
+    beamed = evaluate_checkpoint(
+        tmp / "ckpt" / "tiny" / "best.pt", tmp / "dev.parquet", tmp / "out", beam=3
+    )
+    assert beamed["cer"] < 0.05 and beamed["beam"] == 3
+    assert (tmp / "out" / "dev_beam3_metrics.json").exists()
+
     test = pl.DataFrame(
         {
             "ID": ["a", "b"],

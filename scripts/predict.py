@@ -26,6 +26,13 @@ def main() -> None:
     p.add_argument("--output", required=True)
     p.add_argument("--device", default="auto")
     p.add_argument("--batch-chars", type=int, default=40_000)
+    p.add_argument("--beam", type=int, default=1, help="beam size (1 = greedy)")
+    p.add_argument(
+        "--length-penalty",
+        type=float,
+        default=1.0,
+        help="GNMT alpha; 0 ranks hypotheses by raw log-probability",
+    )
     p.add_argument("--target-column", default="Egyptian")
     args = p.parse_args()
     setup_logging()
@@ -35,6 +42,8 @@ def main() -> None:
         args.output,
         device=args.device,
         batch_chars=args.batch_chars,
+        beam=args.beam,
+        length_penalty=args.length_penalty,
         target_column=args.target_column,
     )
 

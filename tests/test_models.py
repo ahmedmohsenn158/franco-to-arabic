@@ -3,7 +3,7 @@ import torch
 
 from franco_to_arabic.features import CharTokenizer, CharWordFeaturizer, WordTokenizer
 from franco_to_arabic.features.data import Seq2SeqDataset, collate
-from franco_to_arabic.models import build_model, greedy_decode
+from franco_to_arabic.models import beam_decode, build_model, greedy_decode
 
 FRANCO = ["ana 3ayez aroo7", "keda kowayes", "3shan 7aga", "el sa3a 5"]
 EGYPTIAN = ["أنا عايز أروح", "كده كويس", "عشان حاجة", "الساعة ٥"]
@@ -95,3 +95,56 @@ def test_models_overfit_a_tiny_set(model_type):
     model.eval()
     decoded = [tgt_tok.decode(ids) for ids in greedy_decode(model, batch)]
     assert decoded == EGYPTIAN
+    beamed = [tgt_tok.decode(ids) for ids in beam_decode(model, batch, beam=4)]
+    assert beamed == EGYPTIAN
+
+
+@pytest.mark.parametrize("model_type", ["lstm", "transformer"])
+def test_beam_of_one_is_greedy(model_type):
+    model, batch, _ = _setup(model_type)
+    model.eval()
+    assert beam_decode(model, batch, beam=1) == greedy_decode(model, batch)
+
+
+class _MarkovModel(torch.nn.Module):
+    """Next-token log-probabilities depend only on the previous token."""
+
+    def __init__(self, table: dict[int, dict[int, float]], vocab: int = 8) -> None:
+        super().__init__()
+        logits = torch.full((vocab, vocab), -30.0)
+        for prev, nxt in table.items():
+            for token, prob in nxt.items():
+                logits[prev, token] = float(torch.tensor(prob).log())
+        self.logits = logits
+
+    def encode(self, batch):
+        return {"rows": torch.arange(batch["src"].size(0))}
+
+    def init_state(self, enc):
+        return {"rows": enc["rows"]}
+
+    def decode_step(self, prev, state):
+        return self.logits[prev], state
+
+    @staticmethod
+    def reorder_state(state, index):
+        return {"rows": state["rows"].index_select(0, index)}
+
+
+def test_beam_finds_the_path_greedy_misses():
+    # <s> -> 4 (0.5) or 5 (0.4); after 4 nothing is likely; after 5, </s> is certain.
+    eos = 2
+    table = {
+        1: {4: 0.5, 5: 0.4, 6: 0.1},
+        4: {6: 0.2, 7: 0.2, eos: 0.2, 4: 0.2, 5: 0.2},
+        5: {eos: 0.99, 6: 0.01},
+        6: {eos: 1.0},
+        7: {eos: 1.0},
+    }
+    model = _MarkovModel(table)
+    batch = {
+        "src": torch.ones(3, 4, dtype=torch.long),
+        "src_lengths": torch.tensor([4, 4, 4]),
+    }
+    assert greedy_decode(model, batch)[0][0] == 4
+    assert beam_decode(model, batch, beam=2, length_penalty=0.0) == [[5]] * 3

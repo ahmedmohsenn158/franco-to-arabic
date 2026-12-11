@@ -98,6 +98,28 @@ To follow the training curves, run `tensorboard --logdir artifacts/runs`.
 | `m1_char_word` | M1 | Characters + word + position in word |
 | `m2_char` | M2: Transformer | Trainable characters |
 
+### Baseline B0 (CPU)
+
+B0 is a word dictionary with a character n-gram nearest-neighbour fallback (R3), plus B0+ctx, which picks between spellings from the neighbouring words. It needs no GPU, so it can run in a second terminal while the GPU queue trains (about 10–20 minutes, a few GB of RAM):
+
+```bash
+python scripts/train_b0.py                  # writes artifacts/runs/b0 and artifacts/runs/b0_ctx
+python scripts/train_b0.py --limit 200000   # quick check on the first 200k segments
+```
+
+The scores land in the same `summarize_runs.py` table as the neural runs.
+
+### Beam search
+
+Training scores the models with greedy decoding. To try beam search on a finished run, start with a quick check on 1,000 documents, then score all of dev_select with the best setting:
+
+```bash
+python scripts/evaluate.py --checkpoint artifacts/checkpoints/m2_char/best.pt --beam 5 --limit 1000
+python scripts/evaluate.py --checkpoint artifacts/checkpoints/m2_char/best.pt --beam 5 --length-penalty 0.6
+```
+
+Beam results are written as `dev_select_beam5_metrics.json` next to the greedy ones, which stay unchanged. Beam search is slower than greedy decoding, roughly in proportion to the beam size.
+
 ## Kaggle submission
 
 ```bash
@@ -105,7 +127,7 @@ python scripts/predict.py --checkpoint artifacts/checkpoints/<run>/best.pt \
     --input path/to/test.csv --output artifacts/predictions/submission.csv
 ```
 
-The input can be CSV or parquet, with `ID` and `Franco` columns. The output has the columns `ID` and `Egyptian`. Each document goes through the same path as training: Module 1 normalization, splitting into units, the model, then reassembly with the blank-line rule. Fields containing line breaks are quoted in the CSV.
+Add `--beam 5` (and the `--length-penalty` that scored best on dev_select) to decode with beam search. The input can be CSV or parquet, with `ID` and `Franco` columns. The output has the columns `ID` and `Egyptian`. Each document goes through the same path as training: Module 1 normalization, splitting into units, the model, then reassembly with the blank-line rule. Fields containing line breaks are quoted in the CSV.
 
 To score any checkpoint on a split, run `python scripts/evaluate.py --checkpoint <path>`; it uses dev_select by default.
 

@@ -28,6 +28,13 @@ def main() -> None:
     p.add_argument("--limit", type=int, help="only the first N documents")
     p.add_argument("--device", default="auto")
     p.add_argument("--batch-chars", type=int, default=40_000)
+    p.add_argument("--beam", type=int, default=1, help="beam size (1 = greedy)")
+    p.add_argument(
+        "--length-penalty",
+        type=float,
+        default=1.0,
+        help="GNMT alpha; 0 ranks hypotheses by raw log-probability",
+    )
     args = p.parse_args()
     setup_logging()
     config = load_checkpoint(args.checkpoint)["config"]
@@ -39,6 +46,8 @@ def main() -> None:
         limit=args.limit,
         device=args.device,
         batch_chars=args.batch_chars,
+        beam=args.beam,
+        length_penalty=args.length_penalty,
     )
 
 
