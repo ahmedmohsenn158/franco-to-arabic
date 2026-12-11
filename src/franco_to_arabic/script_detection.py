@@ -170,9 +170,7 @@ def find_special_sequence_spans(text: str) -> list[SpecialSequence]:
             if not _overlaps_any(start, end, detected):
                 detected.append(
                     SpecialSequence(
-                        type=sequence_type,
-                        text=match.group(), 
-                        start=start, end=end
+                        type=sequence_type, text=match.group(), start=start, end=end
                     )
                 )
     return sorted(detected, key=lambda item: item["start"])

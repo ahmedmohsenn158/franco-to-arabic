@@ -10,8 +10,6 @@ from __future__ import annotations
 import hashlib
 import re
 
-import numpy as np
-
 _WHITESPACE_RE = re.compile(r"\s+")
 
 SPLIT_NAMES = ("train", "dev_select", "dev_final")
@@ -34,22 +32,31 @@ def assign_splits(
 ) -> dict[str, str]:
     """Map each unique group key to a split name, deterministically.
 
-    Groups are shuffled with ``seed``; the first ones go to dev_final, the next
-    ones to dev_select and the rest to train.
+    A key's split depends only on the key and the seed (a hash of both mapped
+    to [0, 1)), never on the other keys. So adding, removing or changing
+    documents elsewhere never moves a group to another split, and dev scores
+    stay comparable across preprocessing runs. Split sizes match the fractions
+    up to sampling noise.
     """
-    unique = sorted(set(group_keys))
-    order = np.random.default_rng(seed).permutation(len(unique))
-    n_final = round(len(unique) * dev_final_fraction)
-    n_select = round(len(unique) * dev_select_fraction)
-    assignment: dict[str, str] = {}
-    for rank, index in enumerate(order):
-        assignment[unique[index]] = _split_for_rank(rank, n_final, n_select)
-    return assignment
+    return {
+        key: _split_for_position(
+            _hash_position(key, seed), dev_final_fraction, dev_select_fraction
+        )
+        for key in set(group_keys)
+    }
 
 
-def _split_for_rank(rank: int, n_final: int, n_select: int) -> str:
-    if rank < n_final:
+def _hash_position(key: str, seed: int) -> float:
+    """A uniform number in [0, 1) derived from the key and the seed."""
+    digest = hashlib.blake2b(f"{seed}:{key}".encode(), digest_size=8).digest()
+    return int.from_bytes(digest, "big") / 2**64
+
+
+def _split_for_position(
+    position: float, dev_final_fraction: float, dev_select_fraction: float
+) -> str:
+    if position < dev_final_fraction:
         return "dev_final"
-    if rank < n_final + n_select:
+    if position < dev_final_fraction + dev_select_fraction:
         return "dev_select"
     return "train"

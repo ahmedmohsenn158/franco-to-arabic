@@ -107,4 +107,4 @@ def test_fit_gap_map_needs_support():
 
 def test_normalization_config_rejects_unknown_percent_sign():
     with pytest.raises(ValueError, match="percent"):
-        NormalizationConfig(percent_sign="pct")
+        NormalizationConfig(target_percent_sign="pct")

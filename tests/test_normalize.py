@@ -123,9 +123,9 @@ def test_transform_egyptian():
 
 
 def test_percent_sign_option():
-    config = NormalizationConfig(percent_sign="٪")
-    assert transform_egyptian("50%", config) == "٥٠٪"
-    assert transform_egyptian("50%") == "٥٠%"
+    assert transform_egyptian("50%") == "٥٠٪"
+    config = NormalizationConfig(target_percent_sign="%")
+    assert transform_egyptian("50%", config) == "٥٠%"
 
 
 def test_transforms_are_idempotent():

@@ -17,6 +17,7 @@ from ...clean import DocumentStatus, LineStatus
 from ...clusters import CLUSTER_FLAGS, cluster_flags
 from ...log import display_path, log_duration
 from ...metrics import evaluate
+from ...normalize import PERCENT_SIGNS, NormalizationConfig
 from ...script_detection import ARABIC_LETTER_RE, LATIN_LETTER_RE, WESTERN_DIGIT_RE
 from ...segment import (
     SegmentLevel,
@@ -311,8 +312,12 @@ def write_split_segments(
 # ---------------------------------------------------------------------------
 
 
-def check_segment_quality(paths: PipelinePaths) -> dict[str, dict[str, list[str]]]:
-    """Assert the script constraints; report dev characters never seen in train."""
+def check_segment_quality(
+    paths: PipelinePaths, normalization: NormalizationConfig
+) -> dict[str, dict[str, list[str]]]:
+    """Check script and percent-sign constraints; report dev characters unseen in train."""
+    wrong_source_sign = _other_percent_sign(normalization.source_percent_sign)
+    wrong_target_sign = _other_percent_sign(normalization.target_percent_sign)
     seen: dict[str, tuple[set[str], set[str]]] = {}
     for split in SPLIT_NAMES:
         violations: collections.Counter = collections.Counter()
@@ -331,6 +336,10 @@ def check_segment_quality(paths: PipelinePaths) -> dict[str, dict[str, list[str]
                     LATIN_LETTER_RE.search(target) or WESTERN_DIGIT_RE.search(target)
                 )
                 violations["empty_side"] += not source.strip() or not target.strip()
+                violations["wrong_percent_sign"] += bool(
+                    (wrong_source_sign and wrong_source_sign in source)
+                    or (wrong_target_sign and wrong_target_sign in target)
+                )
                 source_chars.update(source)
                 target_chars.update(target)
         require(
@@ -346,6 +355,13 @@ def check_segment_quality(paths: PipelinePaths) -> dict[str, dict[str, list[str]
         }
         for split in DEV_SPLIT_NAMES
     }
+
+
+def _other_percent_sign(sign: str | None) -> str | None:
+    """The percent sign that must not appear when a side is folded to ``sign``."""
+    if sign is None:
+        return None
+    return next(other for other in PERCENT_SIGNS if other != sign)
 
 
 # ---------------------------------------------------------------------------
@@ -564,7 +580,7 @@ class SegmentationStage(Stage):
         all_segments_path.unlink()
 
         with log_duration("QA checks"):
-            unseen = check_segment_quality(paths)
+            unseen = check_segment_quality(paths, settings.normalization)
         with log_duration("writing dev documents and fitting the gap map"):
             references = write_dev_documents(paths, split_of)
             gap_map = fit_gap_map(collection.gap_counts)

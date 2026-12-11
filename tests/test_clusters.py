@@ -4,6 +4,7 @@ from franco_to_arabic.normalize import (
     normalize_percent_sign,
     normalize_whitespace,
     transform_egyptian,
+    transform_franco,
 )
 
 
@@ -32,16 +33,31 @@ def test_separator_spacing_mismatch():
 
 
 def test_percent_sign_folding():
-    assert transform_egyptian("نسبة 25% و ٪٣") == "نسبة ٢٥% و %٣"
+    # TA: the test set writes "%" in the Franco and "٪" in the Egyptian.
+    assert transform_egyptian("نسبة 25% و ٪٣") == "نسبة ٢٥٪ و ٪٣"
+    assert transform_franco("nesba 25% w 3٪") == "nesba 25% w 3%"
     assert (
-        transform_egyptian("نسبة 25% و ٪٣", NormalizationConfig(percent_sign="٪"))
-        == "نسبة ٢٥٪ و ٪٣"
+        transform_egyptian(
+            "نسبة 25% و ٪٣", NormalizationConfig(target_percent_sign="%")
+        )
+        == "نسبة ٢٥% و %٣"
     )
     assert (
-        transform_egyptian("نسبة 25% و ٪٣", NormalizationConfig(percent_sign=None))
+        transform_egyptian(
+            "نسبة 25% و ٪٣", NormalizationConfig(target_percent_sign=None)
+        )
         == "نسبة ٢٥% و ٪٣"
     )
+    assert transform_franco("3٪", NormalizationConfig(source_percent_sign=None)) == "3٪"
     assert normalize_percent_sign("٪", "%") == "%"
+
+
+def test_percent_sign_kept_inside_urls_and_emails():
+    text = "شوف www.site.com/a%20b و 10%"
+    assert normalize_percent_sign(text, "٪") == "شوف www.site.com/a%20b و 10٪"
+    assert (
+        transform_egyptian("https://x.com/%7Eu نسبة 5%") == "https://x.com/%7Eu نسبة ٥٪"
+    )
 
 
 def test_invisible_controls_removed():

@@ -3,9 +3,13 @@
 The same `transform_franco` runs on the training data and on the hidden test
 inputs, so the model always sees identically normalized text.
 
-Franco:   lowercase -> emoji removal -> whitespace normalization
+Franco:   lowercase -> emoji removal -> percent sign ("%")
+          -> whitespace normalization
 Egyptian: emoji removal -> extended Arabic-Indic digits -> Western digits
-          -> percent sign folding -> whitespace normalization
+          -> percent sign (Arabic percent sign) -> whitespace normalization
+
+Percent signs follow the TA's answer about the hidden test set: the Franco
+side writes "%" and the Egyptian side writes the Arabic percent sign.
 
 Deliberately NOT changed: Franco numerals (2, 3, 5, 6, 7, 8, 9 are letters),
 Arabic diacritics, tatweel, letter variants (أ/إ/آ/ا, ى/ي, ة/ه), punctuation
@@ -20,7 +24,7 @@ from dataclasses import dataclass
 
 import emoji
 
-# Percent signs (ASCII and Arabic); see NormalizationConfig.percent_sign.
+# Percent signs (ASCII and Arabic); see NormalizationConfig.
 ASCII_PERCENT = "%"
 ARABIC_PERCENT = chr(0x066A)
 PERCENT_SIGNS = (ASCII_PERCENT, ARABIC_PERCENT)
@@ -34,16 +38,16 @@ class NormalizationConfig:
     normalize_extended_arabic_indic_digits: bool = True
     convert_western_digits: bool = True
     normalize_whitespace: bool = True
-    # Target percent sign: every "%" / "\u066A" is folded to this one sign so
-    # the model sees a single convention ("%" is the majority in the corpus and
-    # what a plain 0-9 -> Arabic-Indic digit mapping leaves in place). Use
-    # "\u066A" if the TA confirms the test set uses the Arabic sign, or None to
-    # keep both signs as written.
-    percent_sign: str | None = ASCII_PERCENT
+    # Every "%" / "\u066A" on a side is folded to that side's sign (None keeps
+    # both as written). The TA confirmed the hidden test set uses "%" in the
+    # Franco sources and the Arabic sign "\u066A" in the Egyptian targets.
+    source_percent_sign: str | None = ASCII_PERCENT
+    target_percent_sign: str | None = ARABIC_PERCENT
 
     def __post_init__(self) -> None:
-        if self.percent_sign is not None and self.percent_sign not in PERCENT_SIGNS:
-            raise ValueError(f"unsupported percent sign: {self.percent_sign!r}")
+        for sign in (self.source_percent_sign, self.target_percent_sign):
+            if sign is not None and sign not in PERCENT_SIGNS:
+                raise ValueError(f"unsupported percent sign: {sign!r}")
 
 
 DEFAULT_CONFIG = NormalizationConfig()
@@ -162,12 +166,25 @@ def normalize_egyptian_digits(text: str) -> str:
 
 
 # Percent sign
-def normalize_percent_sign(text: str, sign: str = ASCII_PERCENT) -> str:
-    """Fold both percent signs ("%" and the Arabic percent sign) to one sign."""
+def normalize_percent_sign(text: str, sign: str = ARABIC_PERCENT) -> str:
+    """Fold both percent signs ("%" and the Arabic percent sign) to one sign.
+
+    Signs inside URLs and emails (``%20``) are left unchanged, like digits in
+    `convert_western_digits`, so Module 2 can still pair such a span with its
+    copy on the other side.
+    """
     if sign not in PERCENT_SIGNS:
         raise ValueError(f"unsupported percent sign: {sign!r}")
     other = ARABIC_PERCENT if sign == ASCII_PERCENT else ASCII_PERCENT
-    return text.replace(other, sign)
+    if other not in text:
+        return text
+    protected = _protected_spans(text)
+    return "".join(
+        sign
+        if ch == other and not any(start <= i < end for start, end in protected)
+        else ch
+        for i, ch in enumerate(text)
+    )
 
 
 # Whitespace
@@ -207,6 +224,8 @@ def transform_franco(text: str, config: NormalizationConfig = DEFAULT_CONFIG) ->
         text = lowercase_franco(text)
     if config.remove_emojis:
         text = remove_emojis(text)
+    if config.source_percent_sign is not None:
+        text = normalize_percent_sign(text, config.source_percent_sign)
     if config.normalize_whitespace:
         text = normalize_whitespace(text)
     return text
@@ -220,8 +239,8 @@ def transform_egyptian(text: str, config: NormalizationConfig = DEFAULT_CONFIG) 
         text = normalize_extended_arabic_indic_digits(text)
     if config.convert_western_digits:
         text = convert_western_digits(text)
-    if config.percent_sign is not None:
-        text = normalize_percent_sign(text, config.percent_sign)
+    if config.target_percent_sign is not None:
+        text = normalize_percent_sign(text, config.target_percent_sign)
     if config.normalize_whitespace:
         text = normalize_whitespace(text)
     return text

@@ -68,7 +68,7 @@ def test_metrics():
 
 def test_group_key_and_split_determinism():
     assert group_key("Ana  3AYEZ\nel gam3a") == group_key("ana 3ayez el gam3a")
-    keys = [f"k{i}" for i in range(1000)]
+    keys = [f"k{i}" for i in range(100_000)]
     a = assign_splits(keys)
     b = assign_splits(list(reversed(keys)))
     assert a == b
@@ -76,4 +76,13 @@ def test_group_key_and_split_determinism():
         name: sum(v == name for v in a.values())
         for name in ("train", "dev_select", "dev_final")
     }
-    assert counts == {"train": 960, "dev_select": 20, "dev_final": 20}
+    assert 1_800 < counts["dev_select"] < 2_200
+    assert 1_800 < counts["dev_final"] < 2_200
+
+
+def test_split_of_a_key_does_not_depend_on_other_keys():
+    keys = [f"k{i}" for i in range(5_000)]
+    full = assign_splits(keys)
+    changed = assign_splits(keys[:2_500] + [f"new{i}" for i in range(300)])
+    assert all(changed[k] == full[k] for k in keys[:2_500])
+    assert assign_splits(keys, seed=1) != full

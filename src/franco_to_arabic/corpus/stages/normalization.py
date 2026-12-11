@@ -170,7 +170,7 @@ Input: `{paths.relative(paths.refined_dataset)}`, output: `{paths.relative(paths
 Changes from v1: emoji removal no longer leaves dangling spaces; horizontal
 whitespace is normalized (Unicode spaces/tabs -> space, invisible format
 controls removed, runs collapsed, line edges and document ends stripped).
-Line breaks and blank lines are untouched. Percent sign: `{settings.normalization.percent_sign}`.
+Line breaks and blank lines are untouched. Percent sign: source `{settings.normalization.source_percent_sign}`, target `{settings.normalization.target_percent_sign}`.
 
 {table}
 
