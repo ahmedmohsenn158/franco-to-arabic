@@ -20,6 +20,7 @@ dependencies = [
     "regex>=2026.11.19",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
+    "sentencepiece>=0.2.3",
     "tensorboard>=2.21.0",
     "torch>=2.15.0",
     "tqdm>=4.70.1",

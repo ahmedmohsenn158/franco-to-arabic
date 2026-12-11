@@ -1,0 +1,150 @@
+{
+  "train_segments": 5867638,
+  "dev_select_segments": 121652,
+  "seed": 454,
+  "representations": {
+    "char": {
+      "src": {
+        "vocab_size": 446,
+        "unk_token_rate": 0.0,
+        "chars_per_token": 1.0,
+        "segment_length_tokens": {
+          "mean": 148.9,
+          "p50": 128,
+          "p95": 340,
+          "p99": 391,
+          "max": 3821
+        }
+      },
+      "tgt": {
+        "vocab_size": 493,
+        "unk_token_rate": 0.0,
+        "chars_per_token": 1.0,
+        "segment_length_tokens": {
+          "mean": 122.8,
+          "p50": 105,
+          "p95": 280,
+          "p99": 328,
+          "max": 3524
+        },
+        "oracle_cer": 0.0,
+        "exact_round_trip": 0.999967
+      }
+    },
+    "word": {
+      "src": {
+        "vocab_size": 50000,
+        "unk_token_rate": 0.151045,
+        "chars_per_token": 4.983,
+        "segment_length_tokens": {
+          "mean": 29.9,
+          "p50": 25,
+          "p95": 68,
+          "p99": 85,
+          "max": 919
+        },
+        "train_types": 4536314,
+        "train_singletons": 2436551,
+        "dev_oov_token_rate": 0.020187,
+        "dev_token_coverage_by_top_k": {
+          "10000": 0.7452,
+          "30000": 0.8182,
+          "50000": 0.849,
+          "100000": 0.8856,
+          "200000": 0.9165
+        }
+      },
+      "tgt": {
+        "vocab_size": 50000,
+        "unk_token_rate": 0.061628,
+        "chars_per_token": 4.978,
+        "segment_length_tokens": {
+          "mean": 24.7,
+          "p50": 21,
+          "p95": 56,
+          "p99": 67,
+          "max": 661
+        },
+        "oracle_cer": 0.079346,
+        "exact_round_trip": 0.35941,
+        "train_types": 1127057,
+        "train_singletons": 500535,
+        "dev_oov_token_rate": 0.005137,
+        "dev_token_coverage_by_top_k": {
+          "10000": 0.8138,
+          "30000": 0.9079,
+          "50000": 0.9384,
+          "100000": 0.9664,
+          "200000": 0.9822
+        }
+      }
+    },
+    "char_ngram": {
+      "fitted_on_word_types": 1890161,
+      "ngram_range": [
+        1,
+        4
+      ],
+      "word_dim": 200000,
+      "context_words_each_side": 1,
+      "dim_with_context": 600000
+    },
+    "subword_2k": {
+      "src": {
+        "vocab_size": 2000,
+        "unk_token_rate": 0.0,
+        "chars_per_token": 2.329,
+        "segment_length_tokens": {
+          "mean": 63.9,
+          "p50": 55,
+          "p95": 144,
+          "p99": 175,
+          "max": 1799
+        }
+      },
+      "tgt": {
+        "vocab_size": 2000,
+        "unk_token_rate": 0.0,
+        "chars_per_token": 2.603,
+        "segment_length_tokens": {
+          "mean": 47.2,
+          "p50": 40,
+          "p95": 106,
+          "p99": 129,
+          "max": 1296
+        },
+        "oracle_cer": 0.0,
+        "exact_round_trip": 1.0
+      }
+    },
+    "subword_8k": {
+      "src": {
+        "vocab_size": 8000,
+        "unk_token_rate": 0.0,
+        "chars_per_token": 2.71,
+        "segment_length_tokens": {
+          "mean": 54.9,
+          "p50": 47,
+          "p95": 125,
+          "p99": 152,
+          "max": 1584
+        }
+      },
+      "tgt": {
+        "vocab_size": 8000,
+        "unk_token_rate": 0.0,
+        "chars_per_token": 3.554,
+        "segment_length_tokens": {
+          "mean": 34.6,
+          "p50": 29,
+          "p95": 78,
+          "p99": 96,
+          "max": 945
+        },
+        "oracle_cer": 0.0,
+        "exact_round_trip": 1.0
+      }
+    }
+  },
+  "build_seconds": 174.1
+}

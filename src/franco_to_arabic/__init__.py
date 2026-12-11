@@ -10,6 +10,7 @@ Library modules:
     metrics           CER / WER / exact match
     pipeline          shared training / inference entry points
     corpus            corpus-level stages run by scripts/run_preprocessing.py
+    features          feature representations (tokenizers, embeddings, n-grams, data)
 """
 
 from loguru import logger
