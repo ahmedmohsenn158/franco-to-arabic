@@ -33,6 +33,7 @@ SPELLING = str.maketrans(
     {"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ـ": None}
 )
 PUNCT = re.compile(r"[^\w\s]")
+LOOP = re.compile(r"(.{4,30}?)\1{3,}", re.DOTALL)
 
 
 def spelling(text: str) -> str:
@@ -53,14 +54,14 @@ def name_of(ch: str) -> str:
     return {" ": "␣", "\n": "⏎"}.get(ch, ch)
 
 
-def analyze(run: Path, docs: pl.DataFrame) -> None:
-    pred = pl.read_parquet(run / "dev_select_predictions.parquet")
+def analyze(run: Path, docs: pl.DataFrame, name: str = "dev_select") -> None:
+    pred = pl.read_parquet(run / f"{name}_predictions.parquet")
     frame = pred.join(docs, on="ID", how="left")
     refs = [r.strip() for r in frame["Egyptian"].to_list()]
     preds = [p.strip() for p in frame["prediction"].to_list()]
     total_chars = sum(len(r) for r in refs)
     print(
-        f"\n=== {run.name}: {len(refs):,} documents, {total_chars:,} reference characters"
+        f"\n=== {run.name} ({name}): {len(refs):,} documents, {total_chars:,} reference characters"
     )
 
     base = corpus_cer(preds, refs)
@@ -173,11 +174,35 @@ def analyze(run: Path, docs: pl.DataFrame) -> None:
 
     edits_total = sum(e for e, _, _ in per_doc)
     ratio = [lp / max(lr, 1) for _, lr, lp in per_doc]
-    runaway = [i for i, x in enumerate(ratio) if x > 1.3 or x < 0.7]
+    statuses = (
+        frame["status"].to_list() if "status" in frame.columns else [""] * len(refs)
+    )
     bad = [i for i, (e, lr, _) in enumerate(per_doc) if e / max(lr, 1) > 0.3]
+    print("\nRunaway length:")
+    for label, test in (
+        ("prediction <70% of the reference", lambda x: x < 0.7),
+        ("prediction >130% of the reference", lambda x: x > 1.3),
+    ):
+        idx = [i for i, x in enumerate(ratio) if test(x)]
+        kinds = Counter(statuses[i] for i in idx)
+        print(
+            f"  {label}: {len(idx):,} docs, "
+            f"{sum(per_doc[i][0] for i in idx) / edits_total:.1%} of all edits"
+            + (
+                f"  ({', '.join(f'{k} {v}' for k, v in kinds.most_common())})"
+                if idx
+                else ""
+            )
+        )
+    loops = [
+        i
+        for i, (p, r) in enumerate(zip(preds, refs))
+        if (m := LOOP.search(p)) and m.group(0) not in r
+    ]
     print(
-        f"\nRunaway length (prediction <70% or >130% of the reference): {len(runaway):,} docs, "
-        f"{sum(per_doc[i][0] for i in runaway) / edits_total:.1%} of all edits"
+        f"  outputs with a loop (4-30 characters repeated 4+ times, not in the "
+        f"reference): {len(loops):,} docs, "
+        f"{sum(per_doc[i][0] for i in loops) / edits_total:.1%} of all edits"
     )
     print(
         f"Documents with CER > 0.30: {len(bad):,} docs, "
@@ -206,10 +231,15 @@ def main() -> None:
         "--run", action="append", required=True, help="run folder (repeatable)"
     )
     p.add_argument("--documents", default="data/processed/dev_select_documents.parquet")
+    p.add_argument(
+        "--predictions",
+        default="dev_select",
+        help="which <name>_predictions.parquet to read, e.g. dev_select_first1000_beam5",
+    )
     args = p.parse_args()
     docs = pl.read_parquet(args.documents, columns=["ID", "status", "n_dropped"])
     for run in args.run:
-        analyze(Path(run), docs)
+        analyze(Path(run), docs, args.predictions)
 
 
 if __name__ == "__main__":

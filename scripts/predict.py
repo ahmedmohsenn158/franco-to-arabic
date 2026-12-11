@@ -33,6 +33,11 @@ def main() -> None:
         default=1.0,
         help="GNMT alpha; 0 ranks hypotheses by raw log-probability",
     )
+    p.add_argument(
+        "--max-unit-chars",
+        type=int,
+        help="cut lines longer than this into sentences (default 400, as in training)",
+    )
     p.add_argument("--target-column", default="Egyptian")
     args = p.parse_args()
     setup_logging()
@@ -44,6 +49,7 @@ def main() -> None:
         batch_chars=args.batch_chars,
         beam=args.beam,
         length_penalty=args.length_penalty,
+        max_unit_chars=args.max_unit_chars,
         target_column=args.target_column,
     )
 

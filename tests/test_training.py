@@ -115,6 +115,16 @@ def test_train_resume_evaluate_and_predict(workspace):
     assert beamed["cer"] < 0.05 and beamed["beam"] == 3
     assert (tmp / "out" / "dev_beam3_metrics.json").exists()
 
+    short_units = evaluate_checkpoint(
+        tmp / "ckpt" / "tiny" / "best.pt",
+        tmp / "dev.parquet",
+        tmp / "out",
+        limit=1,
+        max_unit_chars=5,
+    )
+    assert short_units["documents"] == 1 and short_units["max_unit_chars"] == 5
+    assert (tmp / "out" / "dev_first1_units5_metrics.json").exists()
+
     test = pl.DataFrame(
         {
             "ID": ["a", "b"],

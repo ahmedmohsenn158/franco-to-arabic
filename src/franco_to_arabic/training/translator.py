@@ -12,6 +12,7 @@ from ..features.data import Seq2SeqDataset, collate
 from ..metrics import evaluate
 from ..models.decoding import beam_decode
 from ..pipeline import postprocess_document, preprocess_test_source
+from ..segment import DEFAULT_MAX_UNIT_CHARS
 
 
 def autocast_context(device: torch.device, amp: str | None):
@@ -35,6 +36,7 @@ class Translator:
         cap: int = 1500,
         beam: int = 1,
         length_penalty: float = 1.0,
+        max_unit_chars: int = DEFAULT_MAX_UNIT_CHARS,
     ) -> None:
         self.model = model
         self.source_encoder = source_encoder
@@ -46,6 +48,7 @@ class Translator:
         self.cap = cap
         self.beam = max(1, beam)
         self.length_penalty = length_penalty
+        self.max_unit_chars = max_unit_chars
 
     def _batches(self, order: list[int], texts: Sequence[str]) -> list[list[int]]:
         # beam search decodes `beam` hypotheses per text, so fewer texts fit a batch
@@ -115,7 +118,12 @@ class Translator:
     ) -> list[str]:
         """Raw Franco documents -> Egyptian documents (the same path as the test set)."""
         return translate_documents(
-            self.translate, documents, gap_map, progress=progress, desc=desc
+            self.translate,
+            documents,
+            gap_map,
+            progress=progress,
+            desc=desc,
+            max_unit_chars=self.max_unit_chars,
         )
 
 
@@ -126,14 +134,19 @@ def translate_documents(
     *,
     progress: bool = False,
     desc: str = "documents",
+    max_unit_chars: int = DEFAULT_MAX_UNIT_CHARS,
 ) -> list[str]:
-    """Normalize and cut each document into units, translate all units at once with
+    """Normalize and cut each document into units (lines longer than
+    `max_unit_chars` are cut into sentences), translate all units at once with
     `translate(units, progress=..., desc=...)`, and reassemble the documents.
 
     Shared by the neural Translator and the B0 baseline, so every system is scored
     through exactly the path the hidden test set takes.
     """
-    plans = [preprocess_test_source(doc)[1] for doc in documents]
+    plans = [
+        preprocess_test_source(doc, max_unit_chars=max_unit_chars)[1]
+        for doc in documents
+    ]
     units, owners = [], []
     for d, plan in enumerate(plans):
         for unit in plan.flat_units:

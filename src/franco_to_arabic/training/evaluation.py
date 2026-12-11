@@ -9,6 +9,7 @@ from pathlib import Path
 import polars as pl
 from loguru import logger
 
+from ..segment import DEFAULT_MAX_UNIT_CHARS
 from .checkpoint import load_for_inference
 from .trainer import pick_device
 from .translator import Translator, evaluate_documents
@@ -20,6 +21,7 @@ def _translator(
     batch_chars: int,
     beam: int = 1,
     length_penalty: float = 1.0,
+    max_unit_chars: int | None = None,
 ):
     dev = pick_device(device)
     model, source, target, gap_map, config = load_for_inference(checkpoint, dev)
@@ -33,6 +35,7 @@ def _translator(
         batch_chars=batch_chars,
         beam=beam,
         length_penalty=length_penalty,
+        max_unit_chars=max_unit_chars or DEFAULT_MAX_UNIT_CHARS,
     )
     return translator, gap_map, config
 
@@ -54,15 +57,17 @@ def evaluate_checkpoint(
     batch_chars: int = 40_000,
     beam: int = 1,
     length_penalty: float = 1.0,
+    max_unit_chars: int | None = None,
 ) -> dict:
     """Whole-document CER/WER/exact match; writes predictions and metrics to out_dir.
 
     `documents` is a *_documents.parquet split (Franco_clean / Egyptian_clean) or a
-    test-style csv/parquet with ID, Franco, Egyptian.  With beam > 1 the files get a
-    `_beam<k>` suffix, so greedy results (which run_queue checks for) stay as they are.
+    test-style csv/parquet with ID, Franco, Egyptian.  A limit, beam > 1 or a unit
+    length adds a suffix to the file names (dev_select_first1000_beam5_...), so the
+    full greedy results, which run_queue checks for, are never overwritten.
     """
     translator, gap_map, config = _translator(
-        checkpoint, device, batch_chars, beam, length_penalty
+        checkpoint, device, batch_chars, beam, length_penalty, max_unit_chars
     )
     frame = read_table(documents)
     if "Franco_clean" in frame.columns:
@@ -85,8 +90,13 @@ def evaluate_checkpoint(
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     stem = Path(documents).stem.replace("_documents", "")
+    if limit:
+        stem += f"_first{limit}"  # never overwrite the full-split results
     if beam > 1:
         stem += f"_beam{beam}"
+    if max_unit_chars:
+        stem += f"_units{max_unit_chars}"
+    metrics["max_unit_chars"] = max_unit_chars or DEFAULT_MAX_UNIT_CHARS
     frame.select("ID", "Egyptian").with_columns(
         pl.Series("prediction", predictions)
     ).write_parquet(out / f"{stem}_predictions.parquet")
@@ -116,10 +126,11 @@ def predict_file(
     target_column: str = "Egyptian",
     beam: int = 1,
     length_penalty: float = 1.0,
+    max_unit_chars: int | None = None,
 ) -> pl.DataFrame:
     """Kaggle submission: ID + predicted Egyptian for every row of the test file."""
     translator, gap_map, config = _translator(
-        checkpoint, device, batch_chars, beam, length_penalty
+        checkpoint, device, batch_chars, beam, length_penalty, max_unit_chars
     )
     frame = read_table(input_path)
     sources = frame[source_column].fill_null("").to_list()

@@ -35,6 +35,11 @@ def main() -> None:
         default=1.0,
         help="GNMT alpha; 0 ranks hypotheses by raw log-probability",
     )
+    p.add_argument(
+        "--max-unit-chars",
+        type=int,
+        help="cut lines longer than this into sentences (default 400, as in training)",
+    )
     args = p.parse_args()
     setup_logging()
     config = load_checkpoint(args.checkpoint)["config"]
@@ -48,6 +53,7 @@ def main() -> None:
         batch_chars=args.batch_chars,
         beam=args.beam,
         length_penalty=args.length_penalty,
+        max_unit_chars=args.max_unit_chars,
     )
 
 
