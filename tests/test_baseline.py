@@ -54,6 +54,9 @@ def test_proclitic_joins_the_next_word(model):
     assert "el" in model.attach and "ana" not in model.attach
     model.use_context = False
     assert model.translate(["el bet kebeer", "el-bet"]) == ["البيت كبير", "البيت"]
+    model.dictionary["nas"] = "الناس"  # a translation that already has the article
+    assert model.translate(["el nas"]) == ["الناس"]
+    del model.dictionary["nas"]
 
 
 def test_context_classifier_picks_the_spelling(model):

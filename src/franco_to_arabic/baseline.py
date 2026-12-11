@@ -433,6 +433,8 @@ class B0Baseline:
                 choice = overrides.get((i, j)) or self.translate_token(
                     token, neighbours
                 )
+                if join_next and is_word and out and out[-1][1].endswith("ال"):
+                    choice = choice.removeprefix("ال")  # el + الناس -> الناس
                 attaches = token in self.attach
                 if attaches:
                     choice = choice.rstrip("ـ")  # بـ + كتاب -> بكتاب
