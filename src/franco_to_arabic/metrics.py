@@ -1,4 +1,4 @@
-"""CER, WER and exact-match accuracy, following the TA's scoring rules.
+"""CER, WER and exact-match accuracy.
 
 Only leading/trailing whitespace is stripped. Everything else (diacritics,
 tatweel, letter variants, punctuation, inner spaces, newlines) is compared as

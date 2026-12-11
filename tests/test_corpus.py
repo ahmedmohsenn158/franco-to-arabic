@@ -7,6 +7,10 @@ import pytest
 from franco_to_arabic.corpus import STAGES, PipelinePaths
 from franco_to_arabic.corpus.reporting import markdown_table
 from franco_to_arabic.corpus.stages.base import PipelineCheckError, require
+from franco_to_arabic.corpus.stages.cleaning import (
+    has_review_answers,
+    write_review_sheet,
+)
 from franco_to_arabic.corpus.stages.segmentation import (
     MIN_GAP_SUPPORT,
     ClusterAudit,
@@ -108,3 +112,15 @@ def test_fit_gap_map_needs_support():
 def test_normalization_config_rejects_unknown_percent_sign():
     with pytest.raises(ValueError, match="percent"):
         NormalizationConfig(target_percent_sign="pct")
+
+
+def test_review_sheet_with_answers_is_never_overwritten(tmp_path: Path):
+    path = tmp_path / "validation_edited_lines.csv"
+    blank = pl.DataFrame({"ID": [1, 2], "correct": [None, None]}, strict=False)
+    assert write_review_sheet(path, blank) == path
+    assert not has_review_answers(path)
+
+    pl.DataFrame({"ID": [1, 2], "correct": ["1", None]}).write_csv(path)
+    regenerated = write_review_sheet(path, blank)
+    assert regenerated.name == "validation_edited_lines.regenerated.csv"
+    assert pl.read_csv(path)["correct"].to_list() == [1, None]

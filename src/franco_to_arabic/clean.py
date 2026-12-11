@@ -6,13 +6,15 @@ Rules:
   run in the Franco source.
 * Arabic-script runs in the Franco source are removed together with the
   matching run in the Egyptian target.
+* Runs of other scripts (Greek, Cyrillic, Hebrew, Devanagari, CJK, Japanese,
+  Korean) are removed together with the same run on the other side.
 
 Removal is anchored inside an aligned line pair whenever the document has the
 same number of non-empty lines on both sides (88.5% of documents): a run is
 removed only if it occurs the same number of times on both sides of the line,
 and occurrences are paired in order. Anything that cannot be resolved this way
-(mixed-script tokens, missing or ambiguous counterparts, unrelated scripts,
-over-reduced lines) drops the line pair instead of guessing.
+(mixed-script tokens, missing or ambiguous counterparts, over-reduced lines)
+drops the line pair instead of guessing.
 
 Documents whose line counts differ go through the same rules on the whole
 document ("unaligned" path); any unresolved case excludes the document. Those
@@ -32,6 +34,7 @@ import regex
 from .script_detection import (
     ARABIC_LETTER_RE,
     LATIN_LETTER_RE,
+    OTHER_SCRIPT_CLASS,
     OTHER_SCRIPT_RE,
     TATWEEL,
     WESTERN_DIGIT_RE,
@@ -75,7 +78,8 @@ ALLOWED_DIGIT_RE = re.compile("[0-9" + chr(0x0660) + "-" + chr(0x0669) + "]")
 
 # Gap allowed between two tokens of the same run: up to 3 non-word characters
 # on the same line (spaces, hyphens, dots, commas, slashes ...).
-RUN_GAP = r"[^\w\n]{0,3}"
+# Brackets and quotes end a run, so a removed run never cuts a (...) pair in half.
+RUN_GAP = r"[^\w\n()\[\]{}\"«»“”]{0,3}"
 _RUN_GAP_RE = re.compile(RUN_GAP)
 
 # Characters that belong to an Arabic word without being \w: harakat, Quranic
@@ -290,6 +294,13 @@ def _latin_run_pattern(items: list[str]) -> re.Pattern[str]:
     return re.compile(rf"(?<![^\W_]){body}(?![^\W_])", re.IGNORECASE)
 
 
+def _other_script_run_pattern(items: list[str]) -> re.Pattern[str]:
+    body = RUN_GAP.join(re.escape(item) for item in items)
+    return re.compile(
+        rf"(?<!{OTHER_SCRIPT_CLASS}){body}(?!{OTHER_SCRIPT_CLASS})", re.IGNORECASE
+    )
+
+
 def _arabic_run_pattern(items: list[str]) -> re.Pattern[str]:
     body = RUN_GAP.join(re.escape(item) for item in items)
     boundary = rf"[\w{_ARABIC_ATTACHED}]"
@@ -487,6 +498,41 @@ def _absorb_clitics(
     return (clitic.start(), target[1]), (source_start, source[1]), "exact_clitic"
 
 
+def _pair_other_script_runs(plan: _DeletionPlan) -> None:
+    """Pair every other-script run of the target with the same run in the source.
+
+    Runs already scheduled by the Latin pass (e.g. "Φr" as one token) are
+    skipped. Case is ignored because Module 1 lowercases the source ("φr").
+    Other-script text left in the source is caught by the post-conditions.
+    """
+    items: list[TextSpan] = [
+        {"text": match.group(), "start": match.start(), "end": match.end()}
+        for match in OTHER_SCRIPT_RE.finditer(plan.egyptian)
+        if not _overlaps(match.span(), plan.target_spans)
+    ]
+    runs = _runs_by_key(
+        _group_runs(items, plan.egyptian),
+        key=lambda items: tuple(i.casefold() for i in items),
+    )
+    for key in _longest_first(runs):
+        target_runs = runs[key]
+        source_spans = _find_spans(
+            _other_script_run_pattern(list(key)), plan.franco, plan.source_spans
+        )
+        if not source_spans:
+            raise _Unresolvable("other_script_no_counterpart")
+        if len(source_spans) != len(target_runs):
+            raise _Unresolvable("other_script_count_mismatch")
+        for run, source_span in zip(target_runs, source_spans, strict=True):
+            plan.add_pair(
+                Side.EGYPTIAN,
+                (run.start, run.end),
+                source_span,
+                "other_script_run",
+                "exact",
+            )
+
+
 def _pair_arabic_runs(plan: _DeletionPlan) -> None:
     """Pair every Arabic run of the source with its occurrences in the target."""
     items, has_mixed = _arabic_items(plan.franco)
@@ -518,6 +564,8 @@ def _postcondition_failure(
     franco: str, egyptian: str, new_franco: str, new_egyptian: str
 ) -> str | None:
     """Reason the cleaned pair is unusable, or None."""
+    if OTHER_SCRIPT_RE.search(new_franco) or OTHER_SCRIPT_RE.search(new_egyptian):
+        return "residual_other_script"
     if ARABIC_LETTER_RE.search(new_franco):
         return "residual_arabic_source"
     if LATIN_LETTER_RE.search(new_egyptian):
@@ -536,12 +584,15 @@ def clean_pair(franco: str, egyptian: str) -> PairResult:
 
     Returns ok=False with a reason when the pair cannot be cleaned reliably.
     """
-    if OTHER_SCRIPT_RE.search(franco) or OTHER_SCRIPT_RE.search(egyptian):
-        return PairResult(franco, egyptian, ok=False, reason="unrelated_script")
     has_latin_target = LATIN_LETTER_RE.search(egyptian) is not None
     has_arabic_source = ARABIC_LETTER_RE.search(franco) is not None
     has_digits_target = WESTERN_DIGIT_RE.search(egyptian) is not None
-    if not (has_latin_target or has_arabic_source or has_digits_target):
+    has_other_script = bool(
+        OTHER_SCRIPT_RE.search(franco) or OTHER_SCRIPT_RE.search(egyptian)
+    )
+    if not (
+        has_latin_target or has_arabic_source or has_digits_target or has_other_script
+    ):
         return PairResult(franco, egyptian, ok=True, reason=None)
 
     plan = _DeletionPlan(franco, egyptian)
@@ -550,6 +601,8 @@ def clean_pair(franco: str, egyptian: str) -> PairResult:
             _pair_latin_runs(plan)
         if has_arabic_source:
             _pair_arabic_runs(plan)
+        if has_other_script:
+            _pair_other_script_runs(plan)
         new_franco = apply_deletions(franco, plan.source_spans)
         new_egyptian = apply_deletions(egyptian, plan.target_spans)
     except _Unresolvable as failure:

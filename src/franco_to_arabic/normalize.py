@@ -4,16 +4,19 @@ The same `transform_franco` runs on the training data and on the hidden test
 inputs, so the model always sees identically normalized text.
 
 Franco:   lowercase -> emoji removal -> percent sign ("%")
+          -> source symbols ("," "?" "." 0-9, no tatweel)
           -> whitespace normalization
 Egyptian: emoji removal -> extended Arabic-Indic digits -> Western digits
-          -> percent sign (Arabic percent sign) -> whitespace normalization
+          -> percent sign (Arabic percent sign) -> target punctuation ("،" "؟")
+          -> whitespace normalization
 
-Percent signs follow the TA's answer about the hidden test set: the Franco
-side writes "%" and the Egyptian side writes the Arabic percent sign.
+The Franco side writes "%", "," and "?", the Egyptian side writes the
+ Arabic percent sign, "،" and "؟" (e.g. 12,999 -> ١٢،٩٩٩). 
+ Dots stay dots on both sides (decimals, dates, IP addresses, versions: 3.5 -> ٣.٥).
 
 Deliberately NOT changed: Franco numerals (2, 3, 5, 6, 7, 8, 9 are letters),
-Arabic diacritics, tatweel, letter variants (أ/إ/آ/ا, ى/ي, ة/ه), punctuation
-(including repeated runs) and line/paragraph structure. CER is computed on the
+target diacritics and tatweel, letter variants (أ/إ/آ/ا, ى/ي, ة/ه), other
+punctuation (including repeated runs) and line/paragraph structure. CER is computed on the
 raw reference, so the model must reproduce all of them.
 """
 
@@ -29,6 +32,26 @@ ASCII_PERCENT = "%"
 ARABIC_PERCENT = chr(0x066A)
 PERCENT_SIGNS = (ASCII_PERCENT, ARABIC_PERCENT)
 
+# The Arabic decimal and
+# thousands separators (U+066B, U+066C) are folded as well.
+ARABIC_COMMA = chr(0x060C)
+ARABIC_QUESTION_MARK = chr(0x061F)
+ARABIC_DECIMAL_SEPARATOR = chr(0x066B)
+ARABIC_THOUSANDS_SEPARATOR = chr(0x066C)
+TATWEEL = chr(0x0640)
+SOURCE_PUNCTUATION = {
+    ARABIC_COMMA: ",",
+    ARABIC_QUESTION_MARK: "?",
+    ARABIC_DECIMAL_SEPARATOR: ".",
+    ARABIC_THOUSANDS_SEPARATOR: ",",
+}
+TARGET_PUNCTUATION = {
+    ",": ARABIC_COMMA,
+    "?": ARABIC_QUESTION_MARK,
+    ARABIC_DECIMAL_SEPARATOR: ".",
+    ARABIC_THOUSANDS_SEPARATOR: ARABIC_COMMA,
+}
+
 
 # Configuration
 @dataclass(frozen=True)
@@ -39,10 +62,14 @@ class NormalizationConfig:
     convert_western_digits: bool = True
     normalize_whitespace: bool = True
     # Every "%" / "\u066A" on a side is folded to that side's sign (None keeps
-    # both as written). The TA confirmed the hidden test set uses "%" in the
-    # Franco sources and the Arabic sign "\u066A" in the Egyptian targets.
+    # both as written). 
     source_percent_sign: str | None = ASCII_PERCENT
     target_percent_sign: str | None = ARABIC_PERCENT
+    # Franco: "," "?" "." instead of their Arabic forms, 0-9 instead of
+    # Arabic-Indic digits, and no tatweel.
+    normalize_source_symbols: bool = True
+    # Egyptian: "،" and "؟" instead of "," and "?" (outside URLs and emails).
+    normalize_target_punctuation: bool = True
 
     def __post_init__(self) -> None:
         for sign in (self.source_percent_sign, self.target_percent_sign):
@@ -110,11 +137,13 @@ _ALPHANUMERIC_TOKEN_RE = re.compile(
     r"(?<![A-Za-z0-9])[A-Za-z0-9]+(?:[-_./][A-Za-z0-9]+)*(?![A-Za-z0-9])"
 )
 _PROTECTED_SEGMENT_RES = [
-    re.compile(r"https?://[^\s]+", re.IGNORECASE),
-    re.compile(r"www\.[^\s]+", re.IGNORECASE),
+    # Punctuation that ends a sentence after a URL is not part of the URL.
+    re.compile(r"https?://\S+?(?=[.,!?;:،؟]*(?:\s|$))", re.IGNORECASE),
+    re.compile(r"www\.\S+?(?=[.,!?;:،؟]*(?:\s|$))", re.IGNORECASE),
     re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
     re.compile(r"(?<!\w)@\w+"),
-    re.compile(r"(?<!\w)#\w+"),
+    # A hashtag needs a letter: "#185" is a number and is converted.
+    re.compile(r"(?<!\w)#(?=\w*[^\W\d_])\w+"),
 ]
 _WESTERN_DIGITS_RE = re.compile(r"[0-9]+")
 _HAS_ASCII_LETTER_RE = re.compile(r"[A-Za-z]")
@@ -176,15 +205,45 @@ def normalize_percent_sign(text: str, sign: str = ARABIC_PERCENT) -> str:
     if sign not in PERCENT_SIGNS:
         raise ValueError(f"unsupported percent sign: {sign!r}")
     other = ARABIC_PERCENT if sign == ASCII_PERCENT else ASCII_PERCENT
-    if other not in text:
+    return _replace_outside_protected(text, {other: sign})
+
+
+def _replace_outside_protected(text: str, table: dict[str, str]) -> str:
+    """Replace single characters, except inside URLs, emails, Latin tokens."""
+    if not any(ch in text for ch in table):
         return text
     protected = _protected_spans(text)
     return "".join(
-        sign
-        if ch == other and not any(start <= i < end for start, end in protected)
+        table[ch]
+        if ch in table and not any(start <= i < end for start, end in protected)
         else ch
         for i, ch in enumerate(text)
     )
+
+
+# Punctuation, digits and tatweel per side
+_SOURCE_SYMBOLS = str.maketrans(
+    {
+        **SOURCE_PUNCTUATION,
+        **{chr(0x0660 + d): str(d) for d in range(10)},
+        **{chr(0x06F0 + d): str(d) for d in range(10)},
+        TATWEEL: None,
+    }
+)
+
+
+def normalize_source_symbols(text: str) -> str:
+    """Franco: ، ؟ ٫ ٬ -> , ? . , ; Arabic-Indic digits -> 0-9; tatweel removed."""
+    return text.translate(_SOURCE_SYMBOLS)
+
+
+def normalize_target_punctuation(text: str) -> str:
+    """Egyptian: , -> ، and ? -> ؟ (also ٬ -> ، and ٫ -> .), outside URLs and emails.
+
+    Dots are never changed, so decimals, dates, IP addresses and version
+    numbers keep them: 3.5 -> ٣.٥, while 12,999 -> ١٢،٩٩٩.
+    """
+    return _replace_outside_protected(text, TARGET_PUNCTUATION)
 
 
 # Whitespace
@@ -226,6 +285,8 @@ def transform_franco(text: str, config: NormalizationConfig = DEFAULT_CONFIG) ->
         text = remove_emojis(text)
     if config.source_percent_sign is not None:
         text = normalize_percent_sign(text, config.source_percent_sign)
+    if config.normalize_source_symbols:
+        text = normalize_source_symbols(text)
     if config.normalize_whitespace:
         text = normalize_whitespace(text)
     return text
@@ -241,6 +302,8 @@ def transform_egyptian(text: str, config: NormalizationConfig = DEFAULT_CONFIG) 
         text = convert_western_digits(text)
     if config.target_percent_sign is not None:
         text = normalize_percent_sign(text, config.target_percent_sign)
+    if config.normalize_target_punctuation:
+        text = normalize_target_punctuation(text)
     if config.normalize_whitespace:
         text = normalize_whitespace(text)
     return text

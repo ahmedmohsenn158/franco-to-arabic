@@ -33,7 +33,7 @@ def test_separator_spacing_mismatch():
 
 
 def test_percent_sign_folding():
-    # TA: the test set writes "%" in the Franco and "٪" in the Egyptian.
+    # The test set writes "%" in the Franco and "٪" in the Egyptian.
     assert transform_egyptian("نسبة 25% و ٪٣") == "نسبة ٢٥٪ و ٪٣"
     assert transform_franco("nesba 25% w 3٪") == "nesba 25% w 3%"
     assert (

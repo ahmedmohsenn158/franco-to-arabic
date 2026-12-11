@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -17,8 +18,19 @@ from ...clean import DocumentStatus, LineStatus
 from ...clusters import CLUSTER_FLAGS, cluster_flags
 from ...log import display_path, log_duration
 from ...metrics import evaluate
-from ...normalize import PERCENT_SIGNS, NormalizationConfig
-from ...script_detection import ARABIC_LETTER_RE, LATIN_LETTER_RE, WESTERN_DIGIT_RE
+from ...normalize import (
+    PERCENT_SIGNS,
+    SOURCE_PUNCTUATION,
+    TARGET_PUNCTUATION,
+    TATWEEL,
+    NormalizationConfig,
+)
+from ...script_detection import (
+    ARABIC_LETTER_RE,
+    LATIN_LETTER_RE,
+    OTHER_SCRIPT_RE,
+    WESTERN_DIGIT_RE,
+)
 from ...segment import (
     SegmentLevel,
     join_layout,
@@ -37,8 +49,6 @@ from .base import Stage, StageContext, require
 RATIO_QUANTILES = (0.005, 0.995)
 SHORT_SEGMENT_CHARS = 20
 VERY_SHORT_SEGMENT_CHARS = 10
-# TA note 6: a flagged cluster rarer than this share of train segments is noise
-# and is dropped from train (dev sets keep it).
 CLUSTER_DROP_MAX_SHARE = 0.01
 # Blank-line gaps are capped at MAX_GAP; a gap seen fewer than MIN_GAP_SUPPORT
 # times in train keeps the source gap.
@@ -318,6 +328,7 @@ def check_segment_quality(
     """Check script and percent-sign constraints; report dev characters unseen in train."""
     wrong_source_sign = _other_percent_sign(normalization.source_percent_sign)
     wrong_target_sign = _other_percent_sign(normalization.target_percent_sign)
+    wrong_source_symbol, wrong_target_symbol = _wrong_symbol_patterns(normalization)
     seen: dict[str, tuple[set[str], set[str]]] = {}
     for split in SPLIT_NAMES:
         violations: collections.Counter = collections.Counter()
@@ -336,6 +347,13 @@ def check_segment_quality(
                     LATIN_LETTER_RE.search(target) or WESTERN_DIGIT_RE.search(target)
                 )
                 violations["empty_side"] += not source.strip() or not target.strip()
+                violations["wrong_symbols"] += bool(
+                    (wrong_source_symbol and wrong_source_symbol.search(source))
+                    or (wrong_target_symbol and wrong_target_symbol.search(target))
+                )
+                violations["other_script"] += bool(
+                    OTHER_SCRIPT_RE.search(source) or OTHER_SCRIPT_RE.search(target)
+                )
                 violations["wrong_percent_sign"] += bool(
                     (wrong_source_sign and wrong_source_sign in source)
                     or (wrong_target_sign and wrong_target_sign in target)
@@ -355,6 +373,20 @@ def check_segment_quality(
         }
         for split in DEV_SPLIT_NAMES
     }
+
+
+def _wrong_symbol_patterns(
+    normalization: NormalizationConfig,
+) -> tuple[re.Pattern[str] | None, re.Pattern[str] | None]:
+    """Characters a kept source / target must not contain after Module 1."""
+    source = None
+    if normalization.normalize_source_symbols:
+        forbidden = "".join(SOURCE_PUNCTUATION) + TATWEEL + "٠-٩۰-۹"
+        source = re.compile(f"[{forbidden}]")
+    target = None
+    if normalization.normalize_target_punctuation:
+        target = re.compile("[" + re.escape("".join(TARGET_PUNCTUATION)) + "]")
+    return source, target
 
 
 def _other_percent_sign(sign: str | None) -> str | None:
@@ -518,7 +550,7 @@ No document group spans two splits (checked).
 Levels before filtering: {levels}. Ratio bounds (target/source length, 0.5-99.5th percentile of train):
 long segments [{lo_long:.3f}, {hi_long:.3f}], segments under {SHORT_SEGMENT_CHARS} chars [{lo_short:.3f}, {hi_short:.3f}].
 
-## Cluster audit on train segments before filtering (TA note 6)
+## Cluster audit on train segments before filtering 
 {markdown_table(cluster_rows, ("Cluster", "Segments", "Share", "Decision"))}
 
 Flagged clusters (`{flags}`) rarer than {CLUSTER_DROP_MAX_SHARE:.0%} of train segments are

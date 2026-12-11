@@ -84,7 +84,10 @@ def test_edits_point_at_original_text():
         ("python w java", "Python و Java و Python", "latin_count_mismatch"),
         ("barnameg gamed", "برنامج Photoshop", "latin_no_counterpart"),
         ("python w java w python", "Python و Java و Python", "over_reduced"),
-        ("el kalma Ελληνικά", "الكلمة Ελληνικά", "unrelated_script"),
+        ("odoru no ga daisuki", "踊るのが大好き", "other_script_no_counterpart"),
+        ("wel-roosy - инвестор", "وبالروسي - إنفيستور", "residual_other_script"),
+        ("こと w こと", "こと و بس", "other_script_count_mismatch"),
+        ("el 7arf x", "الحرف Ｘ", "other_script_no_counterpart"),
         ("el sana #2026", "السنة #2026", "residual_western_digit_target"),
     ],
 )
@@ -170,3 +173,74 @@ def test_tatweel_clitic_removed_with_noun(franco, egyptian, franco_out, egyptian
     assert result.ok, result.reason
     assert result.franco == franco_out
     assert result.egyptian == egyptian_out
+
+
+@pytest.mark.parametrize(
+    "franco, egyptian, clean_franco, clean_egyptian",
+    [
+        (
+            "el kalma Ελληνικά sa3ba",
+            "الكلمة Ελληνικά صعبة",
+            "el kalma sa3ba",
+            "الكلمة صعبة",
+        ),
+        (
+            "shouf el far2 byn こと w の؟",
+            "شوف الفرق بين こと و の؟",
+            "shouf el far2 byn w؟",
+            "شوف الفرق بين و؟",
+        ),
+        # Module 1 lowercases the source, so "φ" must still pair with "Φ".
+        (
+            "tayaar el rotor w φs",
+            "تيار الروتور و Φs",
+            "tayaar el rotor w",
+            "تيار الروتور و",
+        ),
+        ("el ra2m π mohem", "الرقم Π مهم", "el ra2m mohem", "الرقم مهم"),
+        (
+            "わたしはいぬがすきです。<=== ana b7b el kelab",
+            "わたしはいぬがすきです。<=== انا بحب الكلاب",
+            "<=== ana b7b el kelab",
+            "<=== انا بحب الكلاب",
+        ),
+        (
+            "kelmet สวัสดี ya3ny ahlan",
+            "كلمة สวัสดี يعني أهلاً",
+            "kelmet ya3ny ahlan",
+            "كلمة يعني أهلاً",
+        ),
+    ],
+)
+def test_other_script_runs_are_removed_in_pairs(
+    franco, egyptian, clean_franco, clean_egyptian
+):
+    result = clean_pair(franco, egyptian)
+    assert result.ok, result.reason
+    assert (result.franco, result.egyptian) == (clean_franco, clean_egyptian)
+
+
+@pytest.mark.parametrize(
+    "franco, egyptian, clean_franco, clean_egyptian",
+    [
+        # A run stops at a bracket, so no half bracket is left behind.
+        (
+            "hagmat ddos (umuc) ketir",
+            "هجمات DDoS (UMUC) كتير",
+            "hagmat ketir",
+            "هجمات كتير",
+        ),
+        (
+            "el morakab pla (pla/pcl) mohem",
+            "المركب PLA (PLA/PCL) مهم",
+            "el morakab mohem",
+            "المركب مهم",
+        ),
+    ],
+)
+def test_removed_runs_do_not_cut_brackets(
+    franco, egyptian, clean_franco, clean_egyptian
+):
+    result = clean_pair(franco, egyptian)
+    assert result.ok, result.reason
+    assert (result.franco, result.egyptian) == (clean_franco, clean_egyptian)

@@ -66,6 +66,28 @@ OTHER_SCRIPT_RANGES: list[tuple[int, int]] = [
     (0x3400, 0x4DBF),
     (0x4E00, 0x9FFF),
     (0xF900, 0xFAFF),  # CJK
+    (0x0530, 0x058F),  # Armenian
+    (0x0700, 0x074F),  # Syriac
+    (0x0780, 0x07FF),  # Thaana, NKo
+    (0x0980, 0x0DFF),  # Bengali ... Sinhala (other Indic scripts)
+    (0x0E00, 0x0EFF),  # Thai, Lao
+    (0x0F00, 0x0FFF),  # Tibetan
+    (0x1000, 0x10FF),  # Myanmar, Georgian
+    (0x1200, 0x139F),  # Ethiopic
+    (0x13A0, 0x13FF),  # Cherokee
+    (0x1400, 0x16FF),  # Canadian syllabics, Ogham, Runic
+    (0x1780, 0x18AF),  # Khmer, Mongolian
+    (0x2C00, 0x2C5F),  # Glagolitic
+    (0x2C80, 0x2CFF),  # Coptic
+    (0x2D00, 0x2DDF),  # Georgian and Ethiopic supplements
+    (0x3001, 0x303F),  # CJK punctuation (。、「」)
+    (0x3190, 0x33FF),  # Kanbun, CJK strokes, enclosed and compatibility CJK
+    (0x4DC0, 0x4DFF),  # Yijing hexagrams
+    (0xA000, 0xA4CF),  # Yi
+    (0xFF01, 0xFFEF),  # Fullwidth and halfwidth forms (Ｘ, ，, ｶ)
+    (0x10900, 0x1091F),  # Phoenician
+    (0x12000, 0x1247F),  # Cuneiform
+    (0x1D400, 0x1D7FF),  # Mathematical letters (𝑉, 𝘘)
 ]
 
 # Arabic harakat / Quranic marks and Latin combining diacritics. They belong to
@@ -140,7 +162,8 @@ SPECIAL_SEQUENCE_PATTERNS: dict[str, re.Pattern[str]] = {
         r"(?i)\b(?:https?://|www\.)[^\s<>()]+?(?=[.,!?;:]?(?:\s|$|[)\]}]))"
     ),
     "email": re.compile(r"(?i)(?<![\w.+-])[\w.+-]+@[\w.-]+\.[A-Z]{2,}(?!\w)"),
-    "hashtag": re.compile(r"(?<!\w)#\w+"),
+    # A hashtag needs a letter: "#185" is a number, not a hashtag.
+    "hashtag": re.compile(r"(?<!\w)#(?=\w*[^\W\d_])\w+"),
     "handle": re.compile(r"(?<!\w)@[\w.]+"),
 }
 

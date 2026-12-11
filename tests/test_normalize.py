@@ -33,7 +33,7 @@ RLM = chr(0x200F)
         ("Version 2", "Version ٢"),
         ("https://example.com/page/123", "https://example.com/page/123"),
         ("user123@example.com", "user123@example.com"),
-        ("@user123 #2026", "@user123 #2026"),
+        ("@user123 #2026", "@user123 #٢٠٢٦"),  # "#2026" is a number
         ("", ""),
     ],
 )
@@ -137,3 +137,46 @@ def test_transforms_are_idempotent():
     for s in samples:
         assert transform_franco(transform_franco(s)) == transform_franco(s)
         assert transform_egyptian(transform_egyptian(s)) == transform_egyptian(s)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("10,000 و 12,999", "١٠،٠٠٠ و ١٢،٩٩٩"),
+        (
+            "3.5 و 192.168.0.1 و 30.11.2014 و 3.5.2",
+            "٣.٥ و ١٩٢.١٦٨.٠.١ و ٣٠.١١.٢٠١٤ و ٣.٥.٢",
+        ),
+        ("قال, ليه?", "قال، ليه؟"),
+        ("٣٫٥ و ١٠٬٠٠٠", "٣.٥ و ١٠،٠٠٠"),
+        (
+            "شوف www.x.com/?a=1,2 و https://y.org/?q=b",
+            "شوف www.x.com/?a=1,2 و https://y.org/?q=b",
+        ),
+        ("زور www.x.com, وبعدين?", "زور www.x.com، وبعدين؟"),
+        ("الموضوع #185 و #COP27", "الموضوع #١٨٥ و #COP27"),
+    ],
+)
+def test_target_punctuation_follows_the_test_set(text, expected):
+    assert transform_egyptian(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("ezayak؟ 3amel eh، ya basha", "ezayak? 3amel eh, ya basha"),
+        ("el se3r ١٢٫٥ w ۱۰٬۰۰۰", "el se3r 12.5 w 10,000"),
+        ('bـ 140 w kـ"naw3"', 'b 140 w k"naw3"'),
+        ("3.5 w 10,000?", "3.5 w 10,000?"),
+    ],
+)
+def test_source_symbols_follow_the_test_set(text, expected):
+    assert transform_franco(text) == expected
+
+
+def test_symbol_rules_can_be_switched_off():
+    config = NormalizationConfig(
+        normalize_source_symbols=False, normalize_target_punctuation=False
+    )
+    assert transform_franco("ezayak؟", config) == "ezayak؟"
+    assert transform_egyptian("ليه?", config) == "ليه?"

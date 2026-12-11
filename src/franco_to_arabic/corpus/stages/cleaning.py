@@ -68,7 +68,7 @@ INPUT_COLUMNS = ["ID", "Franco", "Egyptian"]
 # Manual validation sheets (precision target >= 95%).
 EDITED_SAMPLE_SIZE = 200
 DROPPED_SAMPLE_SIZE = 100
-REVIEW_COLUMNS = {"correct": None, "reviewer_notes": None}
+REVIEW_COLUMNS = ("correct", "reviewer_notes")
 
 Row = dict[str, Any]
 
@@ -266,11 +266,11 @@ class ValidationSampler:
 
     def observe(self, batch: CleanedBatch) -> None:
         edits_by_line: dict[tuple[int, int], list[Row]] = collections.defaultdict(list)
+        edits_by_document: dict[int, list[Row]] = collections.defaultdict(list)
         for edit in batch.edits:
             edits_by_line[(edit["ID"], edit["line_idx"])].append(edit)
-        for document in batch.documents:
-            if document["ID"] in self.round1_categories:
-                self.round1_rows.append(self._round1_row(document))
+            edits_by_document[edit["ID"]].append(edit)
+        drops_by_document: dict[int, list[str]] = collections.defaultdict(list)
         for line in batch.lines:
             if line["status"] == LineStatus.KEPT_EDITED:
                 self.edited.add(
@@ -280,29 +280,41 @@ class ValidationSampler:
                 )
             elif line["status"] == LineStatus.DROPPED:
                 self.dropped.add(self._dropped_row(line))
+                drops_by_document[line["ID"]].append(
+                    f"line {line['line_idx']}: {line['reason']}"
+                )
+        for document in batch.documents:
+            if document["ID"] in self.round1_categories:
+                self.round1_rows.append(
+                    self._round1_row(
+                        document,
+                        edits_by_document[document["ID"]],
+                        drops_by_document[document["ID"]],
+                    )
+                )
 
-    def _round1_row(self, document: Row) -> Row:
+    def _round1_row(
+        self, document: Row, removed: list[Row], dropped_lines: list[str]
+    ) -> Row:
         return {
             "ID": document["ID"],
             "review_category": self.round1_categories[document["ID"]],
             "status": document["status"],
             "reason": document["reason"],
-            "n_dropped_lines": document["n_dropped"],
-            "n_edits": document["n_edits"],
+            "removed_franco": _joined_edits(removed, Side.FRANCO),
+            "removed_egyptian": _joined_edits(removed, Side.EGYPTIAN),
+            "dropped_lines": " | ".join(dropped_lines),
             "Franco_clean": document["Franco_clean"],
             "Egyptian_clean": document["Egyptian_clean"],
         }
 
     @staticmethod
     def _edited_row(line: Row, removed: list[Row]) -> Row:
-        def joined(side: Side) -> str:
-            return " | ".join(edit["text"] for edit in removed if edit["side"] == side)
-
         return {
             "ID": line["ID"],
             "line_idx": line["line_idx"],
-            "removed_franco": joined(Side.FRANCO),
-            "removed_egyptian": joined(Side.EGYPTIAN),
+            "removed_franco": _joined_edits(removed, Side.FRANCO),
+            "removed_egyptian": _joined_edits(removed, Side.EGYPTIAN),
             "rules": " | ".join(
                 sorted({f"{e['rule']}:{e['confidence']}" for e in removed})
             ),
@@ -322,24 +334,84 @@ class ValidationSampler:
             "Egyptian": line["Egyptian"],
         }
 
-    def write(self, directory: Path) -> None:
+    def write(self, directory: Path, module1_dataset: Path) -> None:
+        """Write the sheets; a sheet that already holds answers is never replaced."""
         sheets = {
-            "validation_edited_lines.csv": [
-                {**r, **REVIEW_COLUMNS} for r in self.edited.items
-            ],
-            "validation_dropped_lines.csv": [
-                {**r, **REVIEW_COLUMNS} for r in self.dropped.items
-            ],
+            "validation_edited_lines.csv": _with_review_columns(
+                pl.DataFrame(self.edited.items)
+            ),
+            "validation_dropped_lines.csv": _with_review_columns(
+                pl.DataFrame(self.dropped.items)
+            ),
         }
         if self.round1_rows:
-            sheets["validation_round1_documents.csv"] = self.round1_rows
-        for name, rows in sheets.items():
-            pl.DataFrame(rows).write_csv(directory / name)
-            logger.info(
-                "validation sheet written: {} ({} rows)",
-                display_path(directory / name),
-                len(rows),
+            sheets["validation_round1_documents.csv"] = _with_review_columns(
+                self._round1_sheet(module1_dataset)
             )
+        for name, sheet in sheets.items():
+            write_review_sheet(directory / name, sheet)
+
+    def _round1_sheet(self, module1_dataset: Path) -> pl.DataFrame:
+        """Round-1 rows with the Module 1 text the cleaning started from."""
+        rows = pl.DataFrame(self.round1_rows)
+        originals = (
+            pl.scan_parquet(module1_dataset)
+            .filter(pl.col("ID").is_in(rows["ID"].to_list()))
+            .select(
+                "ID",
+                pl.col("Franco").alias("Franco_original"),
+                pl.col("Egyptian").alias("Egyptian_original"),
+            )
+            .collect()
+        )
+        columns = rows.columns
+        position = columns.index("Franco_clean")
+        ordered = [
+            *columns[:position],
+            "Franco_original",
+            "Egyptian_original",
+            *columns[position:],
+        ]
+        return rows.join(originals, on="ID", how="left").select(ordered)
+
+
+def _joined_edits(removed: list[Row], side: Side) -> str:
+    return " | ".join(edit["text"] for edit in removed if edit["side"] == side)
+
+
+def _with_review_columns(sheet: pl.DataFrame) -> pl.DataFrame:
+    return sheet.with_columns(
+        pl.lit(None, dtype=pl.String).alias(column) for column in REVIEW_COLUMNS
+    )
+
+
+def has_review_answers(path: Path) -> bool:
+    """True if the sheet exists and its `correct` column holds any answer."""
+    if not path.is_file():
+        return False
+    sheet = pl.read_csv(path, infer_schema_length=0)
+    return "correct" in sheet.columns and sheet["correct"].drop_nulls().len() > 0
+
+
+def write_review_sheet(path: Path, sheet: pl.DataFrame) -> Path:
+    """Write a review sheet without ever overwriting reviewed answers.
+
+    If ``path`` already holds answers, the new sheet goes to
+    ``<name>.regenerated.csv`` next to it and a warning is logged.
+    """
+    target = path
+    if has_review_answers(path):
+        target = path.with_name(f"{path.stem}.regenerated.csv")
+        logger.warning(
+            "{} already has review answers; kept it and wrote the new sheet to {}",
+            display_path(path),
+            display_path(target),
+        )
+    sheet.write_csv(target)
+    logger.info(
+        "validation sheet written: {} ({} rows)", display_path(target), sheet.height
+    )
+    return target
 
 
 def load_round1_categories(path: Path) -> dict[int, str]:
@@ -388,7 +460,7 @@ class CleaningStage(Stage):
                 sampler.observe(batch)
                 progress.advance(len(batch.documents))
 
-        sampler.write(paths.module2_reports)
+        sampler.write(paths.module2_reports, paths.module1_dataset)
         write_audit(
             paths.module2_reports,
             "module2_audit",
