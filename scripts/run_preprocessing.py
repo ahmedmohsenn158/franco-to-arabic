@@ -46,6 +46,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--batch-size", type=int, default=2000)
     parser.add_argument("--max-unit-chars", type=int, default=400)
     parser.add_argument(
+        "--max-input-chars",
+        type=int,
+        default=512,
+        help="longest model input; longer train segments are dropped",
+    )
+    parser.add_argument(
+        "--duplicate-cap",
+        type=int,
+        default=20,
+        help="most train segments per Franco text; 0 turns the cap off",
+    )
+    parser.add_argument(
         "--log-level",
         default="INFO",
         choices=["TRACE", "DEBUG", "INFO", "SUCCESS", "WARNING"],
@@ -62,6 +74,8 @@ def main(argv: list[str] | None = None) -> None:
         workers=args.workers,
         batch_size=args.batch_size,
         max_unit_chars=args.max_unit_chars,
+        max_input_chars=args.max_input_chars,
+        duplicate_cap=args.duplicate_cap or None,
         log_level=args.log_level,
     )
     paths = PipelinePaths.for_run(ROOT, sample=settings.is_sample)

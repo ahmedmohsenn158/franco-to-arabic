@@ -19,7 +19,13 @@ from .normalize import (
     transform_egyptian,
     transform_franco,
 )
-from .segment import DEFAULT_MAX_UNIT_CHARS, DocumentPlan, plan_document, reassemble
+from .segment import (
+    DEFAULT_MAX_INPUT_CHARS,
+    DEFAULT_MAX_UNIT_CHARS,
+    DocumentPlan,
+    plan_document,
+    reassemble,
+)
 
 # Kept for backwards compatibility with notebooks that imported it from here.
 MAX_UNIT_CHARS = DEFAULT_MAX_UNIT_CHARS
@@ -42,10 +48,11 @@ def preprocess_test_source(
     franco: str,
     config: NormalizationConfig = DEFAULT_CONFIG,
     max_unit_chars: int = DEFAULT_MAX_UNIT_CHARS,
+    max_input_chars: int = DEFAULT_MAX_INPUT_CHARS,
 ) -> tuple[str, DocumentPlan]:
     """Normalize a hidden-test Franco document and cut it into model inputs."""
     normalized = transform_franco(franco, config)
-    plan = plan_document(normalized, max_unit_chars)
+    plan = plan_document(normalized, max_unit_chars, max_input_chars)
     logger.debug(
         "test source planned: {} chars -> {} lines, {} units",
         len(normalized),

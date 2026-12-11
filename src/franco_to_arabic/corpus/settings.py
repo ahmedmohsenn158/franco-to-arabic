@@ -7,10 +7,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..normalize import DEFAULT_CONFIG, NormalizationConfig
-from ..segment import DEFAULT_MAX_UNIT_CHARS
+from ..segment import DEFAULT_MAX_INPUT_CHARS, DEFAULT_MAX_UNIT_CHARS
 from ..split import DEFAULT_SEED
 
 SAMPLE_FOLDER = "sample"
+# At most this many train segments share one Franco text (targets kept in proportion).
+DEFAULT_DUPLICATE_CAP = 20
 
 
 def default_workers() -> int:
@@ -25,6 +27,8 @@ class RunSettings:
     workers: int = field(default_factory=default_workers)
     batch_size: int = 2000
     max_unit_chars: int = DEFAULT_MAX_UNIT_CHARS
+    max_input_chars: int = DEFAULT_MAX_INPUT_CHARS
+    duplicate_cap: int | None = DEFAULT_DUPLICATE_CAP
     seed: int = DEFAULT_SEED
     normalization: NormalizationConfig = DEFAULT_CONFIG
     log_level: str = "INFO"

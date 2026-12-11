@@ -11,7 +11,7 @@ Egyptian: emoji removal -> extended Arabic-Indic digits -> Western digits
           -> whitespace normalization
 
 The Franco side writes "%", "," and "?", the Egyptian side writes the
- Arabic percent sign, "،" and "؟" (e.g. 12,999 -> ١٢،٩٩٩). 
+ Arabic percent sign, "،" and "؟" (e.g. 12,999 -> ١٢،٩٩٩).
  Dots stay dots on both sides (decimals, dates, IP addresses, versions: 3.5 -> ٣.٥).
 
 Deliberately NOT changed: Franco numerals (2, 3, 5, 6, 7, 8, 9 are letters),
@@ -62,7 +62,7 @@ class NormalizationConfig:
     convert_western_digits: bool = True
     normalize_whitespace: bool = True
     # Every "%" / "\u066A" on a side is folded to that side's sign (None keeps
-    # both as written). 
+    # both as written).
     source_percent_sign: str | None = ASCII_PERCENT
     target_percent_sign: str | None = ARABIC_PERCENT
     # Franco: "," "?" "." instead of their Arabic forms, 0-9 instead of

@@ -4,6 +4,12 @@ Training uses aligned line pairs (and sentence pairs for long lines). The
 hidden test set contains whole documents, so inference splits a document into
 the same units, translates them, and reassembles the output with a blank-line
 layout predicted from the source layout.
+
+Two lengths matter:
+- DEFAULT_MAX_UNIT_CHARS: a line longer than this is cut into sentences.
+- DEFAULT_MAX_INPUT_CHARS: the longest input the models take. Longer training
+  segments are dropped (stage 3); a longer test unit is cut at the last space
+  before the limit, translated in pieces and joined back with that space.
 """
 
 from __future__ import annotations
@@ -14,6 +20,8 @@ from enum import StrEnum
 
 # Lines longer than this are cut into sentences (training and inference).
 DEFAULT_MAX_UNIT_CHARS = 400
+# The longest model input, in source characters.
+DEFAULT_MAX_INPUT_CHARS = 512
 
 
 class SegmentLevel(StrEnum):
@@ -137,24 +145,86 @@ class DocumentPlan:
         return [unit for line_units in self.units for unit in line_units]
 
 
-def plan_document(text: str, max_chars: int = DEFAULT_MAX_UNIT_CHARS) -> DocumentPlan:
+def plan_document(
+    text: str,
+    max_chars: int = DEFAULT_MAX_UNIT_CHARS,
+    max_input_chars: int = DEFAULT_MAX_INPUT_CHARS,
+) -> DocumentPlan:
     """Cut a normalized source document into translation units."""
     lines, gaps = split_layout(text)
     plan = DocumentPlan(gaps=gaps)
     for line in lines:
-        units, separators = _line_units(line, max_chars)
+        units, separators = _line_units(line, max_chars, max_input_chars)
         plan.units.append(units)
         plan.separators.append(separators)
     return plan
 
 
-def _line_units(line: str, max_chars: int) -> tuple[list[str], list[str]]:
-    """A short line is one unit; a long line is cut into its sentences."""
+def _line_units(
+    line: str, max_chars: int, max_input_chars: int
+) -> tuple[list[str], list[str]]:
+    """A short line is one unit; a long line is cut into its sentences.
+
+    Any unit still longer than max_input_chars is cut into pieces.
+    """
+    units, separators = [line], []
     if len(line) > max_chars:
-        sentences, separators = split_sentences(line)
+        sentences, sentence_separators = split_sentences(line)
         if len(sentences) > 1:
-            return sentences, separators
-    return [line], []
+            units, separators = sentences, sentence_separators
+    pieces: list[str] = []
+    piece_separators: list[str] = []
+    for index, unit in enumerate(units):
+        if index > 0:
+            piece_separators.append(separators[index - 1])
+        chunks, chunk_separators = split_long_unit(unit, max_input_chars)
+        pieces.extend(chunks)
+        piece_separators.extend(chunk_separators)
+    return pieces, piece_separators
+
+
+# A cut prefers the last space after , ; : and falls back to the last space.
+_CLAUSE_BREAK_RE = re.compile(r"(?<=[,;:])( +)")
+_SPACE_RE = re.compile(r"( +)")
+
+
+def split_long_unit(text: str, max_chars: int) -> tuple[list[str], list[str]]:
+    """Cut a unit longer than max_chars into pieces of at most max_chars.
+
+    Each cut is at the last space after a comma, semicolon or colon that keeps
+    the piece within the limit, else at the last space, else (one huge word)
+    exactly at the limit. Returns (pieces, separators) like split_sentences, so
+    "".join of the interleaved lists gives the text back.
+    """
+    pieces: list[str] = []
+    separators: list[str] = []
+    rest = text
+    while len(rest) > max_chars:
+        cut = _last_break(rest, max_chars)
+        if cut is None:
+            pieces.append(rest[:max_chars])
+            separators.append("")
+            rest = rest[max_chars:]
+            continue
+        start, end = cut
+        pieces.append(rest[:start])
+        separators.append(rest[start:end])
+        rest = rest[end:]
+    pieces.append(rest)
+    return pieces, separators
+
+
+def _last_break(text: str, max_chars: int) -> tuple[int, int] | None:
+    """(start, end) of the best whitespace run to cut at, or None."""
+    for pattern in (_CLAUSE_BREAK_RE, _SPACE_RE):
+        breaks = [
+            match.span()
+            for match in pattern.finditer(text, 1, max_chars + 1)
+            if 0 < match.start() <= max_chars
+        ]
+        if breaks:
+            return breaks[-1]
+    return None
 
 
 def map_gaps(gaps: list[int], gap_map: dict[int, int] | None) -> list[int]:

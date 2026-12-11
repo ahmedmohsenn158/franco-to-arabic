@@ -292,20 +292,141 @@ class ClusterAudit:
         return "filtered (ratio)" if cluster == "ratio_outlier" else "kept"
 
 
+@dataclass(frozen=True)
+class TrainSelection:
+    """Train-only removals made after the ratio and cluster filters."""
+
+    max_input_chars: int
+    duplicate_cap: int | None
+    too_long: int = 0
+    duplicate_sources: int = 0
+    duplicates_removed: int = 0
+
+    def to_payload(self) -> dict[str, int | None]:
+        return {
+            "max_input_chars": self.max_input_chars,
+            "too_long": self.too_long,
+            "duplicate_cap": self.duplicate_cap,
+            "duplicate_sources": self.duplicate_sources,
+            "duplicates_removed": self.duplicates_removed,
+        }
+
+
+def proportional_quotas(counts: dict[str, int], cap: int) -> dict[str, int]:
+    """Share ``cap`` copies among targets in proportion to their counts.
+
+    Largest-remainder rounding: the quotas add up to exactly ``cap``, so the
+    most frequent target stays the most frequent. Under the cap nothing changes.
+    """
+    total = sum(counts.values())
+    if total <= cap:
+        return dict(counts)
+    exact = {target: n * cap / total for target, n in counts.items()}
+    quotas = {target: int(share) for target, share in exact.items()}
+    leftover = cap - sum(quotas.values())
+    by_remainder = sorted(
+        counts, key=lambda target: (quotas[target] - exact[target], -counts[target])
+    )
+    for target in by_remainder[:leftover]:
+        quotas[target] += 1
+    return quotas
+
+
+def cap_duplicates(
+    segments: pl.LazyFrame, cap: int | None
+) -> tuple[pl.LazyFrame, int, int]:
+    """Keep at most ``cap`` segments per Franco text, targets in proportion.
+
+    Returns the capped frame, the number of Franco texts over the cap and the
+    number of segments removed. The copies kept are the earliest by ID.
+    """
+    if cap is None:
+        return segments, 0, 0
+    heavy = (
+        segments.group_by("Franco")
+        .len()
+        .filter(pl.col("len") > cap)
+        .collect()["Franco"]
+        .to_list()
+    )
+    if not heavy:
+        return segments, 0, 0
+    heavy_rows = (
+        segments.filter(pl.col("Franco").is_in(heavy))
+        .collect()
+        .sort("ID", "line_idx", "seg_idx")
+    )
+    pair_counts: dict[str, dict[str, int]] = collections.defaultdict(dict)
+    for franco, egyptian, n in heavy_rows.group_by("Franco", "Egyptian").len().rows():
+        pair_counts[franco][egyptian] = n
+    quotas = pl.DataFrame(
+        [
+            (franco, egyptian, quota)
+            for franco, targets in pair_counts.items()
+            for egyptian, quota in proportional_quotas(targets, cap).items()
+        ],
+        schema={"Franco": pl.String, "Egyptian": pl.String, "_quota": pl.Int64},
+        orient="row",
+    )
+    kept = (
+        heavy_rows.with_columns(
+            pl.int_range(pl.len()).over("Franco", "Egyptian").alias("_rank")
+        )
+        .join(quotas, on=["Franco", "Egyptian"], how="left", maintain_order="left")
+        .filter(pl.col("_rank") < pl.col("_quota"))
+        .drop("_rank", "_quota")
+    )
+    rest = segments.filter(~pl.col("Franco").is_in(heavy))
+    removed = heavy_rows.height - kept.height
+    return pl.concat([rest, kept.lazy()]), len(heavy), removed
+
+
+def select_train_segments(
+    candidates: pl.LazyFrame, max_input_chars: int, duplicate_cap: int | None
+) -> tuple[pl.LazyFrame, TrainSelection]:
+    """Drop train segments longer than the model input, then cap duplicates."""
+    too_long = candidates.filter(pl.col("src_len") > max_input_chars)
+    n_too_long = too_long.select(pl.len()).collect().item()
+    fitting = candidates.filter(pl.col("src_len") <= max_input_chars)
+    capped, sources, removed = cap_duplicates(fitting, duplicate_cap)
+    return capped, TrainSelection(
+        max_input_chars=max_input_chars,
+        duplicate_cap=duplicate_cap,
+        too_long=n_too_long,
+        duplicate_sources=sources,
+        duplicates_removed=removed,
+    )
+
+
 def write_split_segments(
     segments: pl.LazyFrame,
     paths: PipelinePaths,
     bounds: RatioBounds,
     audit: ClusterAudit,
-) -> dict[str, dict[str, int]]:
-    """Ratio filter on every split, cluster filter on train only."""
+    max_input_chars: int,
+    duplicate_cap: int | None,
+) -> tuple[dict[str, dict[str, int]], TrainSelection]:
+    """Ratio filter on every split; cluster, length and duplicate filters on train only."""
     counts = {}
+    selection = TrainSelection(max_input_chars, duplicate_cap)
     for split in SPLIT_NAMES:
         keep = (pl.col("split") == split) & bounds.accepts()
+        selected = segments.filter(keep)
         if split == "train":
-            keep = keep & audit.train_filter()
+            selected, selection = select_train_segments(
+                selected.filter(audit.train_filter()), max_input_chars, duplicate_cap
+            )
+            logger.info(
+                "train: dropped {:,} segments over {} chars; capped {:,} Franco texts "
+                "at {} copies ({:,} segments removed)",
+                selection.too_long,
+                max_input_chars,
+                selection.duplicate_sources,
+                duplicate_cap,
+                selection.duplicates_removed,
+            )
         target = paths.segments(split)
-        segments.filter(keep).sink_parquet(target, compression="zstd")
+        selected.sink_parquet(target, compression="zstd")
         n, src_chars, tgt_chars = (
             pl.scan_parquet(target)
             .select(pl.len(), pl.col("src_len").sum(), pl.col("tgt_len").sum())
@@ -314,7 +435,7 @@ def write_split_segments(
         )
         counts[split] = {"segments": n, "src_chars": src_chars, "tgt_chars": tgt_chars}
         logger.info("{}: {:,} segments -> {}", split, n, display_path(target))
-    return counts
+    return counts, selection
 
 
 # ---------------------------------------------------------------------------
@@ -496,6 +617,7 @@ class SegmentationResult:
     levels: dict[str, int]
     bounds: RatioBounds
     audit: ClusterAudit
+    selection: TrainSelection
     segment_counts: dict[str, dict[str, int]]
     unseen_characters: dict[str, dict[str, list[str]]]
     gap_counts: dict[int, dict[int, int]]
@@ -512,6 +634,7 @@ class SegmentationResult:
             },
             "cluster_audit_train": self.audit.counts,
             "clusters_dropped_from_train": self.audit.dropped_from_train,
+            "train_selection": self.selection.to_payload(),
             "segments": self.segment_counts,
             "qa_unseen_characters": self.unseen_characters,
             "oracle_formatting": self.oracle,
@@ -533,6 +656,7 @@ class SegmentationResult:
             (name, f"{s['cer']:.5f}", f"{s['exact_match']:.3f}")
             for name, s in self.oracle.items()
         ]
+        selection = self.selection
         levels = ", ".join(f"{name}: {count:,}" for name, count in self.levels.items())
         (lo_long, hi_long), (lo_short, hi_short) = self.bounds.long, self.bounds.short
         flags = "`, `".join(CLUSTER_FLAGS)
@@ -544,7 +668,7 @@ class SegmentationResult:
 
 No document group spans two splits (checked).
 
-## Segments after filtering (length ratio on all splits; rare clusters on train only)
+## Segments after filtering (length ratio on all splits; rare clusters, length and duplicates on train only)
 {markdown_table(segment_rows, ("Split", "Segments", "Source chars", "Target chars"))}
 
 Levels before filtering: {levels}. Ratio bounds (target/source length, 0.5-99.5th percentile of train):
@@ -556,6 +680,12 @@ long segments [{lo_long:.3f}, {hi_long:.3f}], segments under {SHORT_SEGMENT_CHAR
 Flagged clusters (`{flags}`) rarer than {CLUSTER_DROP_MAX_SHARE:.0%} of train segments are
 inconsistent with the dominant convention (digits copied as digits, list markers kept, separator spacing copied),
 so they are dropped from train. Dev sets keep them because they mirror the test distribution.
+
+## Train-only length limit and duplicate cap (after the filters above)
+- Segments over {selection.max_input_chars} source characters (the model input limit) dropped: {selection.too_long:,}.
+  At test time a longer unit is cut at a space instead.
+- Duplicate cap: at most {selection.duplicate_cap} segments per Franco text, targets kept in proportion.
+  {selection.duplicate_sources:,} Franco texts were over the cap; {selection.duplicates_removed:,} segments removed.
 
 ## Document reassembly: oracle formatting CER on dev_final
 Gold target lines re-joined with each blank-line rule (the floor a perfect line-level model reaches).
@@ -608,7 +738,14 @@ class SegmentationStage(Stage):
         )
 
         with log_duration("writing split segment files"):
-            segment_counts = write_split_segments(all_segments, paths, bounds, audit)
+            segment_counts, selection = write_split_segments(
+                all_segments,
+                paths,
+                bounds,
+                audit,
+                settings.max_input_chars,
+                settings.duplicate_cap,
+            )
         all_segments_path.unlink()
 
         with log_duration("QA checks"):
@@ -631,6 +768,7 @@ class SegmentationStage(Stage):
             levels={str(level): n for level, n in collection.levels.items()},
             bounds=bounds,
             audit=audit,
+            selection=selection,
             segment_counts=segment_counts,
             unseen_characters=unseen,
             gap_counts={g: dict(c) for g, c in sorted(collection.gap_counts.items())},

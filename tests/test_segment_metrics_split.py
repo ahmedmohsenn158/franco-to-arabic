@@ -9,6 +9,7 @@ from franco_to_arabic.segment import (
     reassemble,
     segment_line_pair,
     split_layout,
+    split_long_unit,
     split_sentences,
 )
 from franco_to_arabic.split import assign_splits, group_key
@@ -86,3 +87,21 @@ def test_split_of_a_key_does_not_depend_on_other_keys():
     changed = assign_splits(keys[:2_500] + [f"new{i}" for i in range(300)])
     assert all(changed[k] == full[k] for k in keys[:2_500])
     assert assign_splits(keys, seed=1) != full
+
+
+def test_long_units_are_cut_at_a_space_and_rebuilt():
+    assert split_long_unit("aaa bbb, ccc ddd eee", 10) == (
+        ["aaa bbb,", "ccc ddd", "eee"],
+        [" ", " "],
+    )
+    assert split_long_unit("aaa bbb ccc ddd eee", 10) == (
+        ["aaa bbb", "ccc ddd", "eee"],
+        [" ", " "],
+    )
+    assert split_long_unit("x" * 25, 10) == (["x" * 10, "x" * 10, "x" * 5], ["", ""])
+    assert split_long_unit("short", 10) == (["short"], [])
+    doc = "ana hena. " + " ".join(["kalam, keteer"] * 60) + "\n\nsalam"
+    plan = plan_document(doc, max_chars=400, max_input_chars=512)
+    assert max(len(unit) for unit in plan.flat_units) <= 512
+    assert len(plan.flat_units) == 4
+    assert reassemble(plan, plan.flat_units) == doc

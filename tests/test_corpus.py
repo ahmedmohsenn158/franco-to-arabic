@@ -15,7 +15,10 @@ from franco_to_arabic.corpus.stages.segmentation import (
     MIN_GAP_SUPPORT,
     ClusterAudit,
     RatioBounds,
+    cap_duplicates,
     fit_gap_map,
+    proportional_quotas,
+    select_train_segments,
 )
 from franco_to_arabic.corpus.streaming import ParallelExecutor, Reservoir, in_sample
 from franco_to_arabic.normalize import NormalizationConfig
@@ -124,3 +127,51 @@ def test_review_sheet_with_answers_is_never_overwritten(tmp_path: Path):
     regenerated = write_review_sheet(path, blank)
     assert regenerated.name == "validation_edited_lines.regenerated.csv"
     assert pl.read_csv(path)["correct"].to_list() == [1, None]
+
+
+def test_proportional_quotas_keep_the_majority_target():
+    quotas = proportional_quotas({"أبيض": 7316, "ابيض": 220, '"أبيض': 8}, 20)
+    assert quotas == {"أبيض": 19, "ابيض": 1, '"أبيض': 0}
+    assert (
+        sum(
+            proportional_quotas(
+                {"أ.": 135, "إيه.": 49, "آي.": 14, "ا.": 5}, 20
+            ).values()
+        )
+        == 20
+    )
+    assert proportional_quotas({"a": 3, "b": 2}, 20) == {"a": 3, "b": 2}
+
+
+def _segments(rows: list[tuple[str, str, int]]) -> pl.LazyFrame:
+    records = []
+    for franco, egyptian, copies in rows:
+        for _ in range(copies):
+            records.append((len(records), 0, 0, franco, egyptian, len(franco)))
+    return pl.DataFrame(
+        records,
+        schema=["ID", "line_idx", "seg_idx", "Franco", "Egyptian", "src_len"],
+        orient="row",
+    ).lazy()
+
+
+def test_duplicate_cap_removes_segments_not_sources():
+    segments = _segments(
+        [
+            ("ya nhar", "يا نهار أبيض", 30),
+            ("ya nhar", "يا نهار ابيض", 3),
+            ("salam", "سلام", 2),
+        ]
+    )
+    capped, sources, removed = cap_duplicates(segments, 10)
+    counts = dict(capped.collect().group_by("Egyptian").len().iter_rows())
+    assert counts == {"يا نهار أبيض": 9, "يا نهار ابيض": 1, "سلام": 2}
+    assert (sources, removed) == (1, 23)
+    assert cap_duplicates(segments, None)[2] == 0
+
+
+def test_train_selection_drops_long_segments_then_caps():
+    segments = _segments([("x" * 600, "س", 1), ("ok", "اوكي", 5)])
+    selected, selection = select_train_segments(segments, 512, 3)
+    assert selected.collect().height == 3
+    assert (selection.too_long, selection.duplicates_removed) == (1, 2)
