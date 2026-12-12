@@ -73,6 +73,7 @@ def build_model(cfg: dict, source_encoder, target_tokenizer) -> nn.Module:
             dec_layers=cfg.get("dec_layers", 6),
             dropout=cfg.get("dropout", 0.1),
             max_len=cfg.get("max_len", 2048),
+            scale_source=cfg.get("scale_source", False),
         )
     raise ValueError(f"unknown model type {kind!r}")
 

@@ -2,8 +2,13 @@
 
 Attention uses F.scaled_dot_product_attention (flash / memory-efficient kernels).
 Sinusoidal positions are added to the token embeddings and normalized with a
-LayerNorm, so every source representation (one-hot projection, trainable,
-char+word) enters at the same scale.  Target embeddings are tied to the output.
+LayerNorm.  Target embeddings are tied to the output.
+
+Source vectors must be about as large as the positions (rms 0.71) before the two are
+added.  Trainable and one-hot inputs start at rms 0.03-0.04, which nearly hides the
+characters; `scale_source` multiplies them by sqrt(dim), as the target side always
+does.  Char+word inputs already start at about 0.6 and are not scaled.  The option
+is off by default so that checkpoints trained without it keep working.
 """
 
 from __future__ import annotations
@@ -119,6 +124,7 @@ class TransformerSeq2Seq(nn.Module):
         dec_layers: int = 6,
         dropout: float = 0.1,
         max_len: int = 2048,
+        scale_source: bool = False,
     ) -> None:
         super().__init__()
         if src_embedding.out_dim != dim:
@@ -126,6 +132,8 @@ class TransformerSeq2Seq(nn.Module):
         self.dim = dim
         self.tgt_vocab_size = tgt_vocab_size
         self.src_embed = src_embedding
+        scaled = scale_source and src_embedding.kind != "char_word"
+        self.src_scale = math.sqrt(dim) if scaled else 1.0
         self.tgt_embed = nn.Embedding(tgt_vocab_size, dim, padding_idx=PAD_ID)
         nn.init.normal_(self.tgt_embed.weight, std=dim**-0.5)
         self.register_buffer(
@@ -153,7 +161,7 @@ class TransformerSeq2Seq(nn.Module):
         return F.linear(hidden, self.tgt_embed.weight, self.out_bias)
 
     def encode(self, batch: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
-        src = self.src_embed(batch)
+        src = self.src_embed(batch) * self.src_scale
         x = self.drop(self.src_ln(src + self.positions[: src.size(1)]))
         keep = batch["src"] != PAD_ID
         mask = keep[:, None, None, :]  # (B, 1, 1, S): True = attend

@@ -97,6 +97,7 @@ To follow the training curves, run `tensorboard --logdir artifacts/runs`.
 | `m1_subword_8k`, `m1_subword_2k` | M1 | BPE subwords |
 | `m1_char_word` | M1 | Characters + word + position in word |
 | `m2_char` | M2: Transformer | Trainable characters |
+| `m2_char_scaled` | M2, with the source characters scaled to match the positions | Trainable characters |
 
 ### Baseline B0 (CPU)
 

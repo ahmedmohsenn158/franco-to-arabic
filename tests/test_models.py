@@ -129,6 +129,29 @@ def test_sequence_loss_matches_plain_cross_entropy(model_type, max_scores):
         assert torch.allclose(param.grad, expected[name], atol=1e-6), name
 
 
+@pytest.mark.parametrize(
+    "representation,embedding",
+    [("char", "trainable"), ("char", "onehot"), ("char_word", "trainable")],
+)
+def test_scaled_source_is_as_large_as_the_positions(representation, embedding):
+    torch.manual_seed(0)
+    chars_src, chars_tgt = CharTokenizer.fit(FRANCO), CharTokenizer.fit(EGYPTIAN)
+    source = chars_src
+    if representation == "char_word":
+        source = CharWordFeaturizer(chars_src, WordTokenizer.fit(FRANCO))
+    cfg = dict(SMALL["transformer"], embedding=embedding, dim=256, scale_source=True)
+    model = build_model(cfg, source, chars_tgt).eval()
+    batch = collate([Seq2SeqDataset(FRANCO, None, source)[0]])
+    with torch.no_grad():
+        rms = (model.src_embed(batch) * model.src_scale).pow(2).mean().sqrt()
+    assert 0.3 < float(rms) < 3.0
+
+
+def test_source_scaling_is_off_unless_configured():
+    model, _, _ = _setup("transformer")  # older checkpoints have no scale_source
+    assert model.src_scale == 1.0
+
+
 class _MarkovModel(torch.nn.Module):
     """Next-token log-probabilities depend only on the previous token."""
 

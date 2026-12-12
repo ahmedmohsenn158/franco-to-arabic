@@ -1,0 +1,6 @@
+# E4 (corrected): m2_char with the source characters scaled to the size of the
+# positions. m2_char is kept as trained, so its checkpoint and scores stay valid.
+inherit: m2_char.yaml
+name: m2_char_scaled
+model:
+  scale_source: true
