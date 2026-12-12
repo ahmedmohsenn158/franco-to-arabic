@@ -237,6 +237,8 @@ def main() -> None:
         help="which <name>_predictions.parquet to read, e.g. dev_select_first1000_beam5",
     )
     args = p.parse_args()
+    # Windows uses cp1252 for redirected output, which can't encode Arabic.
+    sys.stdout.reconfigure(encoding="utf-8")
     docs = pl.read_parquet(args.documents, columns=["ID", "status", "n_dropped"])
     for run in args.run:
         analyze(Path(run), docs, args.predictions)
