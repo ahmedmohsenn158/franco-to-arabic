@@ -2,11 +2,12 @@ import json
 
 import polars as pl
 import pytest
+import torch
 
 from franco_to_arabic.features import CharTokenizer, WordTokenizer
 from franco_to_arabic.training.config import load_config
 from franco_to_arabic.training.evaluation import evaluate_checkpoint, predict_file
-from franco_to_arabic.training.trainer import Trainer
+from franco_to_arabic.training.trainer import Trainer, limit_gpu_memory
 
 FRANCO = ["ana 3ayez aroo7", "keda kowayes", "3shan 7aga", "el sa3a 5"]
 EGYPTIAN = ["أنا عايز أروح", "كده كويس", "عشان حاجة", "الساعة ٥"]
@@ -141,3 +142,20 @@ def test_train_resume_evaluate_and_predict(workspace):
         "كده كويس",
         "عشان حاجة",
     ]  # Module 1 lowercased
+
+
+def test_gpu_memory_cap_passes_a_device_number(monkeypatch):
+    # torch raises ValueError for torch.device("cuda") without an index
+    calls = []
+    monkeypatch.setattr(torch.cuda, "current_device", lambda: 0)
+    monkeypatch.setattr(
+        torch.cuda,
+        "set_per_process_memory_fraction",
+        lambda fraction, device: calls.append(
+            (fraction, torch.cuda._utils._get_device_index(device))
+        ),
+    )
+    limit_gpu_memory(torch.device("cuda"), 0.9)
+    limit_gpu_memory(torch.device("cuda:1"), 0.8)
+    limit_gpu_memory(torch.device("cpu"))
+    assert calls == [(0.9, 0), (0.8, 1)]

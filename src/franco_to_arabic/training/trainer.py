@@ -54,7 +54,9 @@ def limit_gpu_memory(device: torch.device, fraction: float = 0.9) -> None:
     the cache grows without limit; the cap brings the normal behaviour back.
     """
     if device.type == "cuda":
-        torch.cuda.set_per_process_memory_fraction(fraction, device)
+        # this call rejects a plain "cuda" device: it needs the GPU's number
+        index = torch.cuda.current_device() if device.index is None else device.index
+        torch.cuda.set_per_process_memory_fraction(fraction, index)
 
 
 def seed_everything(seed: int) -> None:
