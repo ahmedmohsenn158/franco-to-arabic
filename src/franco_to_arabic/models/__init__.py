@@ -14,10 +14,12 @@ from torch import nn
 from ..features.char_word import CharWordFeaturizer
 from .decoding import beam_decode, greedy_decode
 from .embedding import SourceEmbedding
+from .ensemble import EnsembleSeq2Seq
 from .lstm import LSTMSeq2Seq
 from .transformer import TransformerSeq2Seq
 
 __all__ = [
+    "EnsembleSeq2Seq",
     "LSTMSeq2Seq",
     "SourceEmbedding",
     "TransformerSeq2Seq",

@@ -3,7 +3,7 @@
     python scripts/predict.py --checkpoint artifacts/checkpoints/m2_char/best.pt \
         --input data/raw/test.csv --output artifacts/predictions/submission.csv
 
-The input may be .csv or .parquet.  Each Franco document goes through the same
+Give several checkpoints to combine them into an ensemble.  The input may be .csv or .parquet.  Each Franco document goes through the same
 path as training: Module 1 normalization, unit splitting, the model, reassembly.
 """
 
@@ -21,7 +21,18 @@ from franco_to_arabic.training.evaluation import predict_file
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--checkpoint", required=True)
+    p.add_argument(
+        "--checkpoint",
+        required=True,
+        nargs="+",
+        help="one checkpoint, or several to combine into an ensemble",
+    )
+    p.add_argument(
+        "--weights",
+        type=float,
+        nargs="+",
+        help="ensemble weights, one per checkpoint (default: equal)",
+    )
     p.add_argument("--input", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--device", default="auto")
@@ -50,6 +61,7 @@ def main() -> None:
         beam=args.beam,
         length_penalty=args.length_penalty,
         max_unit_chars=args.max_unit_chars,
+        weights=args.weights,
         target_column=args.target_column,
     )
 

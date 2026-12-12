@@ -159,3 +159,41 @@ def test_gpu_memory_cap_passes_a_device_number(monkeypatch):
     limit_gpu_memory(torch.device("cuda:1"), 0.8)
     limit_gpu_memory(torch.device("cpu"))
     assert calls == [(0.9, 0), (0.8, 1)]
+
+
+def test_ensemble_evaluate_and_predict(workspace):
+    tmp, config_path = workspace
+    Trainer(load_config(config_path, ["train.max_steps=300"])).train()
+    lstm = ["model.type=lstm", "model.dec_hidden=64", "model.enc_hidden=32"]
+    lstm += ["representation=char_word", "name=tiny_lstm", "train.max_steps=300"]
+    Trainer(load_config(config_path, lstm)).train()
+    pair = [tmp / "ckpt" / name / "best.pt" for name in ("tiny", "tiny_lstm")]
+
+    metrics = evaluate_checkpoint(pair, tmp / "dev.parquet", beam=3)
+    assert metrics["cer"] < 0.05
+    out = tmp / "runs" / "tiny+tiny_lstm"  # the default folder
+    assert (out / "dev_beam3_metrics.json").exists()
+    config = json.loads((out / "config.json").read_text(encoding="utf-8"))
+    assert config["model"]["type"] == "ensemble"
+    assert config["members"] == ["tiny", "tiny_lstm"]
+
+    evaluate_checkpoint(pair, tmp / "dev.parquet", weights=[0.7, 0.3])
+    assert (out / "dev_w0.7-0.3_metrics.json").exists()
+
+    pl.DataFrame({"ID": ["a"], "Franco": ["keda kowayes"]}).write_csv(tmp / "t.csv")
+    submission = predict_file(pair, tmp / "t.csv", tmp / "s.csv", beam=3)
+    assert submission["Egyptian"].to_list() == ["كده كويس"]
+
+    with pytest.raises(ValueError, match="more than one checkpoint"):
+        evaluate_checkpoint(pair[0], tmp / "dev.parquet", weights=[1.0])
+
+
+def test_ensemble_rejects_models_with_different_units(workspace):
+    tmp, config_path = workspace
+    WordTokenizer.fit(EGYPTIAN).save(tmp / "features" / "word" / "tgt")
+    for name, representation in (("chars", "char"), ("words", "word")):
+        overrides = [f"name={name}", f"representation={representation}"]
+        Trainer(load_config(config_path, [*overrides, "train.max_steps=2"])).train()
+    pair = [tmp / "ckpt" / name / "best.pt" for name in ("chars", "words")]
+    with pytest.raises(ValueError, match="can't be combined"):
+        evaluate_checkpoint(pair, tmp / "dev.parquet")

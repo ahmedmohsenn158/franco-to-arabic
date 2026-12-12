@@ -3,7 +3,12 @@ import torch
 
 from franco_to_arabic.features import CharTokenizer, CharWordFeaturizer, WordTokenizer
 from franco_to_arabic.features.data import Seq2SeqDataset, collate
-from franco_to_arabic.models import beam_decode, build_model, greedy_decode
+from franco_to_arabic.models import (
+    EnsembleSeq2Seq,
+    beam_decode,
+    build_model,
+    greedy_decode,
+)
 from franco_to_arabic.training.loss import sequence_loss
 
 FRANCO = ["ana 3ayez aroo7", "keda kowayes", "3shan 7aga", "el sa3a 5"]
@@ -194,3 +199,43 @@ def test_beam_finds_the_path_greedy_misses():
     }
     assert greedy_decode(model, batch)[0][0] == 4
     assert beam_decode(model, batch, beam=2, length_penalty=0.0) == [[5]] * 3
+
+
+def _trio():
+    """LSTM and Transformer on characters, and an LSTM on characters + words."""
+    lstm, _, tgt = _setup("lstm")
+    transformer, _, _ = _setup("transformer")
+    hybrid, batch, _ = _setup("lstm", "char_word")
+    return [m.eval() for m in (lstm, transformer, hybrid)], batch, tgt
+
+
+def test_ensemble_averages_the_probabilities():
+    models, batch, _ = _trio()
+    weights = [0.5, 0.3, 0.2]
+    ensemble = EnsembleSeq2Seq(models, [5, 3, 2])  # normalized to sum to 1
+    tgt = batch["tgt"]
+    with torch.no_grad():
+        expected = sum(w * m(batch).softmax(-1) for w, m in zip(weights, models))
+        state = ensemble.init_state(ensemble.encode(batch))
+        for t in range(tgt.size(1) - 1):
+            if t == 2:  # rows must stay aligned in every member
+                keep = torch.tensor([3, 1])
+                state = ensemble.reorder_state(state, keep)
+                tgt, expected = tgt[keep], expected[keep]
+            scores, state = ensemble.decode_step(tgt[:, t], state)
+            assert torch.allclose(scores.exp(), expected[:, t], atol=1e-5), t
+
+
+def test_ensemble_of_copies_decodes_like_the_single_model():
+    models, batch, _ = _trio()
+    for model in models:
+        copies = EnsembleSeq2Seq([model, model])
+        assert greedy_decode(copies, batch) == greedy_decode(model, batch)
+        assert beam_decode(copies, batch, beam=3) == beam_decode(model, batch, beam=3)
+
+
+@pytest.mark.parametrize("weights", [[1.0], [1.0, 0.0], [1.0, -1.0]])
+def test_ensemble_rejects_bad_weights(weights):
+    models, _, _ = _trio()
+    with pytest.raises(ValueError):
+        EnsembleSeq2Seq(models[:2], weights)

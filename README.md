@@ -121,6 +121,16 @@ python scripts/evaluate.py --checkpoint artifacts/checkpoints/m2_char/best.pt --
 
 Beam results are written as `dev_select_beam5_metrics.json` next to the greedy ones, which stay unchanged. Beam search is slower than greedy decoding, roughly in proportion to the beam size.
 
+### Combining models
+
+Give `evaluate.py` or `predict.py` several checkpoints to decode them as one ensemble. At each character, it averages the models' probabilities, so it needs no extra training:
+
+```bash
+python scripts/evaluate.py --checkpoint artifacts/checkpoints/m1_char_6ep/best.pt artifacts/checkpoints/m2_char_scaled_6ep/best.pt --beam 5 --limit 1000
+```
+
+The models must read and write the same characters, so `m1_char`, `m1_char_onehot`, `m1_char_word` and the `m2_char` runs can be combined, but the word and subword models can't. Weights are equal by default; `--weights 0.6 0.4` changes them. Results go to `artifacts/runs/<run>+<run>/`.
+
 ## Kaggle submission
 
 ```bash
